@@ -9,7 +9,7 @@ The `OnHomeCreate` event is triggered when a player creates a home.
 **Methods:**
 - `getHomeName()`: Returns the name of the home being created.
 - `setHomeName(String homeName)`: Sets the name of the home.
-- `getType()`: Returns the type of the home.
+- `getType()`: See HomePage
 - `isCancelled()`: Checks if the event is cancelled.
 - `setCancelled(boolean b)`: Sets the event as cancelled or not.
 - `getPlayer()`: Returns the player who created the home.
