@@ -1,4 +1,4 @@
-# HomePlugin API Documentation
+
 
 ## Package: fr.fuzeblocks.homeplugin.api.event
 
