@@ -1,31 +1,32 @@
 # OnHomeDelete Event
 
-The `OnHomeDelete` event is triggered when a player's home is deleted.
+**Description:**  
+The `OnHomeDelete` event is triggered when a player deletes a home.
 
-## Extends
-`org.bukkit.event.Event`, `org.bukkit.event.Cancellable`
+**Constructors:**  
+- `OnHomeDelete(Player player, Location location, int type, String homeName)`
 
-## Constructors
-- `OnHomeDelete(Player player, Location location, int type, String homeName)`: Constructs a new `OnHomeDelete` event.
+**Methods:**
+- `getHomeName()`: Returns the name of the home being deleted.
+- `getType()`: Returns the type of the deletion. Returns `1` if the deletion is successful.
+- `isCancelled()`: Checks if the event is cancelled.
+- `setCancelled(boolean b)`: Sets the event as cancelled or not.
+- `getPlayer()`: Returns the player who deleted the home.
+- `getLocation()`: Returns the location of the home.
 
-## Methods
-- `getPlayer()`: Retrieves the player associated with this event.
-- `getLocation()`: Retrieves the location of the home that was deleted.
-- `getType()`: Retrieves the type of deletion. Returns `1` if the deletion is successful.
-- `getHomeName()`: Retrieves the name of the home that was deleted.
-- `isCancelled()`: Checks if this event is cancelled.
-- `setCancelled(boolean)`: Sets whether this event should be cancelled.
-
-## Fields
-- `handlers`: A list of event handlers.
-
-## Example
+**Example Usage:**
 ```java
-public void deleteHome(Player player, Location location, String homeName) {
-    // Some deletion logic
-    OnHomeDelete event = new OnHomeDelete(player, location, 1, homeName);
-    Bukkit.getPluginManager().callEvent(event);
-    if (!event.isCancelled()) {
-        // Perform deletion
+// Example of using the OnHomeDelete event
+@EventHandler
+public void onHomeDelete(OnHomeDelete event) {
+    Player player = event.getPlayer();
+    String homeName = event.getHomeName();
+    Location location = event.getLocation();
+    int type = event.getType();
+    
+    if (type == 1) {
+        // logic
+    } else {
+        // logic
     }
 }
