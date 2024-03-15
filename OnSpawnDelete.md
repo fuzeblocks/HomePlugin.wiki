@@ -10,7 +10,7 @@ The `OnSpawnDelete` event is triggered when a player deletes a spawn point.
 - `getPlayer()`: Returns the player who deleted the spawn point.
 - `getLocation()`: Returns the location of the spawn point.
 - `setLocation(Location location)`: Sets the location of the spawn point.
-- `getType()`: Returns the type of the spawn deletion. Returns `1` if the deletion is successful.
+- `getType()`: See HomePage
 - `isCancelled()`: Checks if the event is cancelled.
 - `setCancelled(boolean cancelled)`: Sets the event as cancelled or not.
 
