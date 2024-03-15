@@ -1,1 +1,1 @@
-Welcome to the HomePlugin wiki!
+# HomePlugin API Documentation
