@@ -24,8 +24,8 @@ public void onSpawnDelete(OnSpawnDelete event) {
     int type = event.getType();
     
     if (type == 1) {
-        // Spawn deletion logic
+        // logic
     } else {
-        // Handling spawn deletion failure
+        // logic
     }
 }
