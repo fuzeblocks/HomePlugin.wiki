@@ -2,9 +2,6 @@
 
 The `CacheManager` class is responsible for managing a cache of player homes in the HomePlugin.
 
-## Constructors
-- `CacheManager()`: Constructs a new CacheManager instance.
-
 ## Methods
 - `addHomeInCache(Player player, String homeName, Location location)`: Adds a home to the cache for the specified player.
 - `getHomesInCache(Player player)`: Retrieves the homes cached for the specified player.
@@ -18,7 +15,7 @@ The `CacheManager` class is responsible for managing a cache of player homes in 
 
 ### Example Usage:
 ```java
-CacheManager cacheManager = new CacheManager();
+CacheManager cacheManager = CacheManager.getInstance();
 
 // Adding a home to cache
 Player player = Bukkit.getPlayer("examplePlayer");
