@@ -10,7 +10,7 @@ The `OnSpawnCreate` event is triggered when a player creates a spawn point.
 - `getPlayer()`: Returns the player who created the spawn point.
 - `getLocation()`: Returns the location of the spawn point.
 - `setLocation(Location location)`: Sets the location of the spawn point.
-- `getType()`: Returns the type of the spawn creation. Returns `1` if the creation is successful.
+- `getType()`: See HomePage
 - `isCancelled()`: Checks if the event is cancelled.
 - `setCancelled(boolean cancelled)`: Sets the event as cancelled or not.
 
