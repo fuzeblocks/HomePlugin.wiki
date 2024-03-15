@@ -1,38 +1,22 @@
-### OnHomeCreate Event
+# OnHomeCreate Event
 
-#### Description
+**Description:**  
 The `OnHomeCreate` event is triggered when a player creates a home.
 
-#### Constructors
+**Constructors:**  
 - `OnHomeCreate(Player player, Location location, int type, String homeName)`
 
-#### Methods
+**Methods:**
+- `getHomeName()`: Returns the name of the home being created.
+- `setHomeName(String homeName)`: Sets the name of the home.
+- `getType()`: Returns the type of the home.
+- `isCancelled()`: Checks if the event is cancelled.
+- `setCancelled(boolean b)`: Sets the event as cancelled or not.
+- `getPlayer()`: Returns the player who created the home.
+- `getLocation()`: Returns the location of the home.
+- `setLocation(Location location)`: Sets the location of the home.
 
-##### `getHomeName()`
-- Returns the name of the home being created.
-
-##### `setHomeName(String homeName)`
-- Sets the name of the home.
-
-##### `getType()`
-- Returns the type of the home.
-
-##### `isCancelled()`
-- Checks if the event is cancelled.
-
-##### `setCancelled(boolean b)`
-- Sets the event as cancelled or not.
-
-##### `getPlayer()`
-- Returns the player who created the home.
-
-##### `getLocation()`
-- Returns the location of the home.
-
-##### `setLocation(Location location)`
-- Sets the location of the home.
-
-#### Example Usage
+**Example Usage:**
 ```java
 // Example of using the OnHomeCreate event
 @EventHandler
