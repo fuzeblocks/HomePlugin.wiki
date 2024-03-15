@@ -8,7 +8,7 @@ The `OnHomeDelete` event is triggered when a player deletes a home.
 
 **Methods:**
 - `getHomeName()`: Returns the name of the home being deleted.
-- `getType()`: Returns the type of the deletion. Returns `1` if the deletion is successful.
+- `getType()`: See HomePage
 - `isCancelled()`: Checks if the event is cancelled.
 - `setCancelled(boolean b)`: Sets the event as cancelled or not.
 - `getPlayer()`: Returns the player who deleted the home.
