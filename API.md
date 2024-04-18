@@ -29,7 +29,7 @@ In your **&lt;dependencies&gt;** section (Replace `VERSION` with the latest rele
 ## Developer reference (Gradle)
 
 ### 1. via `jitpack.io`
-Artifact (Replace `VERSION` with the latest release)
+Artifact (Replace `Tag` with the latest release)
 ```gradle
 	dependencies {
 	        implementation 'com.github.fuzeblocks:HomePlugin:Tag' #Replace tag
