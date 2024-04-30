@@ -26,6 +26,6 @@ public void onSpawnCreate(OnSpawnCreate event) {
     if (type == 1) {
         // Spawn creation logic
     } else {
-        // Handling spawn creation failure
+       
     }
 }
