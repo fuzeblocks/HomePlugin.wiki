@@ -2,13 +2,13 @@ Here is a list with the existing event :
 
 
 
-# OnHomeCreate Event
+# OnHomeCreatedEvent 
 
 **Description:**  
 The `OnHomeCreate` event is triggered when a player creates a home.
 
 **Constructors:**  
-- `OnHomeCreate(Player player, Location location, int type, String homeName)`
+- `OnHomeCreatedEvent(Player player, Location location, int type, String homeName)`
 
 **Methods:**
 - `getHomeName()`: Returns the name of the home being created.
@@ -22,9 +22,9 @@ The `OnHomeCreate` event is triggered when a player creates a home.
 
 **Example Usage:**
 ```java
-// Example of using the OnHomeCreate event
+// Example of using the OnHomeCreated event
 @EventHandler
-public void onHomeCreate(OnHomeCreate event) {
+public void onHomeCreatedEvent(OnHomeCreatedEvent event) {
     Player player = event.getPlayer();
     String homeName = event.getHomeName();
     Location location = event.getLocation();
@@ -35,13 +35,13 @@ public void onHomeCreate(OnHomeCreate event) {
 
 
 
-# OnHomeDelete Event
+# OnHomeDeletedEvent 
 
 **Description:**  
-The `OnHomeDelete` event is triggered when a player deletes a home.
+The `OnHomeDeletedEvent` event is triggered when a player deletes a home.
 
 **Constructors:**  
-- `OnHomeDelete(Player player, Location location, int type, String homeName)`
+- `OnHomeDeletedEvent(Player player, Location location, int type, String homeName)`
 
 **Methods:**
 - `getHomeName()`: Returns the name of the home being deleted.
@@ -53,9 +53,9 @@ The `OnHomeDelete` event is triggered when a player deletes a home.
 
 **Example Usage:**
 ```java
-// Example of using the OnHomeDelete event
+// Example of using the OnHomeDeletedEvent
 @EventHandler
-public void onHomeDelete(OnHomeDelete event) {
+public void onHomeDeletedEvent(OnHomeDeletedEvent event) {
     Player player = event.getPlayer();
     String homeName = event.getHomeName();
     Location location = event.getLocation();
@@ -70,13 +70,13 @@ public void onHomeDelete(OnHomeDelete event) {
 ```
 
 
-# OnHomeTeleport Event
+# OnHomeTeleportEvent 
 
 **Description:**  
-The `OnHomeTeleport` event is triggered when a player teleports to their home.
+The `OnHomeTeleportEvent` event is triggered when a player teleports to their home.
 
 **Constructors:**  
-- `OnHomeTeleport(Player player, Location homeLocation)`: Constructs a new `OnHomeTeleport` event.
+- `OnHomeTeleportEvent(Player player, Location homeLocation)`: Constructs a new `OnHomeTeleportEvent`.
 
 **Methods:**
 - `getPlayer()`: Returns the player who teleported.
@@ -88,9 +88,9 @@ The `OnHomeTeleport` event is triggered when a player teleports to their home.
 
 **Example Usage:**
 ```java
-// Example of using the OnHomeTeleport event
+// Example of using the OnHomeTeleportEvent event
 @EventHandler
-public void onHomeTeleport(OnHomeTeleport event) {
+public void onHomeTeleportEvent(OnHomeTeleportEvent event) {
     Player player = event.getPlayer();
     Location homeLocation = event.getHomeLocation();
     
@@ -99,13 +99,13 @@ public void onHomeTeleport(OnHomeTeleport event) {
 ```
 
 
-# OnSpawnCreate Event
+# OnSpawnCreatedEvent
 
 **Description:**  
-The `OnSpawnCreate` event is triggered when a player creates a spawn point.
+The `OnSpawnCreatedEvent` event is triggered when a player creates a spawn point.
 
 **Constructors:**  
-- `OnSpawnCreate(Player player, Location location, int type)`: Constructs a new `OnSpawnCreate` event.
+- `OnSpawnCreatedEvent(Player player, Location location, int type)`: Constructs a new `OnSpawnCreatedEvent`.
 
 **Methods:**
 - `getPlayer()`: Returns the player who created the spawn point.
@@ -117,9 +117,9 @@ The `OnSpawnCreate` event is triggered when a player creates a spawn point.
 
 **Example Usage:**
 ```java
-// Example of using the OnSpawnCreate event
+// Example of using the OnSpawnCreatedEvent 
 @EventHandler
-public void onSpawnCreate(OnSpawnCreate event) {
+public void onSpawnCreatedEvent(OnSpawnCreatedEvent event) {
     Player player = event.getPlayer();
     Location location = event.getLocation();
     SyncMethod type = event.getType();
@@ -133,13 +133,13 @@ public void onSpawnCreate(OnSpawnCreate event) {
 ```
 
 
-# OnSpawnDelete Event
+# OnSpawnDeletedEvent
 
 **Description:**  
-The `OnSpawnDelete` event is triggered when a player deletes a spawn point.
+The `OnSpawnDeletedEvent` event is triggered when a player deletes a spawn point.
 
 **Constructors:**  
-- `OnSpawnDelete(Player player, Location location, int type)`: Constructs a new `OnSpawnDelete` event.
+- `OnSpawnDeletedEvent(Player player, Location location, int type)`: Constructs a new `OnSpawnDeletedEvent`.
 
 **Methods:**
 - `getPlayer()`: Returns the player who deleted the spawn point.
@@ -151,9 +151,9 @@ The `OnSpawnDelete` event is triggered when a player deletes a spawn point.
 
 **Example Usage:**
 ```java
-// Example of using the OnSpawnDelete event
+// Example of using the OnSpawnDeletedEvent 
 @EventHandler
-public void onSpawnDelete(OnSpawnDelete event) {
+public void onSpawnDeletedEvent(OnSpawnDeletedEvent event) {
     Player player = event.getPlayer();
     Location location = event.getLocation();
      SyncMethod type = event.getType();
@@ -168,13 +168,13 @@ public void onSpawnDelete(OnSpawnDelete event) {
 
 
 
-# OnSpawnTeleport Event
+# OnSpawnTeleportEvent
 
 **Description:**  
-The `OnSpawnTeleport` event is triggered when a player teleports to a spawn point.
+The `OnSpawnTeleportEvent` event is triggered when a player teleports to a spawn point.
 
 **Constructors:**  
-- `OnSpawnTeleport(Player player, Location spawnLocation)`: Constructs a new `OnSpawnTeleport` event.
+- `OnSpawnTeleportEvent(Player player, Location spawnLocation)`: Constructs a new `OnSpawnTeleportEvent` event.
 
 **Methods:**
 - `getPlayer()`: Returns the player who teleported to the spawn point.
@@ -186,9 +186,9 @@ The `OnSpawnTeleport` event is triggered when a player teleports to a spawn poin
 
 **Example Usage:**
 ```java
-// Example of using the OnSpawnTeleport event
+// Example of using the OnSpawnTeleportEvent 
 @EventHandler
-public void onSpawnTeleport(OnSpawnTeleport event) {
+public void onSpawnTeleportEvent(OnSpawnTeleportEvent event) {
     Player player = event.getPlayer();
     Location spawnLocation = event.getSpawnLocation();
     
@@ -197,13 +197,13 @@ public void onSpawnTeleport(OnSpawnTeleport event) {
 ```
 
 
-# OnTeleportTaskCanceled Event
+# OnTeleportTaskCancelledEvent
 
 **Description:**  
-The `OnTeleportTaskCanceled` event is triggered when a teleport task is canceled.
+The `OnTeleportTaskCancelledEvent` event is triggered when a teleport task is canceled.
 
 **Constructors:**  
-- `OnTeleportTaskCanceled(Player player, Location homelocation, String homeName, Task task)`: Constructs a new `OnTeleportTaskCanceled` event.
+- `OnTeleportTaskCanceled(Player player, Location homelocation, String homeName, Task task)`: Constructs a new `OnTeleportTaskCancelledEvent`.
 
 **Methods:**
 - `getPlayer()`: Returns the player associated with the canceled teleport task.
@@ -215,9 +215,9 @@ The `OnTeleportTaskCanceled` event is triggered when a teleport task is canceled
 
 **Example Usage:**
 ```java
-// Example of using the OnTeleportTaskCanceled event
+// Example of using the OnTeleportTaskCancelledEvent
 @EventHandler
-public void onTeleportTaskCanceled(OnTeleportTaskCanceled event) {
+public void OnTeleportTaskCancelledEvent(OnTeleportTaskCancelledEvent event) {
     Player player = event.getPlayer();
     Location homeLocation = event.getHomelocation();
     String homeName = event.getHomeName();
