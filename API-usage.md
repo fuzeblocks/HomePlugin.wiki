@@ -12,9 +12,9 @@ Constructor:
 public HomeManager(File file)
 ```
 
-###Methods:
+### Methods:
 
-###boolean addHome(Player player, String name)
+### boolean addHome(Player player, String name)
 Adds a home location for the specified player.
 Parameters:
 Player player: The player for whom the home is being added.
@@ -28,21 +28,21 @@ Parameters:
 Player player: The player whose homes are being retrieved.
 Returns: A list of Location objects representing the player's homes.
 
-###int getHomeNumber(Player player)
+### int getHomeNumber(Player player)
 
 Retrieves the number of homes for the specified player.
 Parameters:
 Player player: The player whose number of homes is being retrieved.
 Returns: The number of homes the player has.
 
-###List<String> getHomesName(Player player)
+### List<String> getHomesName(Player player)
 
 Retrieves the names of all homes for the specified player.
 Parameters:
 Player player: The player whose home names are being retrieved.
 Returns: A list of home names.
 
-###CacheManager getCacheManager()
+### CacheManager getCacheManager()
 
 Retrieves the cache manager instance.
 Returns: The CacheManager instance.
