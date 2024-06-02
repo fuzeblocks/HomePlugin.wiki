@@ -4,7 +4,7 @@
 
 This package contains events related to the HomePlugin.
 
-### 'getType()': returns an integer 1 if you use MYSQL and 0 if you use YAML
+### 'getType()': return an enum (SyncMethode) for example, if you use MYSQL the getter will be return 'MYSQL' and for YAML is 'YAML'
 
 ## Developer reference (Maven)
 To build your project against this library, simply include one of the following references in your `pom.xml`:
