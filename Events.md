@@ -31,6 +31,7 @@ public void onHomeCreate(OnHomeCreate event) {
     
     // Your logic here
 }
+```
 
 
 
@@ -58,11 +59,12 @@ public void onHomeDelete(OnHomeDelete event) {
     Player player = event.getPlayer();
     String homeName = event.getHomeName();
     Location location = event.getLocation();
-    int type = event.getType();
+    SyncMethod type = event.getType();
     
-    if (type == 1) {
+    if (type == SyncMethod.MYSQL) {
         // logic
     } else {
         // logic
     }
 }
+```
