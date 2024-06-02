@@ -16,43 +16,49 @@ public HomeManager(File file)
 
 ### boolean addHome(Player player, String name)
 Adds a home location for the specified player.
-Parameters:
-Player player: The player for whom the home is being added.
-String name: The name of the home.
-Returns: true if the home was added successfully, false if a home with the same name already exists.
+
+## -Parameters:
+ Player player: The player for whom the home is being added.
+ String name: The name of the home.
+ Returns: true if the home was added successfully, false if a home with the same name already exists.
 
 ### List<Location> getHomesLocation(Player player)
 
 Retrieves all home locations for the specified player.
-Parameters:
-Player player: The player whose homes are being retrieved.
-Returns: A list of Location objects representing the player's homes.
+
+## -Parameters:
+ Player player: The player whose homes are being retrieved.
+ Returns: A list of Location objects representing the player's homes.
 
 ### int getHomeNumber(Player player)
 
 Retrieves the number of homes for the specified player.
-Parameters:
-Player player: The player whose number of homes is being retrieved.
-Returns: The number of homes the player has.
+
+## -Parameters:
+ Player player: The player whose number of homes is being retrieved.
+ Returns: The number of homes the player has.
 
 ### List<String> getHomesName(Player player)
 
 Retrieves the names of all homes for the specified player.
-Parameters:
-Player player: The player whose home names are being retrieved.
-Returns: A list of home names.
+
+## -Parameters:
+ Player player: The player whose home names are being retrieved.
+ Returns: A list of home names.
 
 ### CacheManager getCacheManager()
 
-Retrieves the cache manager instance.
-Returns: The CacheManager instance.
-Location getHomeLocation(Player player, String homeName)
+ Retrieves the cache manager instance.
+ Returns: The CacheManager instance.
+
+### Location getHomeLocation(Player player, String homeName)
 
 Retrieves the location of a specific home for the specified player.
-Parameters:
-Player player: The player whose home location is being retrieved.
-String homeName: The name of the home.
-Returns: The Location of the home, or null if the home does not exist.
+
+## -Parameters:
+ Player player: The player whose home location is being retrieved.
+ String homeName: The name of the home.
+ Returns: The Location of the home, or null if the home does not exist.
 
 ###boolean delHome(Player player, String homeName)
 
