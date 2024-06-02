@@ -1,3 +1,6 @@
+HomePlugin API Documentation
+The HomePlugin API provides functionality for managing player homes in a Minecraft server. The plugin supports two storage mechanisms: YAML and MySQL. Each storage mechanism uses a different HomeManager class.
+
 Classes
 YAML HomeManager
 For YAML storage, use the HomeManager class in the package fr.fuzeblocks.homeplugin.home.yml.
@@ -5,38 +8,41 @@ For YAML storage, use the HomeManager class in the package fr.fuzeblocks.homeplu
 Class: HomeManager
 
 Constructor:
-
-java
-Copier le code
+```Java
 public HomeManager(File file)
-Methods:
+```
 
-boolean addHome(Player player, String name)
+###Methods:
 
+###boolean addHome(Player player, String name)
 Adds a home location for the specified player.
 Parameters:
 Player player: The player for whom the home is being added.
 String name: The name of the home.
 Returns: true if the home was added successfully, false if a home with the same name already exists.
-List<Location> getHomesLocation(Player player)
+
+### List<Location> getHomesLocation(Player player)
 
 Retrieves all home locations for the specified player.
 Parameters:
 Player player: The player whose homes are being retrieved.
 Returns: A list of Location objects representing the player's homes.
-int getHomeNumber(Player player)
+
+###int getHomeNumber(Player player)
 
 Retrieves the number of homes for the specified player.
 Parameters:
 Player player: The player whose number of homes is being retrieved.
 Returns: The number of homes the player has.
-List<String> getHomesName(Player player)
+
+###List<String> getHomesName(Player player)
 
 Retrieves the names of all homes for the specified player.
 Parameters:
 Player player: The player whose home names are being retrieved.
 Returns: A list of home names.
-CacheManager getCacheManager()
+
+###CacheManager getCacheManager()
 
 Retrieves the cache manager instance.
 Returns: The CacheManager instance.
@@ -47,20 +53,23 @@ Parameters:
 Player player: The player whose home location is being retrieved.
 String homeName: The name of the home.
 Returns: The Location of the home, or null if the home does not exist.
-boolean delHome(Player player, String homeName)
+
+###boolean delHome(Player player, String homeName)
 
 Deletes a specific home for the specified player.
 Parameters:
 Player player: The player whose home is being deleted.
 String homeName: The name of the home to delete.
 Returns: true if the home was deleted successfully, false otherwise.
-boolean isStatus(Player player)
+
+###boolean isStatus(Player player)
 
 Checks the status of the specified player.
 Parameters:
 Player player: The player whose status is being checked.
 Returns: The status of the player.
-boolean exist(Player player, String homeName)
+
+###boolean exist(Player player, String homeName)
 
 Checks if a specific home exists for the specified player.
 Parameters:
