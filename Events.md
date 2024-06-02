@@ -97,3 +97,37 @@ public void onHomeTeleport(OnHomeTeleport event) {
     // Your logic here
 }
 ```
+
+
+# OnSpawnCreate Event
+
+**Description:**  
+The `OnSpawnCreate` event is triggered when a player creates a spawn point.
+
+**Constructors:**  
+- `OnSpawnCreate(Player player, Location location, int type)`: Constructs a new `OnSpawnCreate` event.
+
+**Methods:**
+- `getPlayer()`: Returns the player who created the spawn point.
+- `getLocation()`: Returns the location of the spawn point.
+- `setLocation(Location location)`: Sets the location of the spawn point.
+- `getType()`: See HomePage
+- `isCancelled()`: Checks if the event is cancelled.
+- `setCancelled(boolean cancelled)`: Sets the event as cancelled or not.
+
+**Example Usage:**
+```java
+// Example of using the OnSpawnCreate event
+@EventHandler
+public void onSpawnCreate(OnSpawnCreate event) {
+    Player player = event.getPlayer();
+    Location location = event.getLocation();
+    SyncMethod type = event.getType();
+    
+    if (type == SyncMethod.MYSQL) {
+        // Spawn creation logic
+    } else {
+       
+    }
+}
+```
