@@ -5,7 +5,7 @@ Here is a list with the existing event :
 # OnHomeCreatedEvent 
 
 **Description:**  
-The `OnHomeCreate` event is triggered when a player creates a home.
+The `OnHomeCreateEvent`t is triggered when a player creates a home.
 
 **Constructors:**  
 - `OnHomeCreatedEvent(Player player, Location location, int type, String homeName)`
@@ -22,7 +22,7 @@ The `OnHomeCreate` event is triggered when a player creates a home.
 
 **Example Usage:**
 ```java
-// Example of using the OnHomeCreated event
+// Example of using the OnHomeCreatedEvent
 @EventHandler
 public void onHomeCreatedEvent(OnHomeCreatedEvent event) {
     Player player = event.getPlayer();
