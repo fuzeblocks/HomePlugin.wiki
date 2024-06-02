@@ -1,4 +1,4 @@
-Here is a list with the existing event :
+Here are a list with the existing event :
 
 
 
