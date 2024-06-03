@@ -51,7 +51,7 @@ public SpawnManager(File file) {
 ### Usage Example
 ```java
 File file = new File("spawns.yml");
-SpawnManager spawnManager = new SpawnManager(file);
+SpawnManager spawnManager = new SpawnManager(file); //Or use HomePlugin.getSpawnManager();
 
 // Set a spawn location
 spawnManager.setSpawn(new Location(world, x, y, z, yaw, pitch));
@@ -112,7 +112,7 @@ package fr.fuzeblocks.homeplugin.spawn.sql;
 
 ### Usage Example
 ```java
-SpawnManager spawnManager = new SpawnManager();
+SpawnManager spawnManager = HomePlugin.getSpawnSQLManager();
 
 // Set a spawn location
 spawnManager.setSpawn(new Location(world, x, y, z, yaw, pitch));
