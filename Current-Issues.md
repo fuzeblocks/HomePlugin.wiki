@@ -9,4 +9,4 @@ Called when you teleport in spawn or home.
 Restart your server.
 
 
-### If it doesn't work, please contact me or create an Issues at https://github.com/fuzeblocks/HomePlugin/issues
+### If it doesn't work, please contact me or create an Issues at [here](https://github.com/fuzeblocks/HomePlugin/issues)
