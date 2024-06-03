@@ -13,25 +13,6 @@ The `fr.fuzeblocks.homeplugin.spawn.yml.SpawnManager` class manages the spawn lo
 package fr.fuzeblocks.homeplugin.spawn.yml;
 ```
 
-#### Imports
-```java
-import fr.fuzeblocks.homeplugin.status.StatusManager;
-import org.bukkit.Bukkit;
-import org.bukkit.Location;
-import org.bukkit.World;
-import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Player;
-
-import java.io.File;
-import java.io.IOException;
-import java.util.Objects;
-```
-
-#### Fields
-
-- `private final YamlConfiguration yaml;`
-- `private final File file;`
-
 #### Constructor
 ```java
 public SpawnManager(File file) {
@@ -101,10 +82,6 @@ The `fr.fuzeblocks.homeplugin.spawn.sql.SpawnManager` class manages the spawn lo
 ```java
 package fr.fuzeblocks.homeplugin.spawn.sql;
 ```
-
-#### Fields
-
-- `private final Connection connection = DatabaseConnection.getConnection();`
 
 #### Methods
 
