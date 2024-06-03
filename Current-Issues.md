@@ -4,7 +4,7 @@
 
 Called when you teleport in spawn or home.
 
-## How to fix it ?
+How to fix it ?
 
 Restart your server.
 
