@@ -14,7 +14,7 @@ public HomeManager(File file)
 
 ### Methods:
 
-### boolean addHome(Player player, String name)
+`boolean addHome(Player player, String name)`
 Adds a home location for the specified player.
 
 ## -Parameters:
