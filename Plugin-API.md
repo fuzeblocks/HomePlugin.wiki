@@ -154,9 +154,6 @@ public class Main {
         // Load the plugin
         pluginManager.loadPlugin(examplePlugin);
 
-        // Initialize the plugin
-        examplePlugin.initialize();
-
         // List all loaded plugins
         for (HomePlugin plugin : pluginManager.getHomePlugin()) {
             System.out.println("Loaded plugin: " + plugin.getName());
@@ -165,8 +162,7 @@ public class Main {
         // Unregister the plugin
         pluginManager.unregisterPlugin(examplePlugin);
 
-        // Stop the plugin
-        examplePlugin.stop();
+       
     }
 }
 ```
