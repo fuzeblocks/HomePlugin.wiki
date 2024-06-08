@@ -20,14 +20,14 @@ public interface HomePlugin {
     String[] getAuthors();
 
     /**
-     * Initialize the plugin.
+     * Run when the HomePlugin is enable
      *
      * @return true if initialization is successful, false otherwise
      */
     boolean initialize();
 
     /**
-     * Stop the plugin and perform any necessary cleanup.
+     * Run when the HomePlugin is disable
      *
      * @return true if the plugin was successfully stopped, false otherwise
      */
