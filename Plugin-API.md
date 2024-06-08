@@ -123,14 +123,14 @@ public class ExamplePlugin implements HomePlugin {
     @Override
     public boolean initialize() {
         // Initialization logic here
-        System.out.println("Example Plugin initialized");
+        System.out.println("Example HomePlugin initialized");
         return true;
     }
 
     @Override
     public boolean stop() {
         // Cleanup logic here
-        System.out.println("Example Plugin stopped");
+        System.out.println("Example HomePlugin stopped");
         return true;
     }
 }
