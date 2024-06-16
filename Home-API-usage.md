@@ -53,7 +53,7 @@ public HomeManager(File file)
         - `String homeName`: The name of the home.
     - **Returns:** The `Location` of the home, or `null` if the home does not exist.
 
-- `boolean delHome(Player player, String homeName)`
+- `boolean deleteHome(Player player, String homeName)`
     - Deletes a specific home for the specified player.
     - **Parameters:**
         - `Player player`: The player whose home is being deleted.
@@ -91,7 +91,7 @@ int numberOfHomes = homeManager.getHomeNumber(player);
 List<String> homeNames = homeManager.getHomesName(player);
 
 // Delete a home
-boolean deleted = homeManager.delHome(player, "homeName");
+boolean deleted = homeManager.deleteHome(player, "homeName");
 
 // Check if a home exists
 boolean exists = homeManager.exist(player, "homeName");
@@ -143,7 +143,7 @@ For MySQL storage, use the `HomeManager` class in the package `fr.fuzeblocks.hom
         - `String homeName`: The name of the home.
     - **Returns:** The `Location` of the home, or `null` if the home does not exist.
 
-- `boolean delHome(Player player, String homeName)`
+- `boolean deleteHome(Player player, String homeName)`
     - Deletes a specific home for the specified player.
     - **Parameters:**
         - `Player player`: The player whose home is being deleted.
@@ -180,7 +180,7 @@ int numberOfHomes = homeManager.getHomeNumber(player);
 List<String> homeNames = homeManager.getHomesName(player);
 
 // Delete a home
-boolean deleted = homeManager.delHome(player, "homeName");
+boolean deleted = homeManager.deleteHome(player, "homeName");
 
 // Check if a home exists
 boolean exists = homeManager.exist(player, "homeName");
