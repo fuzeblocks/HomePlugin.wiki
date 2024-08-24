@@ -8,7 +8,7 @@ Here are a list with the existing event :
 The `OnHomeCreateEvent` is triggered when a player creates a home.
 
 **Constructors:**  
-- `OnHomeCreatedEvent(Player player, Location location, int type, String homeName)`
+- `OnHomeCreatedEvent(Player player, Location location, SyncMethod type, String homeName)`
 
 **Methods:**
 - `getHomeName()`: Returns the name of the home being created.
@@ -41,7 +41,7 @@ public void onHomeCreatedEvent(OnHomeCreatedEvent event) {
 The `OnHomeDeletedEvent` is triggered when a player deletes a home.
 
 **Constructors:**  
-- `OnHomeDeletedEvent(Player player, Location location, int type, String homeName)`
+- `OnHomeDeletedEvent(Player player, Location location, SyncMethod type, String homeName)`
 
 **Methods:**
 - `getHomeName()`: Returns the name of the home being deleted.
@@ -105,7 +105,7 @@ public void onHomeTeleportEvent(OnHomeTeleportEvent event) {
 The `OnSpawnCreatedEvent` is triggered when a player creates a spawn point.
 
 **Constructors:**  
-- `OnSpawnCreatedEvent(Player player, Location location, int type)`: Constructs a new `OnSpawnCreatedEvent`.
+- `OnSpawnCreatedEvent(Player player, Location location, SyncMethod type)`: Constructs a new `OnSpawnCreatedEvent`.
 
 **Methods:**
 - `getPlayer()`: Returns the player who created the spawn point.
@@ -139,7 +139,7 @@ public void onSpawnCreatedEvent(OnSpawnCreatedEvent event) {
 The `OnSpawnDeletedEvent` is triggered when a player deletes a spawn point.
 
 **Constructors:**  
-- `OnSpawnDeletedEvent(Player player, Location location, int type)`: Constructs a new `OnSpawnDeletedEvent`.
+- `OnSpawnDeletedEvent(Player player, Location location, SyncMethod type)`: Constructs a new `OnSpawnDeletedEvent`.
 
 **Methods:**
 - `getPlayer()`: Returns the player who deleted the spawn point.
