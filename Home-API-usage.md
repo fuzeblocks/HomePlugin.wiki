@@ -6,13 +6,13 @@ The HomePlugin API provides functionality for managing player homes in a Minecra
 
 ### YAML HomeManager
 
-For YAML storage, use the `HomeManager` class in the package `fr.fuzeblocks.homeplugin.home.yml`.
+For YAML storage, use the `HomeYMLManager` class in the package `fr.fuzeblocks.homeplugin.home.yml`.
 
-#### Class: HomeManager
+#### Class: HomeYMLManager
 
 ##### Constructor
 ```java
-public HomeManager(File file)
+public HomeYMLManager(File file)
 ```
 
 ##### Methods
@@ -76,7 +76,7 @@ public HomeManager(File file)
 #### YAML Example
 ```java
 File file = new File("path/to/yaml/file");
-HomeManager homeManager = new HomeManager(file); //Or use HomePlugin.getHomeManager();
+HomeYMLManager homeManager = new HomeYMLManager(file); //Or use HomePlugin.getHomeYMLManager();
 
 // Add a home
 boolean success = homeManager.addHome(player, "homeName");
@@ -101,9 +101,9 @@ boolean exists = homeManager.exist(player, "homeName");
 
 ### MySQL HomeManager
 
-For MySQL storage, use the `HomeManager` class in the package `fr.fuzeblocks.homeplugin.home.sql`.
+For MySQL storage, use the `HomeSQLManager` class in the package `fr.fuzeblocks.homeplugin.home.sql`.
 
-#### Class: HomeManager
+#### Class: HomeSQLManager
 
 ##### Methods
 
@@ -165,7 +165,7 @@ For MySQL storage, use the `HomeManager` class in the package `fr.fuzeblocks.hom
 
 #### MySQL Example
 ```java
-HomeManager homeManager = HomePlugin.getHomeSQLManager();
+HomeSQLManager homeManager = HomePlugin.getHomeSQLManager();
 
 // Add a home
 boolean success = homeManager.addHome(player, "homeName");
