@@ -4,9 +4,9 @@
 
 ### Overview
 
-The `fr.fuzeblocks.homeplugin.spawn.yml.SpawnManager` class manages the spawn locations in a YAML file. It provides methods to set, get, check, and remove spawn locations for different worlds.
+The `fr.fuzeblocks.homeplugin.spawn.yml.SpawnYMLManager` class manages the spawn locations in a YAML file. It provides methods to set, get, check, and remove spawn locations for different worlds.
 
-### Class: SpawnManager
+### Class: SpawnYMLManager
 
 #### Package
 ```java
@@ -15,7 +15,7 @@ package fr.fuzeblocks.homeplugin.spawn.yml;
 
 #### Constructor
 ```java
-public SpawnManager(File file) {
+public SpawnYMLManager(File file) {
     this.file = file;
     yaml = YamlConfiguration.loadConfiguration(file);
 }
@@ -51,7 +51,7 @@ public SpawnManager(File file) {
 ### Usage Example
 ```java
 File file = new File("spawns.yml");
-SpawnManager spawnManager = new SpawnManager(file); //Or use HomePlugin.getSpawnManager();
+SpawnYMLManager spawnManager = new SpawnYMLManager(file); //Or use HomePlugin.getSpawnYMLManager();
 
 // Set a spawn location
 spawnManager.setSpawn(new Location(world, x, y, z, yaw, pitch));
@@ -74,9 +74,9 @@ boolean status = spawnManager.isStatus(player);
 
 ### Overview
 
-The `fr.fuzeblocks.homeplugin.spawn.sql.SpawnManager` class manages the spawn locations in a MySQL database. It provides methods to set, get, check, and remove spawn locations for different worlds.
+The `fr.fuzeblocks.homeplugin.spawn.sql.SpawnSQLManager` class manages the spawn locations in a MySQL database. It provides methods to set, get, check, and remove spawn locations for different worlds.
 
-### Class: SpawnManager
+### Class: SpawnSQLManager
 
 #### Package
 ```java
@@ -112,7 +112,7 @@ package fr.fuzeblocks.homeplugin.spawn.sql;
 
 ### Usage Example
 ```java
-SpawnManager spawnManager = HomePlugin.getSpawnSQLManager();
+SpawnSQLManager spawnManager = HomePlugin.getSpawnSQLManager();
 
 // Set a spawn location
 spawnManager.setSpawn(new Location(world, x, y, z, yaw, pitch));
