@@ -1,71 +1,52 @@
-# 🧠 CacheManager – HomePlugin API
+# 🧩 HomePlugin – API Documentation
 
-The `CacheManager` class is responsible for managing the in-memory cache of player homes in the **HomePlugin**. It boosts performance by minimizing access to persistent storage (YAML or MySQL).
-
----
-
-## 🧰 Available Methods
-
-### 🔹 `addHomeInCache(Player player, String homeName, Location location)`
-Adds a home to the cache for the specified player.
+Welcome to the API documentation for **HomePlugin**, developed by **FuzeBlocks**. This section is intended for developers who want to integrate or interact with the plugin through their own code.
 
 ---
 
-### 🔹 `getHomesInCache(Player player)`
-Returns a `HashMap<String, Location>` containing all cached homes for the specified player.
+## 📦 Package: `fr.fuzeblocks.homeplugin.api.event`
+
+This package contains events related to HomePlugin.
+
+### 📘 Method: `getType()`
+
+This method returns an enumeration (`SyncMethod`) indicating the synchronization method used by the plugin.
+Possible values are:
+
+* `MYSQL` — if you are using a MySQL database.
+* `YAML` — if you are using local configuration files in YAML format.
 
 ---
 
-### 🔹 `delHomeInCache(Player player, String homeName)`
-Removes a specific home from the cache for the given player.
+## 🛠️ Maven Dependency
 
----
+To integrate HomePlugin into your Maven project, use [[JitPack](https://jitpack.io/)](https://jitpack.io).
 
-### 🔹 `clear()`
-Completely clears the cache for all players.
+### 📁 Add the repository to the `<repositories>` section:
 
----
+```xml
+<repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+</repository>
 
-### 🔹 `clearPlayer(Player player)`
-Clears the cache only for the specified player.
+<dependency>
+    <groupId>com.github.fuzeblocks</groupId>
+    <artifactId>HomePlugin</artifactId>
+    <version>Tag</version> <!-- Replace Tag with the version -->
+</dependency>
 
----
+```
 
-### 🔹 `addAllPlayerHomes(Player player)`
-Loads all homes of the specified player from the persistent storage into the cache.
+## 🛠️ Gradle Dependency
 
----
+### 📁 Add the dependency to your build.gradle file:
+```xml
+repositories {
+    maven { url 'https://jitpack.io' }
+}
 
-## 🗂️ Internal Fields
-
-### 🗃️ `playerHomes`
-A `HashMap<UUID, HashMap<String, Location>>` that stores all cached homes, organized per player.
-
----
-
-## 💡 Example Usage
-
-```java
-CacheManager cacheManager = CacheManager.getInstance();
-
-// Get a player (example)
-Player player = Bukkit.getPlayer("examplePlayer");
-
-// Add a new home at a specific location
-Location homeLocation = new Location(world, x, y, z);
-cacheManager.addHomeInCache(player, "home1", homeLocation);
-
-// Retrieve all cached homes for the player
-HashMap<String, Location> homes = cacheManager.getHomesInCache(player);
-
-// Remove a specific home from cache
-cacheManager.delHomeInCache(player, "home1");
-
-// Clear the entire cache
-cacheManager.clear();
-
-// Clear cache for a specific player
-cacheManager.clearPlayer(player);
-
-// Load all player homes into the cache
-cacheManager.addAllPlayerHomes(player);
+dependencies {
+    implementation 'com.github.fuzeblocks:HomePlugin:Tag' // Replace Tag with the version
+}
+```
