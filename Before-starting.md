@@ -1,44 +1,52 @@
 # 🧩 HomePlugin – API Documentation
 
-Bienvenue dans la documentation de l'API de **HomePlugin**, développée par **FuzeBlocks**. Cette section est destinée aux développeurs souhaitant intégrer ou interagir avec le plugin via leur propre code.
+Welcome to the API documentation for **HomePlugin**, developed by **FuzeBlocks**. This section is intended for developers who want to integrate or interact with the plugin through their own code.
 
 ---
 
 ## 📦 Package: `fr.fuzeblocks.homeplugin.api.event`
 
-Ce package contient les événements liés à HomePlugin.
+This package contains events related to HomePlugin.
 
-### 📘 Méthode : `getType()`
+### 📘 Method: `getType()`
 
-Cette méthode retourne une énumération (`SyncMethod`) qui indique la méthode de synchronisation utilisée par le plugin.  
-Les valeurs possibles sont :
+This method returns an enumeration (`SyncMethod`) indicating the synchronization method used by the plugin.
+Possible values are:
 
-- `MYSQL` — si vous utilisez une base de données MySQL.  
-- `YAML` — si vous utilisez la configuration locale en fichiers YAML.
+* `MYSQL` — if you are using a MySQL database.
+* `YAML` — if you are using local configuration files in YAML format.
 
 ---
 
-##🛠️ Dépendance Maven
+## 🛠️ Maven Dependency
 
-Pour intégrer HomePlugin à votre projet Maven, utilisez [JitPack](https://jitpack.io).
+To integrate HomePlugin into your Maven project, use [[JitPack](https://jitpack.io/)](https://jitpack.io).
 
-### 📁 Ajouter le repository à la section `<repositories>` :
+### 📁 Add the repository to the `<repositories>` section:
+
 ```xml
 <repository>
     <id>jitpack.io</id>
     <url>https://jitpack.io</url>
 </repository>
+
+<dependency>
+    <groupId>com.github.fuzeblocks</groupId>
+    <artifactId>HomePlugin</artifactId>
+    <version>Tag</version> <!-- Replace Tag with the version -->
+</dependency>
+
 ```
 
-##🛠️ Dépendance Gradle
+## 🛠️ Gradle Dependency
 
-### 📁 Ajouter la dépendance dans votre fichier build.gradle :
+### 📁 Add the dependency to your build.gradle file:
 ```xml
 repositories {
     maven { url 'https://jitpack.io' }
 }
 
 dependencies {
-    implementation 'com.github.fuzeblocks:HomePlugin:Tag' // Remplacez Tag par la version
+    implementation 'com.github.fuzeblocks:HomePlugin:Tag' // Replace Tag with the version
 }
 ```
