@@ -1,39 +1,44 @@
-# HomePlugin API Documentation
+# 🧩 HomePlugin – API Documentation
 
-## Package: fr.fuzeblocks.homeplugin.api.event
+Bienvenue dans la documentation de l'API de **HomePlugin**, développée par **FuzeBlocks**. Cette section est destinée aux développeurs souhaitant intégrer ou interagir avec le plugin via leur propre code.
 
-This package contains events related to the HomePlugin.
+---
 
-### 'getType()': return an enum (SyncMethode) for example, if you use MYSQL the getter will be return 'MYSQL' and for YAML is 'YAML'
+## 📦 Package: `fr.fuzeblocks.homeplugin.api.event`
 
-## Developer reference (Maven)
-To build your project against this library, simply include one of the following references in your `pom.xml`:
+Ce package contient les événements liés à HomePlugin.
 
-### 1. via `jitpack.io`
-Add this to your **&lt;repositories&gt;** section:
+### 📘 Méthode : `getType()`
+
+Cette méthode retourne une énumération (`SyncMethod`) qui indique la méthode de synchronisation utilisée par le plugin.  
+Les valeurs possibles sont :
+
+- `MYSQL` — si vous utilisez une base de données MySQL.  
+- `YAML` — si vous utilisez la configuration locale en fichiers YAML.
+
+---
+
+##🛠️ Dépendance Maven
+
+Pour intégrer HomePlugin à votre projet Maven, utilisez [JitPack](https://jitpack.io).
+
+### 📁 Ajouter le repository à la section `<repositories>` :
 ```xml
 <repository>
-    <id>jitpack-repo</id>
+    <id>jitpack.io</id>
     <url>https://jitpack.io</url>
 </repository>
 ```
 
-In your **&lt;dependencies&gt;** section (Replace `VERSION` with the latest release)
+##🛠️ Dépendance Gradle
+
+### 📁 Ajouter la dépendance dans votre fichier build.gradle :
 ```xml
-	<dependency>
-	    <groupId>com.github.fuzeblocks</groupId>
-	    <artifactId>HomePlugin</artifactId>
-	    <version>Tag</version>
-	</dependency>
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+    implementation 'com.github.fuzeblocks:HomePlugin:Tag' // Remplacez Tag par la version
+}
 ```
-## Developer reference (Gradle)
-
-### 1. via `jitpack.io`
-Artifact (Replace `Tag` with the latest release)
-```gradle
-	dependencies {
-	        implementation 'com.github.fuzeblocks:HomePlugin:Tag' #Replace tag
-	}
-```
-
-
