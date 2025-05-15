@@ -1,12 +1,12 @@
-### Here is the list of known problems : 
+### Known Issues
 
-### "You can't cancel TeleportTask because TeleportTask it's null !"
+#### "You can't cancel TeleportTask because TeleportTask is null!"
 
-Called when you teleport in spawn or home.
+This error occurs when teleporting to spawn or home.
 
-How to fix it ?
+**How to fix it?**  
+Simply restart your server.
 
-Restart your server.
+---
 
-
-### If it doesn't work, please contact me or create an Issues at [here](https://github.com/fuzeblocks/HomePlugin/issues)
+If the issue persists, please [open an issue on GitHub](https://github.com/fuzeblocks/HomePlugin/issues) or contact me directly for support.
