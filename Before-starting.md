@@ -18,9 +18,13 @@ Possible values are:
 
 ---
 
+## API version : [![](https://jitpack.io/v/fuzeblocks/HomePlugin.svg)](https://jitpack.io/#fuzeblocks/HomePlugin)
+
+
+
 ## 🛠️ Maven Dependency
 
-To integrate HomePlugin into your Maven project, use [[JitPack](https://jitpack.io/)](https://jitpack.io).
+To integrate HomePlugin into your Maven project, use [JitPack](https://jitpack.io).
 
 ### 📁 Add the repository to the `<repositories>` section:
 
