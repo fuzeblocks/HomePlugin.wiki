@@ -1,38 +1,71 @@
-# CacheManager
+# 🧠 CacheManager – HomePlugin API
 
-The `CacheManager` class is responsible for managing a cache of player homes in the HomePlugin.
+The `CacheManager` class is responsible for managing the in-memory cache of player homes in the **HomePlugin**. It boosts performance by minimizing access to persistent storage (YAML or MySQL).
 
-## Methods
-- `addHomeInCache(Player player, String homeName, Location location)`: Adds a home to the cache for the specified player.
-- `getHomesInCache(Player player)`: Retrieves the homes cached for the specified player.
-- `delHomeInCache(Player player, String homeName)`: Removes a home from the cache for the specified player.
-- `clear()`: Clears the entire cache.
-- `clearPlayer(Player player)`: Clears the cache for the specified player.
-- `addAllPlayerHomes(Player player)`: Adds all homes of the specified player to the cache.
+---
 
-## Fields
-- `playerHomes`: A HashMap storing player homes.
+## 🧰 Available Methods
 
-### Example Usage:
+### 🔹 `addHomeInCache(Player player, String homeName, Location location)`
+Adds a home to the cache for the specified player.
+
+---
+
+### 🔹 `getHomesInCache(Player player)`
+Returns a `HashMap<String, Location>` containing all cached homes for the specified player.
+
+---
+
+### 🔹 `delHomeInCache(Player player, String homeName)`
+Removes a specific home from the cache for the given player.
+
+---
+
+### 🔹 `clear()`
+Completely clears the cache for all players.
+
+---
+
+### 🔹 `clearPlayer(Player player)`
+Clears the cache only for the specified player.
+
+---
+
+### 🔹 `addAllPlayerHomes(Player player)`
+Loads all homes of the specified player from the persistent storage into the cache.
+
+---
+
+## 🗂️ Internal Fields
+
+### 🗃️ `playerHomes`
+A `HashMap<UUID, HashMap<String, Location>>` that stores all cached homes, organized per player.
+
+---
+
+## 💡 Example Usage
+
 ```java
 CacheManager cacheManager = CacheManager.getInstance();
 
-// Adding a home to cache
+// Get a player (example)
 Player player = Bukkit.getPlayer("examplePlayer");
+
+// Add a new home at a specific location
 Location homeLocation = new Location(world, x, y, z);
 cacheManager.addHomeInCache(player, "home1", homeLocation);
 
-// Getting homes from cache
+// Retrieve all cached homes for the player
 HashMap<String, Location> homes = cacheManager.getHomesInCache(player);
 
-// Removing a home from cache
+// Remove a specific home from cache
 cacheManager.delHomeInCache(player, "home1");
 
-// Clearing cache
+// Clear the entire cache
 cacheManager.clear();
 
-// Clearing cache for a specific player
+// Clear cache for a specific player
 cacheManager.clearPlayer(player);
 
-// Adding all player homes to cache
+// Load all player homes into the cache
 cacheManager.addAllPlayerHomes(player);
