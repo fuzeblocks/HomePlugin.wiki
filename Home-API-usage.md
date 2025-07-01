@@ -1,4 +1,4 @@
-# HomePlugin API Documentation
+# Documentation for fr.fuzeblocks.homeplugin.home.*
 
 The HomePlugin API provides functionality for managing player homes in a Minecraft server. The plugin supports two storage mechanisms: YAML and MySQL. Each storage mechanism uses a different `HomeManager` class.
 
