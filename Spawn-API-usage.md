@@ -1,4 +1,4 @@
-# GitHub Wiki for fr.fuzeblocks.homeplugin.spawn
+# Documentation for fr.fuzeblocks.homeplugin.spawn
 
 ## YAML SpawnManager
 
