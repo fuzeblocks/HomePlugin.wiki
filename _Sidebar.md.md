@@ -9,3 +9,4 @@
 - 🌐 [Spawn API usage](Spawn-API-usage)
 - 🗣️ [Language File Update GUIDE](Language-File-Update-GUIDE)
 - ⚙️ [Plugin API](Plugin-API)
+- 🚀 [Teleportation API](Teleportation-API-usage)
