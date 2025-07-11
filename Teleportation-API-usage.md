@@ -1,97 +1,75 @@
-# Documentation for `fr.fuzeblocks.homeplugin.task.TeleportationManager`
-
-`TeleportationManager` is a utility class that manages the initiation of teleportation tasks for players to their homes or to the spawn point.
+# Documentation for `fr.fuzeblocks.homeplugin.task.TeleportationManager` and `CancelTask`
 
 ---
 
-## Description
+## `TeleportationManager`
 
-This class provides static methods to start teleportation processes for players with appropriate messaging, task scheduling, and status management. It acts as a high-level interface wrapping `TaskManager` functionality and handles task registration in `TaskSaveUtils`.
+**Responsibility:**  
+Manages starting teleportation tasks for players to a home or to spawn, including sending messages and tracking tasks.
 
----
+### Main methods:
 
-## Methods
+- `teleportPlayerToHome(Player player, String homeName)`  
+  Initiates teleportation to a specified home by sending a message, creating and starting a `TaskManager` task, and updating the player’s status.
 
-### `public static void teleportPlayerToHome(Player player, String homeName)`
+- `teleportPlayerToSpawn(Player player)`  
+  Initiates teleportation to the spawn with similar logic.
 
-- Starts a teleportation task to the specified home for the given player.
-- Sends a teleport start message to the player including the home name.
-- Retrieves the home location via `HomePlugin.getHomeManager()`.
-- Creates a new `TaskManager` configured for home teleportation.
-- Starts the teleport task and sets player status to teleporting.
-- Registers the task in `TaskSaveUtils` for tracking.
+### Messages sent:
 
-**Parameters:**
+- `sendHomeTeleportMessage`: sends a custom message for home teleportation.
+- `sendSpawnTeleportMessage`: sends a message for spawn teleportation.
 
-- `player` — the player to teleport.
-- `homeName` — the name of the home to teleport to.
+### Task management:
 
----
-
-### `public static void teleportPlayerToSpawn(Player player)`
-
-- Starts a teleportation task to the spawn location for the given player.
-- Sends a teleport start message for spawn to the player.
-- Creates a new `TaskManager` configured for spawn teleportation.
-- Starts the teleport task and sets player status to teleporting.
-- Registers the task in `TaskSaveUtils`.
-
-**Parameters:**
-
-- `player` — the player to teleport.
+- Registers `TaskManager` instances in `TaskSaveUtils` for tracking.
 
 ---
 
-### `private static void sendHomeTeleportMessage(Player player, String homeName)`
+## Cancelling an ongoing teleport with `CancelTask`
 
-- Sends a localized message to the player indicating the start of teleportation to a home.
-- Message is prefixed by the translation of `Language.Start-of-teleportation` key.
+The `CancelTask` class handles cancelling ongoing teleportation tasks.
 
-**Parameters:**
+### How `cancelTeleportTask(TaskManager taskManager)` works:
 
-- `player` — the player to notify.
-- `homeName` — the home name included in the message.
+- Checks that the task manager is not null.
+- Retrieves the player linked to the task.
+- Calls the `OnTeleportTaskCancelledEvent` event, allowing other plugins or listeners to cancel or prevent the cancellation.
+- If the event is not cancelled, calls `cancelTeleportTask()` on `TaskManager`, which:
+  - Cancels the scheduled Bukkit tasks (`teleportTask` and `titleTask`).
+  - Resets the player’s title and status.
+  - Sends a cancellation message to the player.
+- Removes the `TaskManager` instance for the player from `TaskSaveUtils`.
+- Handles `TeleportTaskException` if the task is already cancelled or non-existent.
 
----
+### Usage:
 
-### `private static void sendSpawnTeleportMessage(Player player)`
+To cancel an ongoing teleport:
 
-- Sends a localized message to the player indicating the start of teleportation to spawn.
-- Uses the translation key `Language.Start-of-teleportation-for-spawn`.
-
-**Parameters:**
-
-- `player` — the player to notify.
-
----
-
-### `private static void setTaskManagerInstance(Player player, TaskManager taskManager)`
-
-- Registers the `TaskManager` instance for the player in `TaskSaveUtils`.
-
-**Parameters:**
-
-- `player` — the player associated with the task.
-- `taskManager` — the task manager instance to register.
+1. Retrieve the `TaskManager` instance via `TaskSaveUtils.getTaskManagerInstance(player)`.
+2. Call `CancelTask.cancelTeleportTask(taskManager)`.
 
 ---
 
-## Usage Example
+## Practical example
 
 ```java
-// Teleport a player to a home called "myHome"
-TeleportationManager.teleportPlayerToHome(player, "myHome");
+Player player = ...;
+TaskManager taskManager = TaskSaveUtils.getTaskManagerInstance(player);
 
-// Teleport a player to spawn
-TeleportationManager.teleportPlayerToSpawn(player);
+if (taskManager != null) {
+    CancelTask.cancelTeleportTask(taskManager);
+}
 ````
+
+This code properly interrupts the teleportation, notifies the player, triggers the cancellation event, and cleans up related data.
 
 ---
 
 ## Notes
 
-* This class does not handle teleport task cancellation or status checks; these are managed separately.
-* Relies on `HomePlugin` API to get home locations and language strings.
-* Interacts closely with `TaskManager` and `TaskSaveUtils` for task lifecycle and tracking.
+* The system uses custom Bukkit events to allow integration with other plugins.
+* Player status management is handled via `StatusManager` through `TaskManager`.
+* Cancellation messaging and logic are implemented inside `TaskManager.cancelTeleportTask()`.
 
 ```
