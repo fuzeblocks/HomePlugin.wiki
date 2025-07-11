@@ -1,4 +1,3 @@
-```markdown
 # 🏠 HomePlugin – Home Limit Permissions
 
 This page explains how to manage home limits per player or group using permissions in **HomePlugin**.
@@ -66,4 +65,3 @@ This feature is currently in development and will provide flexible and precise h
 ---
 
 *Thanks to the community for the suggestion and ongoing feedback!*
-```
