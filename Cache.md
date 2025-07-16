@@ -1,45 +1,106 @@
 # 🧠 CacheManager – HomePlugin API
 
-The `CacheManager` class is responsible for managing the in-memory cache of player homes in the **HomePlugin**. It boosts performance by minimizing access to persistent storage (YAML or MySQL).
+The `CacheManager` class manages the in-memory cache of player homes, spawns, and TPA requests in **HomePlugin**. It optimizes performance by minimizing access to persistent storage (YAML files or Redis).
 
 ---
 
 ## 🧰 Available Methods
 
-### 🔹 `addHomeInCache(Player player, String homeName, Location location)`
-Adds a home to the cache for the specified player.
+### 🔹 `addTpaRequest(UUID sender, UUID target)`
+
+Adds a TPA request from player `sender` to player `target` in the cache.
 
 ---
 
-### 🔹 `getHomesInCache(Player player)`
-Returns a `HashMap<String, Location>` containing all cached homes for the specified player.
+### 🔹 `getTpaRequest(UUID sender)`
+
+Returns the UUID of the target player for a TPA request sent by `sender`, or `null` if none exists.
 
 ---
 
-### 🔹 `delHomeInCache(Player player, String homeName)`
-Removes a specific home from the cache for the given player.
+### 🔹 `hasTpaRequest(UUID sender)`
+
+Checks if a TPA request exists for `sender`.
 
 ---
 
-### 🔹 `clear()`
-Completely clears the cache for all players.
+### 🔹 `removeTpaRequest(UUID sender)`
+
+Removes the TPA request of `sender`.
 
 ---
 
-### 🔹 `clearPlayer(Player player)`
-Clears the cache only for the specified player.
+### 🔹 `getAllTpaSenders()`
+
+Returns a set of UUIDs for all players who have sent TPA requests in the cache.
 
 ---
 
-### 🔹 `addAllPlayerHomes(Player player)`
-Loads all homes of the specified player from the persistent storage into the cache.
+### 🔹 `addHome(UUID playerId, String homeName, Location location)`
+
+Adds or updates the home `homeName` for the player identified by `playerId` in the cache.
+
+---
+
+### 🔹 `removeHome(UUID playerId, String homeName)`
+
+Removes the home `homeName` for player `playerId` from the cache.
+
+---
+
+### 🔹 `getHomes(UUID playerId)`
+
+Returns a map of home names to their locations for player `playerId`.
+
+---
+
+### 🔹 `clearHomes(UUID playerId)`
+
+Removes all homes for player `playerId` from the cache.
+
+---
+
+### 🔹 `clearAllHomes()`
+
+Removes all homes for all players from the cache and persistent storage (Redis or local).
+
+---
+
+### 🔹 `loadAllHomesToCache(Player player)`
+
+Loads all homes of the player from the main `HomeManager` into the cache.
+
+---
+
+### 🔹 `setSpawn(Location location)`
+
+Sets the global spawn location in the cache.
+
+---
+
+### 🔹 `getSpawn()`
+
+Retrieves the global spawn location from the cache.
+
+---
+
+### 🔹 `clearSpawn()`
+
+Clears the global spawn location from the cache.
+
+---
+
+### 🔹 `isUsingRedis()`
+
+Returns whether Redis is used for storage or local storage.
 
 ---
 
 ## 🗂️ Internal Fields
 
-### 🗃️ `playerHomes`
-A `HashMap<UUID, HashMap<String, Location>>` that stores all cached homes, organized per player.
+* `useRedis`: Boolean indicating if Redis is used.
+* `jedis`: Redis client instance (`JedisPooled`), null if using local storage.
+* `tpaRequestStore`, `homeStore`, `spawnStore`: Storage abstractions (Redis or local).
 
 ---
 
@@ -48,24 +109,23 @@ A `HashMap<UUID, HashMap<String, Location>>` that stores all cached homes, organ
 ```java
 CacheManager cacheManager = CacheManager.getInstance();
 
-// Get a player (example)
-Player player = Bukkit.getPlayer("examplePlayer");
+// Add a home
+cacheManager.addHome(player.getUniqueId(), "myHome", location);
 
-// Add a new home at a specific location
-Location homeLocation = new Location(world, x, y, z);
-cacheManager.addHomeInCache(player, "home1", homeLocation);
+// Retrieve all homes of a player
+Map<String, Location> homes = cacheManager.getHomes(player.getUniqueId());
 
-// Retrieve all cached homes for the player
-HashMap<String, Location> homes = cacheManager.getHomesInCache(player);
+// Remove a home
+cacheManager.removeHome(player.getUniqueId(), "myHome");
 
-// Remove a specific home from cache
-cacheManager.delHomeInCache(player, "home1");
+// Load all player homes into cache
+cacheManager.loadAllHomesToCache(player);
 
-// Clear the entire cache
-cacheManager.clear();
+// Clear all homes for all players
+cacheManager.clearAllHomes();
 
-// Clear cache for a specific player
-cacheManager.clearPlayer(player);
-
-// Load all player homes into the cache
-cacheManager.addAllPlayerHomes(player);
+// Manage spawn
+cacheManager.setSpawn(spawnLocation);
+Location spawn = cacheManager.getSpawn();
+cacheManager.clearSpawn();
+```
