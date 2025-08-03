@@ -1,4 +1,4 @@
-```markdown
+```
 ## `/lang [update|merge|set]` – Manage language files
 
 This command allows server administrators to manage, update, and switch language files used by the plugin.
