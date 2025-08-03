@@ -1,15 +1,26 @@
-### 🔄 Language File Update Notice
+## `/lang [update, merge, set]` – Manage language files
 
-A future update will introduce **automatic updates** to the language file.
-Until then, to ensure your plugin runs correctly and all translations are applied, please follow this manual procedure during each plugin update:
+Dynamically manage the plugin’s language files.
 
-#### ✅ Recommended steps during an update:
+### 📘 Available Subcommands:
 
-1. **Back up** your current `yourLanguage.yml` file if you have customized any messages.
-2. **Delete** the existing `yourLanguage.yml` file from the plugin folder (usually located at `plugins/HomePlugin/yourLanguage.yml`).
-3. **Restart the server** or reload the plugin. A **new, updated `yourLanguage.yml` file** will be automatically generated, containing all new keys and categories.
-4. **Manually reapply your custom translations** to the new file.
+- `/lang update` – Adds missing or outdated keys from the default language file to the current one.
+- `/lang merge` – Merges new keys into the existing language file **without overwriting** custom values.
+- `/lang set <language>` – Sets the active language (e.g., `en`, `fr`).
 
-This process prevents missing key errors and ensures compatibility with newly added features or messages.
+---
 
-> ℹ️ *An upcoming update will handle language file updates automatically.*
+### ⚠️ Deprecated: Manual Language File Update
+
+> This manual process is now **deprecated** due to the introduction of `/lang update` and `/lang merge`.
+
+Previous versions of the plugin required you to manually manage the language file during updates. This is no longer necessary but is kept here for legacy users:
+
+#### Old Manual Procedure (Deprecated):
+
+1. **Back up** your current `yourLanguage.yml` file if you have custom messages.
+2. **Delete** the old `yourLanguage.yml` file from the plugin folder (`plugins/HomePlugin/yourLanguage.yml`).
+3. **Restart the server** or reload the plugin. A **new language file** will be generated with all updated keys.
+4. **Manually reapply** your custom translations.
+
+> ℹ️ You should now use `/lang update` or `/lang merge` to keep your language file up to date **without losing custom content**.
