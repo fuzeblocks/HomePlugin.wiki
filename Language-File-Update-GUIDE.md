@@ -1,26 +1,66 @@
-## `/lang [update, merge, set]` – Manage language files
+```markdown
+## `/lang [update|merge|set]` – Manage language files
 
-Dynamically manage the plugin’s language files.
-
-### 📘 Available Subcommands:
-
-- `/lang update` – Adds missing or outdated keys from the default language file to the current one.
-- `/lang merge` – Merges new keys into the existing language file **without overwriting** custom values.
-- `/lang set <language>` – Sets the active language (e.g., `en`, `fr`).
+This command allows server administrators to manage, update, and switch language files used by the plugin.
 
 ---
 
-### ⚠️ Deprecated: Manual Language File Update
+### 📘 Subcommands
 
-> This manual process is now **deprecated** due to the introduction of `/lang update` and `/lang merge`.
+#### `/lang update`
+Creates a backup of the current language file, regenerates the default version, and merges in any missing keys **without overwriting existing customizations**.
 
-Previous versions of the plugin required you to manually manage the language file during updates. This is no longer necessary but is kept here for legacy users:
+- 🔄 Automatically merges new keys after plugin updates.
+- 🛡️ Your existing custom translations are preserved.
+- ✅ Recommended after plugin updates to avoid missing messages.
 
-#### Old Manual Procedure (Deprecated):
+**Usage:**
+```
 
-1. **Back up** your current `yourLanguage.yml` file if you have custom messages.
-2. **Delete** the old `yourLanguage.yml` file from the plugin folder (`plugins/HomePlugin/yourLanguage.yml`).
-3. **Restart the server** or reload the plugin. A **new language file** will be generated with all updated keys.
-4. **Manually reapply** your custom translations.
+/lang update
 
-> ℹ️ You should now use `/lang update` or `/lang merge` to keep your language file up to date **without losing custom content**.
+```
+
+---
+
+#### `/lang merge <editedFile> <latestFile>`
+Merges **missing keys only** from the latest version of the language file into a manually edited one. Does **not** overwrite existing values.
+
+- Useful for comparing and updating custom language files offline or between servers.
+
+**Usage:**
+```
+
+/lang merge en\_custom.yml en\_latest.yml
+
+```
+
+---
+
+#### `/lang set <language>`
+Sets the active language used by the plugin and saves it to `config.yml`.
+
+- Accepted values depend on the available language files (e.g., `EN`, `FR`).
+- Case-insensitive.
+
+**Usage:**
+```
+
+/lang set fr
+
+```
+
+---
+
+### ⚠️ Deprecated Manual Language File Update
+
+> The following manual process is **no longer recommended** and has been replaced by `/lang update` and `/lang merge`.
+
+#### Deprecated steps:
+1. **Back up** your current `yourLanguage.yml`.
+2. **Delete** it from the plugin folder (`plugins/HomePlugin/`).
+3. **Restart the server** to generate a new file.
+4. **Manually reapply** your translations.
+
+> ℹ️ Use `/lang update` instead to automatically merge new keys without losing your custom messages.
+```
