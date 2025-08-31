@@ -1,106 +1,114 @@
 # 🧠 CacheManager – HomePlugin API
 
-The `CacheManager` class manages the in-memory cache of player homes, spawns, and TPA requests in **HomePlugin**. It optimizes performance by minimizing access to persistent storage (YAML files or Redis).
+The `CacheManager` class centralizes the in-memory cache and persistent storage (Redis or local) for:
+- 🏠 Homes  
+- 📍 Spawn  
+- 🔄 TPA requests  
+- 🎲 RTP requests (new in 0.8)  
+
+It abstracts the backend so the plugin can transparently use **Redis** or **local storage** depending on the configuration.
 
 ---
 
 ## 🧰 Available Methods
 
-### 🔹 `addTpaRequest(UUID sender, UUID target)`
+### 🔹 TPA Requests
 
-Adds a TPA request from player `sender` to player `target` in the cache.
+- `addTpaRequest(UUID sender, UUID target)`  
+  Adds a TPA request from `sender` to `target`.
 
----
+- `hasTpaRequest(UUID sender, UUID target)`  
+  Checks if a TPA request exists from `sender` to `target`.
 
-### 🔹 `getTpaRequest(UUID sender)`
+- `removeTpaRequest(UUID sender, UUID target)`  
+  Removes the TPA request of `sender` to `target`.
 
-Returns the UUID of the target player for a TPA request sent by `sender`, or `null` if none exists.
+- `getTargetWithSender(UUID sender)`  
+  Returns the target UUID for the given sender, or `null` if none.
 
----
+- `hasIncomingTpa(UUID target)`  
+  Checks if a player `target` has incoming TPA requests.
 
-### 🔹 `hasTpaRequest(UUID sender)`
+- `getSenderForTarget(UUID target)`  
+  Returns the sender UUID for a given target.
 
-Checks if a TPA request exists for `sender`.
+- `getTpaTarget(UUID senderId)`  
+  Returns the target UUID for a given sender.
 
----
-
-### 🔹 `removeTpaRequest(UUID sender)`
-
-Removes the TPA request of `sender`.
-
----
-
-### 🔹 `getAllTpaSenders()`
-
-Returns a set of UUIDs for all players who have sent TPA requests in the cache.
+- `getAllTpaSenders()`  
+  Returns all UUIDs of players who sent TPA requests.
 
 ---
 
-### 🔹 `addHome(UUID playerId, String homeName, Location location)`
+### 🔹 Homes
 
-Adds or updates the home `homeName` for the player identified by `playerId` in the cache.
+- `addHome(UUID playerId, String homeName, Location location)`  
+  Adds or updates a home for the player.
 
----
+- `removeHome(UUID playerId, String homeName)`  
+  Removes a home from the player.
 
-### 🔹 `removeHome(UUID playerId, String homeName)`
+- `getHomes(UUID playerId)`  
+  Returns all homes of the player as a map (`homeName → Location`).
 
-Removes the home `homeName` for player `playerId` from the cache.
+- `clearHomes(UUID playerId)`  
+  Removes all homes of a player.
 
----
+- `clearAllHomes()`  
+  Removes all homes for all players.
 
-### 🔹 `getHomes(UUID playerId)`
-
-Returns a map of home names to their locations for player `playerId`.
-
----
-
-### 🔹 `clearHomes(UUID playerId)`
-
-Removes all homes for player `playerId` from the cache.
+- `loadAllHomesToCache(Player player)`  
+  Loads all homes from the `HomeManager` into the cache for the given player.
 
 ---
 
-### 🔹 `clearAllHomes()`
+### 🔹 Spawn
 
-Removes all homes for all players from the cache and persistent storage (Redis or local).
+- `setSpawn(Location location)`  
+  Sets the global spawn location.
 
----
+- `getSpawn()`  
+  Retrieves the global spawn location.
 
-### 🔹 `loadAllHomesToCache(Player player)`
-
-Loads all homes of the player from the main `HomeManager` into the cache.
-
----
-
-### 🔹 `setSpawn(Location location)`
-
-Sets the global spawn location in the cache.
+- `clearSpawn()`  
+  Clears the global spawn location.
 
 ---
 
-### 🔹 `getSpawn()`
+### 🔹 RTP (Random Teleportation)
 
-Retrieves the global spawn location from the cache.
+- `addRtpRequest(UUID playerId, Long timestamp)`  
+  Registers an RTP request with its timestamp (used for cooldowns).
+
+- `getRtpRequest(UUID playerId)`  
+  Retrieves the timestamp of the last RTP request for a player.
+
+- `removeRtpRequest(UUID playerId)`  
+  Removes an RTP request for a player.
+
+- `hasRtpRequest(UUID playerId)`  
+  Checks if a player has an active RTP request.
+
+- `getAllRtpRequests()`  
+  Returns all RTP requests as a map (`UUID → timestamp`).
 
 ---
 
-### 🔹 `clearSpawn()`
+### 🔹 Utility
 
-Clears the global spawn location from the cache.
-
----
-
-### 🔹 `isUsingRedis()`
-
-Returns whether Redis is used for storage or local storage.
+- `isUsingRedis()`  
+  Returns whether Redis is enabled as the backend.
 
 ---
 
 ## 🗂️ Internal Fields
 
-* `useRedis`: Boolean indicating if Redis is used.
-* `jedis`: Redis client instance (`JedisPooled`), null if using local storage.
-* `tpaRequestStore`, `homeStore`, `spawnStore`: Storage abstractions (Redis or local).
+- `useRedis`: Whether Redis is used.  
+- `jedis`: Redis client (`JedisPooled`) or `null` if local.  
+- `tpaRequestStore`: Stores TPA requests (Redis/local).  
+- `homeStore`: Stores player homes (Redis/local).  
+- `spawnStore`: Stores spawn (Redis/local).  
+- `rtpRequestStore`: Stores RTP requests (Redis/local).  
 
 ---
 
@@ -109,23 +117,24 @@ Returns whether Redis is used for storage or local storage.
 ```java
 CacheManager cacheManager = CacheManager.getInstance();
 
-// Add a home
-cacheManager.addHome(player.getUniqueId(), "myHome", location);
-
-// Retrieve all homes of a player
+// --- Homes ---
+cacheManager.addHome(player.getUniqueId(), "base", location);
 Map<String, Location> homes = cacheManager.getHomes(player.getUniqueId());
+cacheManager.removeHome(player.getUniqueId(), "base");
 
-// Remove a home
-cacheManager.removeHome(player.getUniqueId(), "myHome");
-
-// Load all player homes into cache
-cacheManager.loadAllHomesToCache(player);
-
-// Clear all homes for all players
-cacheManager.clearAllHomes();
-
-// Manage spawn
+// --- Spawn ---
 cacheManager.setSpawn(spawnLocation);
 Location spawn = cacheManager.getSpawn();
 cacheManager.clearSpawn();
+
+// --- TPA ---
+cacheManager.addTpaRequest(playerA.getUniqueId(), playerB.getUniqueId());
+boolean exists = cacheManager.hasTpaRequest(playerA.getUniqueId(), playerB.getUniqueId());
+cacheManager.removeTpaRequest(playerA.getUniqueId(), playerB.getUniqueId());
+
+// --- RTP ---
+cacheManager.addRtpRequest(player.getUniqueId(), System.currentTimeMillis());
+boolean hasCooldown = cacheManager.hasRtpRequest(player.getUniqueId());
+long lastUse = cacheManager.getRtpRequest(player.getUniqueId());
+cacheManager.removeRtpRequest(player.getUniqueId());
 ```
