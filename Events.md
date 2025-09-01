@@ -1,228 +1,323 @@
-Here are a list with the existing event :
+````markdown
+# 📖 HomePlugin Events Documentation
 
+This page describes all available events in the **HomePlugin**.  
+All events inherit from the `OnEventAction` class and implement `Cancellable`.
 
+---
 
-# OnHomeCreatedEvent 
+## 📑 Table of Contents
 
-**Description:**  
-The `OnHomeCreateEvent` is triggered when a player creates a home.
+- [🔹 OnHomeCreatedEvent](#-onhomecreatedevent)  
+- [🔹 OnHomeDeletedEvent](#-onhomedeletedevent)  
+- [🔹 OnHomeTeleportEvent](#-onhometeleportevent)  
+- [🔹 OnRtpEvent](#-onrtpevent)  
+- [🔹 OnSpawnCreatedEvent](#-onspawncreatedevent)  
+- [🔹 OnSpawnDeletedEvent](#-onspawndeletedevent)  
+- [🔹 OnSpawnTeleportEvent](#-onspawnteleportevent)  
+- [🔹 OnTeleportTaskCancelledEvent](#-onteleporttaskcancelledevent)  
+- [🔹 OnTpaCreatedEvent](#-ontpacreatedevent)  
+- [🔹 OnTpaAcceptedEvent](#-ontpaacceptedevent)  
+- [🔹 OnTpaDeniedEvent](#-ontpadeniedevent)  
 
-**Constructors:**  
-- `OnHomeCreatedEvent(Player player, Location location, SyncMethod type, String homeName)`
+---
 
-**Methods:**
-- `getHomeName()`: Returns the name of the home being created.
-- `setHomeName(String homeName)`: Sets the name of the home.
-- `getType()`: See HomePage
-- `isCancelled()`: Checks if the event is cancelled.
-- `setCancelled(boolean b)`: Sets the event as cancelled or not.
-- `getPlayer()`: Returns the player who created the home.
-- `getLocation()`: Returns the location of the home.
-- `setLocation(Location location)`: Sets the location of the home.
+## 🔹 OnHomeCreatedEvent
 
-**Example Usage:**
+**Description**  
+✨ Triggered when a player creates a home.
+
+**Constructors**  
 ```java
-// Example of using the OnHomeCreatedEvent
+OnHomeCreatedEvent(Player player, Location location, String homeName)
+````
+
+**Methods**
+
+* 👤 `getPlayer()` → Returns the player.
+* 📍 `getLocation()` → Returns the home location.
+* 🏠 `getHomeName()` → Returns the home name.
+* ✏️ `setHomeName(String homeName)` → Sets the home name.
+* ⛔ `isCancelled()` / `setCancelled(boolean)`
+
+**Example**
+
+```java
 @EventHandler
-public void onHomeCreatedEvent(OnHomeCreatedEvent event) {
-    Player player = event.getPlayer();
-    String homeName = event.getHomeName();
-    Location location = event.getLocation();
-    
-    // Your logic here
+public void onHomeCreated(OnHomeCreatedEvent event) {
+    Player p = event.getPlayer();
+    String home = event.getHomeName();
+    Location loc = event.getLocation();
 }
 ```
 
+---
 
+## 🔹 OnHomeDeletedEvent
 
-# OnHomeDeletedEvent 
+**Description**
+🗑️ Triggered when a player deletes a home.
 
-**Description:**  
-The `OnHomeDeletedEvent` is triggered when a player deletes a home.
+**Constructors**
 
-**Constructors:**  
-- `OnHomeDeletedEvent(Player player, Location location, SyncMethod type, String homeName)`
-
-**Methods:**
-- `getHomeName()`: Returns the name of the home being deleted.
-- `getType()`: See HomePage
-- `isCancelled()`: Checks if the event is cancelled.
-- `setCancelled(boolean b)`: Sets the event as cancelled or not.
-- `getPlayer()`: Returns the player who deleted the home.
-- `getLocation()`: Returns the location of the home.
-
-**Example Usage:**
 ```java
-// Example of using the OnHomeDeletedEvent
+OnHomeDeletedEvent(Player player, Location location, String homeName)
+```
+
+**Methods**
+Same as `OnHomeCreatedEvent`.
+
+**Example**
+
+```java
 @EventHandler
-public void onHomeDeletedEvent(OnHomeDeletedEvent event) {
-    Player player = event.getPlayer();
-    String homeName = event.getHomeName();
-    Location location = event.getLocation();
-    SyncMethod type = event.getType();
-    
-    if (type == SyncMethod.MYSQL) {
-        // logic
-    } else {
-        // logic
-    }
+public void onHomeDeleted(OnHomeDeletedEvent event) {
+    Player p = event.getPlayer();
+    String home = event.getHomeName();
 }
 ```
 
+---
 
-# OnHomeTeleportEvent 
+## 🔹 OnHomeTeleportEvent
 
-**Description:**  
-The `OnHomeTeleportEvent` is triggered when a player teleports to their home.
+**Description**
+🚀 Triggered when a player teleports to a home.
 
-**Constructors:**  
-- `OnHomeTeleportEvent(Player player, Location homeLocation)`: Constructs a new `OnHomeTeleportEvent`.
+**Constructors**
 
-**Methods:**
-- `getPlayer()`: Returns the player who teleported.
-- `setPlayer(Player player)`: Sets the player who teleported.
-- `getHomeLocation()`: Returns the location of the home the player teleported to.
-- `setHomeLocation(Location homeLocation)`: Sets the location of the home the player teleported to.
-- `isCancelled()`: Checks if the event is cancelled.
-- `setCancelled(boolean cancelled)`: Sets the event as cancelled or not.
-
-**Example Usage:**
 ```java
-// Example of using the OnHomeTeleportEvent
+OnHomeTeleportEvent(Player player, Location location, String homeName)
+```
+
+**Methods**
+Same as `OnHomeCreatedEvent`.
+
+**Example**
+
+```java
 @EventHandler
-public void onHomeTeleportEvent(OnHomeTeleportEvent event) {
-    Player player = event.getPlayer();
-    Location homeLocation = event.getHomeLocation();
-    
-    // Your logic here
+public void onHomeTeleport(OnHomeTeleportEvent event) {
+    Player p = event.getPlayer();
+    Location loc = event.getLocation();
 }
 ```
 
+---
 
-# OnSpawnCreatedEvent
+## 🔹 OnRtpEvent
 
-**Description:**  
-The `OnSpawnCreatedEvent` is triggered when a player creates a spawn point.
+**Description**
+🎲 Triggered when a player uses `/rtp`.
 
-**Constructors:**  
-- `OnSpawnCreatedEvent(Player player, Location location, SyncMethod type)`: Constructs a new `OnSpawnCreatedEvent`.
+**Constructors**
 
-**Methods:**
-- `getPlayer()`: Returns the player who created the spawn point.
-- `getLocation()`: Returns the location of the spawn point.
-- `setLocation(Location location)`: Sets the location of the spawn point.
-- `getType()`: See HomePage
-- `isCancelled()`: Checks if the event is cancelled.
-- `setCancelled(boolean cancelled)`: Sets the event as cancelled or not.
-
-**Example Usage:**
 ```java
-// Example of using the OnSpawnCreatedEvent 
+OnRtpEvent(Player player, Location location)
+```
+
+**Methods**
+
+* 👤 `getPlayer()`
+* 📍 `getLocation()`
+* ⛔ `isCancelled()` / `setCancelled(boolean)`
+
+**Example**
+
+```java
 @EventHandler
-public void onSpawnCreatedEvent(OnSpawnCreatedEvent event) {
-    Player player = event.getPlayer();
-    Location location = event.getLocation();
-    SyncMethod type = event.getType();
-    
-    if (type == SyncMethod.MYSQL) {
-        // Spawn creation logic
-    } else {
-       
-    }
+public void onRtp(OnRtpEvent event) {
+    Player p = event.getPlayer();
+    Location loc = event.getLocation();
 }
 ```
 
+---
 
-# OnSpawnDeletedEvent
+## 🔹 OnSpawnCreatedEvent
 
-**Description:**  
-The `OnSpawnDeletedEvent` is triggered when a player deletes a spawn point.
+**Description**
+✨ Triggered when a spawn is set.
 
-**Constructors:**  
-- `OnSpawnDeletedEvent(Player player, Location location, SyncMethod type)`: Constructs a new `OnSpawnDeletedEvent`.
+**Constructors**
 
-**Methods:**
-- `getPlayer()`: Returns the player who deleted the spawn point.
-- `getLocation()`: Returns the location of the spawn point.
-- `setLocation(Location location)`: Sets the location of the spawn point.
-- `getType()`: See HomePage
-- `isCancelled()`: Checks if the event is cancelled.
-- `setCancelled(boolean cancelled)`: Sets the event as cancelled or not.
-
-**Example Usage:**
 ```java
-// Example of using the OnSpawnDeletedEvent 
+OnSpawnCreatedEvent(Player player, Location location)
+```
+
+**Methods**
+Inherited from `OnEventAction`.
+
+**Example**
+
+```java
 @EventHandler
-public void onSpawnDeletedEvent(OnSpawnDeletedEvent event) {
-    Player player = event.getPlayer();
-    Location location = event.getLocation();
-     SyncMethod type = event.getType();
-    
-    if (type == SyncMethod.MYSQL) {
-        // logic
-    } else {
-        // logic
-    }
+public void onSpawnCreated(OnSpawnCreatedEvent event) {
+    Player p = event.getPlayer();
+    Location loc = event.getLocation();
 }
 ```
 
+---
 
+## 🔹 OnSpawnDeletedEvent
 
-# OnSpawnTeleportEvent
+**Description**
+🗑️ Triggered when a spawn is deleted.
 
-**Description:**  
-The `OnSpawnTeleportEvent` is triggered when a player teleports to a spawn point.
+**Constructors**
 
-**Constructors:**  
-- `OnSpawnTeleportEvent(Player player, Location spawnLocation)`: Constructs a new `OnSpawnTeleportEvent` event.
-
-**Methods:**
-- `getPlayer()`: Returns the player who teleported to the spawn point.
-- `setPlayer(Player player)`: Sets the player who teleported to the spawn point.
-- `getSpawnLocation()`: Returns the location of the spawn point.
-- `setSpawnLocation(Location spawnLocation)`: Sets the location of the spawn point.
-- `isCancelled()`: Checks if the event is cancelled.
-- `setCancelled(boolean cancelled)`: Sets the event as cancelled or not.
-
-**Example Usage:**
 ```java
-// Example of using the OnSpawnTeleportEvent 
+OnSpawnDeletedEvent(Player player, Location location)
+```
+
+**Methods**
+Inherited from `OnEventAction`.
+
+**Example**
+
+```java
 @EventHandler
-public void onSpawnTeleportEvent(OnSpawnTeleportEvent event) {
-    Player player = event.getPlayer();
-    Location spawnLocation = event.getSpawnLocation();
-    
-    // Your logic here
+public void onSpawnDeleted(OnSpawnDeletedEvent event) {
+    Player p = event.getPlayer();
+    Location loc = event.getLocation();
 }
 ```
 
+---
 
-# OnTeleportTaskCancelledEvent
+## 🔹 OnSpawnTeleportEvent
 
-**Description:**  
-The `OnTeleportTaskCancelledEvent` is triggered when a teleport task is canceled.
+**Description**
+🚀 Triggered when a player teleports to spawn.
 
-**Constructors:**  
-- `OnTeleportTaskCanceled(Player player, Location homelocation, String homeName, Task task)`: Constructs a new `OnTeleportTaskCancelledEvent`.
+**Constructors**
 
-**Methods:**
-- `getPlayer()`: Returns the player associated with the canceled teleport task.
-- `getHomelocation()`: Returns the home location of the canceled teleport task.
-- `getHomeName()`: Returns the name of the home associated with the canceled teleport task.
-- `getTask()`: Returns the canceled teleport task.
-- `isCancelled()`: Checks if the event is cancelled.
-- `setCancelled(boolean cancelled)`: Sets the event as cancelled or not.
-
-**Example Usage:**
 ```java
-// Example of using the OnTeleportTaskCancelledEvent
+OnSpawnTeleportEvent(Player player, Location location)
+```
+
+**Methods**
+Inherited from `OnEventAction`.
+
+**Example**
+
+```java
 @EventHandler
-public void onTeleportTaskCancelledEvent(OnTeleportTaskCancelledEvent event) {
-    Player player = event.getPlayer();
-    Location homeLocation = event.getHomelocation();
-    String homeName = event.getHomeName();
-    Task task = event.getTask();
-    
-    // Your logic here
+public void onSpawnTeleport(OnSpawnTeleportEvent event) {
+    Player p = event.getPlayer();
+    Location loc = event.getLocation();
 }
+```
+
+---
+
+## 🔹 OnTeleportTaskCancelledEvent
+
+**Description**
+⛔ Triggered when a teleport task is cancelled.
+
+**Constructors**
+
+```java
+OnTeleportTaskCancelledEvent(Player player, Location homelocation, String homeName, Task task)
+```
+
+**Methods**
+
+* 📌 `getTask()` → Returns the cancelled task.
+* Inherited from `OnEventAction`.
+
+**Example**
+
+```java
+@EventHandler
+public void onTeleportTaskCancelled(OnTeleportTaskCancelledEvent event) {
+    Task t = event.getTask();
+}
+```
+
+---
+
+## 🔹 OnTpaCreatedEvent
+
+**Description**
+📨 Triggered when a TPA request is created.
+
+**Constructors**
+
+```java
+OnTpaCreatedEvent(TpaRequest tpaRequest)
+```
+
+**Methods**
+
+* 📨 `getTpaRequest()` → Returns the request.
+* Inherited from `OnEventAction`.
+
+**Example**
+
+```java
+@EventHandler
+public void onTpaCreated(OnTpaCreatedEvent event) {
+    TpaRequest req = event.getTpaRequest();
+}
+```
+
+---
+
+## 🔹 OnTpaAcceptedEvent
+
+**Description**
+✅ Triggered when a TPA request is accepted.
+
+**Constructors**
+
+```java
+OnTpaAcceptedEvent(TpaRequest tpaRequest)
+```
+
+**Methods**
+
+* 📨 `getTpaRequest()`
+* Inherited from `OnEventAction`.
+
+**Example**
+
+```java
+@EventHandler
+public void onTpaAccepted(OnTpaAcceptedEvent event) {
+    TpaRequest req = event.getTpaRequest();
+}
+```
+
+---
+
+## 🔹 OnTpaDeniedEvent
+
+**Description**
+❌ Triggered when a TPA request is denied.
+
+**Constructors**
+
+```java
+OnTpaDeniedEvent(TpaRequest tpaRequest)
+```
+
+**Methods**
+
+* 📨 `getTpaRequest()`
+* Inherited from `OnEventAction`.
+
+**Example**
+
+```java
+@EventHandler
+public void onTpaDenied(OnTpaDeniedEvent event) {
+    TpaRequest req = event.getTpaRequest();
+}
+```
+
+---
+
 ```
