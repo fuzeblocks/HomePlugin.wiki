@@ -1,10 +1,10 @@
-````markdown
+```markdown
 # 📖 HomePlugin Events Documentation
 
 This page describes all available events in the **HomePlugin**.  
 All events inherit from the `OnEventAction` class and implement `Cancellable`.
 
-````
+```
 
 ## 🔹 OnHomeCreatedEvent {#onhomecreatedevent}
 
