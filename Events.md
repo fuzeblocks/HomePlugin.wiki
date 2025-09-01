@@ -4,26 +4,9 @@
 This page describes all available events in the **HomePlugin**.  
 All events inherit from the `OnEventAction` class and implement `Cancellable`.
 
----
+````
 
-## 📑 Table of Contents
-
-- 🔹 [OnHomeCreatedEvent](#onhomecreatedevent)  
-- 🔹 [OnHomeDeletedEvent](#onhomedeletedevent)  
-- 🔹 [OnHomeTeleportEvent](#onhometeleportevent)  
-- 🔹 [OnRtpEvent](#onrtpevent)  
-- 🔹 [OnSpawnCreatedEvent](#onspawncreatedevent)  
-- 🔹 [OnSpawnDeletedEvent](#onspawndeletedevent)  
-- 🔹 [OnSpawnTeleportEvent](#onspawnteleportevent)  
-- 🔹 [OnTeleportTaskCancelledEvent](#onteleporttaskcancelledevent)  
-- 🔹 [OnTpaCreatedEvent](#ontpacreatedevent)  
-- 🔹 [OnTpaAcceptedEvent](#ontpaacceptedevent)  
-- 🔹 [OnTpaDeniedEvent](#ontpadeniedevent)  
-
-
----
-
-## 🔹 OnHomeCreatedEvent
+## 🔹 OnHomeCreatedEvent {#onhomecreatedevent}
 
 **Description**  
 ✨ Triggered when a player creates a home.
@@ -54,7 +37,7 @@ public void onHomeCreated(OnHomeCreatedEvent event) {
 
 ---
 
-## 🔹 OnHomeDeletedEvent
+## 🔹 OnHomeDeletedEvent {#onhomedeletedevent}
 
 **Description**
 🗑️ Triggered when a player deletes a home.
@@ -80,7 +63,7 @@ public void onHomeDeleted(OnHomeDeletedEvent event) {
 
 ---
 
-## 🔹 OnHomeTeleportEvent
+## 🔹 OnHomeTeleportEvent {#onhometeleportevent}
 
 **Description**
 🚀 Triggered when a player teleports to a home.
@@ -106,7 +89,7 @@ public void onHomeTeleport(OnHomeTeleportEvent event) {
 
 ---
 
-## 🔹 OnRtpEvent
+## 🔹 OnRtpEvent {#onrtpevent}
 
 **Description**
 🎲 Triggered when a player uses `/rtp`.
@@ -135,7 +118,7 @@ public void onRtp(OnRtpEvent event) {
 
 ---
 
-## 🔹 OnSpawnCreatedEvent
+## 🔹 OnSpawnCreatedEvent {#onspawncreatedevent}
 
 **Description**
 ✨ Triggered when a spawn is set.
@@ -161,7 +144,7 @@ public void onSpawnCreated(OnSpawnCreatedEvent event) {
 
 ---
 
-## 🔹 OnSpawnDeletedEvent
+## 🔹 OnSpawnDeletedEvent {#onspawndeletedevent}
 
 **Description**
 🗑️ Triggered when a spawn is deleted.
@@ -187,7 +170,7 @@ public void onSpawnDeleted(OnSpawnDeletedEvent event) {
 
 ---
 
-## 🔹 OnSpawnTeleportEvent
+## 🔹 OnSpawnTeleportEvent {#onspawnteleportevent}
 
 **Description**
 🚀 Triggered when a player teleports to spawn.
@@ -213,7 +196,7 @@ public void onSpawnTeleport(OnSpawnTeleportEvent event) {
 
 ---
 
-## 🔹 OnTeleportTaskCancelledEvent
+## 🔹 OnTeleportTaskCancelledEvent {#onteleporttaskcancelledevent}
 
 **Description**
 ⛔ Triggered when a teleport task is cancelled.
@@ -240,7 +223,7 @@ public void onTeleportTaskCancelled(OnTeleportTaskCancelledEvent event) {
 
 ---
 
-## 🔹 OnTpaCreatedEvent
+## 🔹 OnTpaCreatedEvent {#ontpacreatedevent}
 
 **Description**
 📨 Triggered when a TPA request is created.
@@ -267,7 +250,7 @@ public void onTpaCreated(OnTpaCreatedEvent event) {
 
 ---
 
-## 🔹 OnTpaAcceptedEvent
+## 🔹 OnTpaAcceptedEvent {#ontpaacceptedevent}
 
 **Description**
 ✅ Triggered when a TPA request is accepted.
@@ -294,7 +277,7 @@ public void onTpaAccepted(OnTpaAcceptedEvent event) {
 
 ---
 
-## 🔹 OnTpaDeniedEvent
+## 🔹 OnTpaDeniedEvent {#ontpadeniedevent}
 
 **Description**
 ❌ Triggered when a TPA request is denied.
@@ -317,8 +300,4 @@ OnTpaDeniedEvent(TpaRequest tpaRequest)
 public void onTpaDenied(OnTpaDeniedEvent event) {
     TpaRequest req = event.getTpaRequest();
 }
-```
-
----
-
 ```
