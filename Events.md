@@ -1,4 +1,4 @@
-````
+````markdown
 # 📖 HomePlugin Events Documentation
 
 This page describes all available events in the **HomePlugin**.  
