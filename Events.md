@@ -1,4 +1,4 @@
-````markdown
+````
 # 📖 HomePlugin Events Documentation
 
 This page describes all available events in the **HomePlugin**.  
@@ -8,17 +8,18 @@ All events inherit from the `OnEventAction` class and implement `Cancellable`.
 
 ## 📑 Table of Contents
 
-- [🔹 OnHomeCreatedEvent](#-onhomecreatedevent)  
-- [🔹 OnHomeDeletedEvent](#-onhomedeletedevent)  
-- [🔹 OnHomeTeleportEvent](#-onhometeleportevent)  
-- [🔹 OnRtpEvent](#-onrtpevent)  
-- [🔹 OnSpawnCreatedEvent](#-onspawncreatedevent)  
-- [🔹 OnSpawnDeletedEvent](#-onspawndeletedevent)  
-- [🔹 OnSpawnTeleportEvent](#-onspawnteleportevent)  
-- [🔹 OnTeleportTaskCancelledEvent](#-onteleporttaskcancelledevent)  
-- [🔹 OnTpaCreatedEvent](#-ontpacreatedevent)  
-- [🔹 OnTpaAcceptedEvent](#-ontpaacceptedevent)  
-- [🔹 OnTpaDeniedEvent](#-ontpadeniedevent)  
+- 🔹 [OnHomeCreatedEvent](#onhomecreatedevent)  
+- 🔹 [OnHomeDeletedEvent](#onhomedeletedevent)  
+- 🔹 [OnHomeTeleportEvent](#onhometeleportevent)  
+- 🔹 [OnRtpEvent](#onrtpevent)  
+- 🔹 [OnSpawnCreatedEvent](#onspawncreatedevent)  
+- 🔹 [OnSpawnDeletedEvent](#onspawndeletedevent)  
+- 🔹 [OnSpawnTeleportEvent](#onspawnteleportevent)  
+- 🔹 [OnTeleportTaskCancelledEvent](#onteleporttaskcancelledevent)  
+- 🔹 [OnTpaCreatedEvent](#ontpacreatedevent)  
+- 🔹 [OnTpaAcceptedEvent](#ontpaacceptedevent)  
+- 🔹 [OnTpaDeniedEvent](#ontpadeniedevent)  
+
 
 ---
 
