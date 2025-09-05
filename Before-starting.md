@@ -1,32 +1,36 @@
 # 🧩 HomePlugin – API Documentation
 
-Welcome to the API documentation for **HomePlugin**, developed by **FuzeBlocks**. This section is intended for developers who want to integrate or interact with the plugin through their own code.
+Welcome to the API documentation for **HomePlugin**, developed by **FuzeBlocks**.  
+This section is intended for developers who want to integrate the plugin into their own code (addons, interoperability with other plugins, automation tools, etc.).
 
 ---
 
 ## 📦 Package: `fr.fuzeblocks.homeplugin.api.event`
 
-This package contains events related to HomePlugin.
+This package contains events exposed by HomePlugin.
 
 ### 📘 Method: `getType()`
 
-This method returns an enumeration (`SyncMethod`) indicating the synchronization method used by the plugin.
-Possible values are:
+Returns the `SyncMethod` enum indicating which storage / synchronization backend is currently active.
 
-* `MYSQL` — if you are using a MySQL database.
-* `YAML` — if you are using local configuration files in YAML format.
+Possible values:
+
+* `MYSQL` — A MySQL database is used for storing homes.
+* `YAML` — Local YAML configuration files are used.
+
+Use this to adapt your logic (e.g. async DB operations vs. lightweight file access).
 
 ---
 
-## API version : [![](https://jitpack.io/v/fuzeblocks/HomePlugin.svg)](https://jitpack.io/#fuzeblocks/HomePlugin)
+## 📌 API Version
 
+[![](https://jitpack.io/v/fuzeblocks/HomePlugin.svg)](https://jitpack.io/#fuzeblocks/HomePlugin)
 
+---
 
-## 🛠️ Maven Dependency
+## 🛠️ Maven Dependency (via JitPack)
 
-To integrate HomePlugin into your Maven project, use [JitPack](https://jitpack.io).
-
-### 📁 Add the repository to the `<repositories>` section:
+Add the JitPack repository and dependency to your `pom.xml`:
 
 ```xml
 <repository>
@@ -37,15 +41,17 @@ To integrate HomePlugin into your Maven project, use [JitPack](https://jitpack.i
 <dependency>
     <groupId>com.github.fuzeblocks</groupId>
     <artifactId>HomePlugin</artifactId>
-    <version>Tag</version> <!-- Replace Tag with the version -->
+    <version>Tag</version> <!-- Replace Tag with the release/tag -->
 </dependency>
-
 ```
+
+---
 
 ## 🛠️ Gradle Dependency
 
-### 📁 Add the dependency to your build.gradle file:
-```xml
+Add JitPack in your `build.gradle` (Groovy DSL):
+
+```groovy
 repositories {
     maven { url 'https://jitpack.io' }
 }
@@ -54,3 +60,9 @@ dependencies {
     implementation 'com.github.fuzeblocks:HomePlugin:Tag' // Replace Tag with the version
 }
 ```
+
+(For Kotlin DSL use: `maven("https://jitpack.io")` and `implementation("com.github.fuzeblocks:HomePlugin:Tag")`.)
+
+---
+
+> Next: Refer to the storage managers (`HomeYMLManager`, `HomeSQLManager`) and permission-based limits (`HomePermissionManager`) for practical integration examples.
