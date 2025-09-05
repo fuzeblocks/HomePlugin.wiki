@@ -1,51 +1,65 @@
-```markdown
 # 📖 HomePlugin Events Documentation
 
-This page describes all available events in the **HomePlugin**.  
-All events inherit from the `OnEventAction` class and implement `Cancellable`.
+All custom events in **HomePlugin** extend a common base (`OnEventAction`, as referenced) and implement `Cancellable` (unless otherwise noted by implementation).  
+They allow other plugins / modules to hook into core lifecycle moments: home operations, spawn operations, RTP, teleport task flow, and TPA requests.
 
-```
 ---
+
 ## 📑 Table of Contents
 
-- 🔹 [OnHomeCreatedEvent](#onhomecreatedevent)  
-- 🔹 [OnHomeDeletedEvent](#onhomedeletedevent)  
-- 🔹 [OnHomeTeleportEvent](#onhometeleportevent)  
-- 🔹 [OnRtpEvent](#onrtpevent)  
-- 🔹 [OnSpawnCreatedEvent](#onspawncreatedevent)  
-- 🔹 [OnSpawnDeletedEvent](#onspawndeletedevent)  
-- 🔹 [OnSpawnTeleportEvent](#onspawnteleportevent)  
-- 🔹 [OnTeleportTaskCancelledEvent](#onteleporttaskcancelledevent)  
-- 🔹 [OnTpaCreatedEvent](#ontpacreatedevent)  
-- 🔹 [OnTpaAcceptedEvent](#ontpaacceptedevent)  
-- 🔹 [OnTpaDeniedEvent](#ontpadeniedevent)  
-## 🔹 OnHomeCreatedEvent {#onhomecreatedevent}
+- 🔹 [Event Basics](#-event-basics)
+- 🔹 [OnHomeCreatedEvent](#onhomecreatedevent)
+- 🔹 [OnHomeDeletedEvent](#onhomedeletedevent)
+- 🔹 [OnHomeTeleportEvent](#onhometeleportevent)
+- 🔹 [OnRtpEvent](#onrtpevent)
+- 🔹 [OnSpawnCreatedEvent](#onspawncreatedevent)
+- 🔹 [OnSpawnDeletedEvent](#onspawndeletedevent)
+- 🔹 [OnSpawnTeleportEvent](#onspawnteleportevent)
+- 🔹 [OnTeleportTaskCancelledEvent](#onteleporttaskcancelledevent)
+- 🔹 [OnTpaCreatedEvent](#ontpacreatedevent)
+- 🔹 [OnTpaAcceptedEvent](#ontpaacceptedevent)
+- 🔹 [OnTpaDeniedEvent](#ontpadeniedevent)
+- 🔹 [Listener Template](#-listener-template)
+- 🔹 [Best Practices](#-best-practices)
+
 ---
 
-**Description**  
-✨ Triggered when a player creates a home.
+## 🧱 Event Basics
 
-**Constructors**  
+- All listed events expose:
+  - `Player getPlayer()` when contextually relevant (teleport / spawn / home).
+  - `boolean isCancelled()` / `void setCancelled(boolean cancelled)` (if cancellable).
+  - Additional getters for domain objects (`Location`, `TpaRequest`, etc.).
+- Cancelling an event (when supported) should prevent the default action (e.g., teleport, creation, deletion).
+- Events are dispatched synchronously unless explicitly stated otherwise (assumed Bukkit main thread).
+
+---
+
+## 🔹 OnHomeCreatedEvent {#onhomecreatedevent}
+
+**Description**  
+✨ Fired after a player attempts to create a home (and before final confirm if cancellable).
+
+**Constructor**
 ```java
 OnHomeCreatedEvent(Player player, Location location, String homeName)
-````
+```
 
 **Methods**
-
-* 👤 `getPlayer()` → Returns the player.
-* 📍 `getLocation()` → Returns the home location.
-* 🏠 `getHomeName()` → Returns the home name.
-* ✏️ `setHomeName(String homeName)` → Sets the home name.
-* ⛔ `isCancelled()` / `setCancelled(boolean)`
+- 👤 `Player getPlayer()`
+- 📍 `Location getLocation()`
+- 🏠 `String getHomeName()`
+- ✏️ `void setHomeName(String homeName)` (allows renaming during event handling)
+- ⛔ `boolean isCancelled()` / `void setCancelled(boolean)`
 
 **Example**
-
 ```java
 @EventHandler
 public void onHomeCreated(OnHomeCreatedEvent event) {
-    Player p = event.getPlayer();
     String home = event.getHomeName();
-    Location loc = event.getLocation();
+    if (home.length() > 16) {
+        event.setHomeName(home.substring(0, 16));
+    }
 }
 ```
 
@@ -53,25 +67,22 @@ public void onHomeCreated(OnHomeCreatedEvent event) {
 
 ## 🔹 OnHomeDeletedEvent {#onhomedeletedevent}
 
-**Description**
-🗑️ Triggered when a player deletes a home.
+**Description**  
+🗑️ Fired when a player deletes a home.
 
-**Constructors**
-
+**Constructor**
 ```java
 OnHomeDeletedEvent(Player player, Location location, String homeName)
 ```
 
-**Methods**
-Same as `OnHomeCreatedEvent`.
+**Methods**  
+Same accessors as `OnHomeCreatedEvent` (except typically no setter for location).
 
 **Example**
-
 ```java
 @EventHandler
 public void onHomeDeleted(OnHomeDeletedEvent event) {
-    Player p = event.getPlayer();
-    String home = event.getHomeName();
+    event.getPlayer().sendMessage("You removed home: " + event.getHomeName());
 }
 ```
 
@@ -79,24 +90,22 @@ public void onHomeDeleted(OnHomeDeletedEvent event) {
 
 ## 🔹 OnHomeTeleportEvent {#onhometeleportevent}
 
-**Description**
-🚀 Triggered when a player teleports to a home.
+**Description**  
+🚀 Fired when a player teleports to a home.
 
-**Constructors**
-
+**Constructor**
 ```java
 OnHomeTeleportEvent(Player player, Location location, String homeName)
 ```
 
-**Methods**
-Same as `OnHomeCreatedEvent`.
+**Methods**  
+Same pattern as creation event (read access to location & name).
 
 **Example**
-
 ```java
 @EventHandler
 public void onHomeTeleport(OnHomeTeleportEvent event) {
-    Player p = event.getPlayer();
+    // Log or apply cooldowns
     Location loc = event.getLocation();
 }
 ```
@@ -105,28 +114,26 @@ public void onHomeTeleport(OnHomeTeleportEvent event) {
 
 ## 🔹 OnRtpEvent {#onrtpevent}
 
-**Description**
-🎲 Triggered when a player uses `/rtp`.
+**Description**  
+🎲 Fired when a player uses `/rtp` and a random location has been chosen (pre-teleport).
 
-**Constructors**
-
+**Constructor**
 ```java
 OnRtpEvent(Player player, Location location)
 ```
 
 **Methods**
-
-* 👤 `getPlayer()`
-* 📍 `getLocation()`
-* ⛔ `isCancelled()` / `setCancelled(boolean)`
+- 👤 `getPlayer()`
+- 📍 `getLocation()`
+- ⛔ `isCancelled()` / `setCancelled(boolean)`
 
 **Example**
-
 ```java
 @EventHandler
 public void onRtp(OnRtpEvent event) {
-    Player p = event.getPlayer();
-    Location loc = event.getLocation();
+    if (event.getLocation().getWorld().getName().equalsIgnoreCase("restricted_world")) {
+        event.setCancelled(true);
+    }
 }
 ```
 
@@ -134,25 +141,22 @@ public void onRtp(OnRtpEvent event) {
 
 ## 🔹 OnSpawnCreatedEvent {#onspawncreatedevent}
 
-**Description**
-✨ Triggered when a spawn is set.
+**Description**  
+✨ Fired when a spawn point is defined/set.
 
-**Constructors**
-
+**Constructor**
 ```java
 OnSpawnCreatedEvent(Player player, Location location)
 ```
 
-**Methods**
-Inherited from `OnEventAction`.
+**Methods**  
+Inherited: `getPlayer()`, `getLocation()`, and cancellation if applicable.
 
 **Example**
-
 ```java
 @EventHandler
 public void onSpawnCreated(OnSpawnCreatedEvent event) {
-    Player p = event.getPlayer();
-    Location loc = event.getLocation();
+    event.getPlayer().sendMessage("Spawn set at: " + event.getLocation().getBlockX() + ", " + event.getLocation().getBlockZ());
 }
 ```
 
@@ -160,25 +164,22 @@ public void onSpawnCreated(OnSpawnCreatedEvent event) {
 
 ## 🔹 OnSpawnDeletedEvent {#onspawndeletedevent}
 
-**Description**
-🗑️ Triggered when a spawn is deleted.
+**Description**  
+🗑️ Fired when a spawn is removed.
 
-**Constructors**
-
+**Constructor**
 ```java
 OnSpawnDeletedEvent(Player player, Location location)
 ```
 
-**Methods**
-Inherited from `OnEventAction`.
+**Methods**  
+Inherited.
 
 **Example**
-
 ```java
 @EventHandler
 public void onSpawnDeleted(OnSpawnDeletedEvent event) {
-    Player p = event.getPlayer();
-    Location loc = event.getLocation();
+    // Possibly log administrative actions
 }
 ```
 
@@ -186,25 +187,22 @@ public void onSpawnDeleted(OnSpawnDeletedEvent event) {
 
 ## 🔹 OnSpawnTeleportEvent {#onspawnteleportevent}
 
-**Description**
-🚀 Triggered when a player teleports to spawn.
+**Description**  
+🚀 Fired when a player teleports to spawn.
 
-**Constructors**
-
+**Constructor**
 ```java
 OnSpawnTeleportEvent(Player player, Location location)
 ```
 
-**Methods**
-Inherited from `OnEventAction`.
+**Methods**  
+Inherited.
 
 **Example**
-
 ```java
 @EventHandler
 public void onSpawnTeleport(OnSpawnTeleportEvent event) {
-    Player p = event.getPlayer();
-    Location loc = event.getLocation();
+    // Add particles or effects
 }
 ```
 
@@ -212,26 +210,23 @@ public void onSpawnTeleport(OnSpawnTeleportEvent event) {
 
 ## 🔹 OnTeleportTaskCancelledEvent {#onteleporttaskcancelledevent}
 
-**Description**
-⛔ Triggered when a teleport task is cancelled.
+**Description**  
+⛔ Fired when an active delayed teleport task (home or spawn) is cancelled (movement, damage, manual cancel, etc.).
 
-**Constructors**
-
+**Constructor**
 ```java
-OnTeleportTaskCancelledEvent(Player player, Location homelocation, String homeName, Task task)
+OnTeleportTaskCancelledEvent(Player player, Location homeLocation, String homeName, Task task)
 ```
 
 **Methods**
-
-* 📌 `getTask()` → Returns the cancelled task.
-* Inherited from `OnEventAction`.
+- 📌 `Task getTask()`
+- Plus inherited (player, location, cancellation state).
 
 **Example**
-
 ```java
 @EventHandler
 public void onTeleportTaskCancelled(OnTeleportTaskCancelledEvent event) {
-    Task t = event.getTask();
+    // Maybe re-schedule or notify staff
 }
 ```
 
@@ -239,26 +234,23 @@ public void onTeleportTaskCancelled(OnTeleportTaskCancelledEvent event) {
 
 ## 🔹 OnTpaCreatedEvent {#ontpacreatedevent}
 
-**Description**
-📨 Triggered when a TPA request is created.
+**Description**  
+📨 Fired when a TPA request is created (sender → target).
 
-**Constructors**
-
+**Constructor**
 ```java
 OnTpaCreatedEvent(TpaRequest tpaRequest)
 ```
 
 **Methods**
-
-* 📨 `getTpaRequest()` → Returns the request.
-* Inherited from `OnEventAction`.
+- 📨 `TpaRequest getTpaRequest()`
+- Inherited cancellable methods (if supported by design).
 
 **Example**
-
 ```java
 @EventHandler
 public void onTpaCreated(OnTpaCreatedEvent event) {
-    TpaRequest req = event.getTpaRequest();
+    // Prevent cross-world if policy forbids
 }
 ```
 
@@ -266,26 +258,23 @@ public void onTpaCreated(OnTpaCreatedEvent event) {
 
 ## 🔹 OnTpaAcceptedEvent {#ontpaacceptedevent}
 
-**Description**
-✅ Triggered when a TPA request is accepted.
+**Description**  
+✅ Fired when a TPA request is accepted.
 
-**Constructors**
-
+**Constructor**
 ```java
 OnTpaAcceptedEvent(TpaRequest tpaRequest)
 ```
 
 **Methods**
-
-* 📨 `getTpaRequest()`
-* Inherited from `OnEventAction`.
+- `getTpaRequest()`
+- Inherited event methods.
 
 **Example**
-
 ```java
 @EventHandler
 public void onTpaAccepted(OnTpaAcceptedEvent event) {
-    TpaRequest req = event.getTpaRequest();
+    // Track stats or log acceptances
 }
 ```
 
@@ -293,25 +282,68 @@ public void onTpaAccepted(OnTpaAcceptedEvent event) {
 
 ## 🔹 OnTpaDeniedEvent {#ontpadeniedevent}
 
-**Description**
-❌ Triggered when a TPA request is denied.
+**Description**  
+❌ Fired when a TPA request is denied.
 
-**Constructors**
-
+**Constructor**
 ```java
 OnTpaDeniedEvent(TpaRequest tpaRequest)
 ```
 
 **Methods**
-
-* 📨 `getTpaRequest()`
-* Inherited from `OnEventAction`.
+- `getTpaRequest()`
 
 **Example**
-
 ```java
 @EventHandler
 public void onTpaDenied(OnTpaDeniedEvent event) {
-    TpaRequest req = event.getTpaRequest();
+    // Optionally message sender with custom formatting
 }
 ```
+
+---
+
+## 🧪 Listener Template
+
+```java
+public class HomePluginEventListener implements Listener {
+
+    @EventHandler
+    public void onHomeCreated(OnHomeCreatedEvent event) {
+        // Custom logic here
+    }
+
+    @EventHandler
+    public void onRtp(OnRtpEvent event) {
+        if (/* some rule */) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onTeleportCancel(OnTeleportTaskCancelledEvent event) {
+        // Clean up side effects
+    }
+}
+```
+
+Registration (Bukkit-style):
+```java
+Bukkit.getPluginManager().registerEvents(new HomePluginEventListener(), yourPluginInstance);
+```
+
+---
+
+## ✅ Best Practices
+
+| Goal | Recommendation |
+|------|---------------|
+| Prevent abuse | Cancel events based on cooldowns or region flags. |
+| Mutate names | Use `setHomeName()` early in `OnHomeCreatedEvent`. |
+| Performance | Avoid heavy operations directly; dispatch async tasks if needed (not for Bukkit API calls requiring main thread). |
+| Logging | Centralize audit logging with a single listener class. |
+| Compatibility | Never assume non-null optional fields; validate where appropriate. |
+
+---
+
+Need more detail (e.g. `TpaRequest` structure, event firing order, async safety)? Just ask!
