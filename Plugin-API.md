@@ -1,14 +1,34 @@
-# Documentation for the Plugin System `fr.fuzeblocks.homeplugin.plugin`
+# 🔌 Plugin System – `fr.fuzeblocks.homeplugin.plugin`
 
-## Introduction
+This document describes the lightweight plugin extension framework embedded in **HomePlugin**.  
+It allows you (or third‑party developers) to register modular components that follow a simple lifecycle (`initialize` → runtime → `stop`).
 
-This plugin system allows for creating extensible plugins for a Java application. It includes interfaces for defining plugins and loading them, as well as a plugin manager class to manage them.
+---
 
-## Interfaces and Classes
+## 🧩 Overview
 
-### HomePlugin
+Core elements:
 
-The `HomePlugin` interface defines the necessary methods that each plugin must implement.
+| Element | Type | Purpose |
+|---------|------|---------|
+| `HomePlugin` | Interface | Contract every extension must implement. |
+| `PluginLoader` | Interface | Abstraction for loading / listing / unregistering plugins. |
+| `PluginManager` | Class (singleton) | Default in-memory implementation managing registered plugins. |
+
+The system is intentionally minimal: no classloader isolation, no automatic discovery, no dependency graph.  
+You control instantiation and registration explicitly in code.
+
+---
+
+## 📦 Package
+
+```
+fr.fuzeblocks.homeplugin.plugin
+```
+
+---
+
+## 🧪 Interface: `HomePlugin`
 
 ```java
 package fr.fuzeblocks.homeplugin.plugin;
@@ -20,30 +40,35 @@ public interface HomePlugin {
     String[] getAuthors();
 
     /**
-     * Run when the HomePlugin is enable
-     *
-     * @return true if initialization is successful, false otherwise
+     * Called when the HomePlugin is enabled.
+     * @return true if initialization succeeded, false otherwise
      */
     boolean initialize();
 
     /**
-     * Run when the HomePlugin is disable
-     *
-     * @return true if the plugin was successfully stopped, false otherwise
+     * Called when the HomePlugin is disabled.
+     * @return true if cleanup succeeded, false otherwise
      */
     boolean stop();
 }
 ```
 
-### PluginLoader
+### Responsibilities
 
-The `PluginLoader` interface defines methods for loading, retrieving, and unregistering plugins.
+| Method | Description |
+|--------|-------------|
+| `getName()` | Human-readable name (display / logging). |
+| `getVersion()` | Semantic/version string. |
+| `getAuthor()` | Primary author (legacy convenience). |
+| `getAuthors()` | Full list of contributors. |
+| `initialize()` | Allocate resources, register listeners/commands, return success. |
+| `stop()` | Release resources, save state, unregister hooks. |
+
+---
+
+## 🧱 Interface: `PluginLoader`
 
 ```java
-package fr.fuzeblocks.homeplugin.plugin;
-
-import java.util.List;
-
 public interface PluginLoader {
     void loadPlugin(HomePlugin homePlugin);
     List<HomePlugin> getHomePlugin();
@@ -51,19 +76,22 @@ public interface PluginLoader {
 }
 ```
 
-### PluginManager
+| Method | Contract |
+|--------|----------|
+| `loadPlugin(plugin)` | Adds a plugin to the runtime set (does NOT implicitly call `initialize()`). |
+| `getHomePlugin()` | Returns current loaded collection (mutable list reference in current implementation). |
+| `unregisterPlugin(plugin)` | Removes a plugin (does NOT implicitly call `stop()`). |
 
-The `PluginManager` class implements `PluginLoader` and manages loaded plugins.
+> You are responsible for invoking lifecycle methods around these operations.
+
+---
+
+## ⚙️ Class: `PluginManager` (Singleton)
 
 ```java
-package fr.fuzeblocks.homeplugin.plugin;
-
-import java.util.ArrayList;
-import java.util.List;
-
 public class PluginManager implements PluginLoader {
     private static PluginManager pluginManager = null;
-    private static List<fr.fuzeblocks.homeplugin.plugin.HomePlugin> homePlugins = new ArrayList<>();
+    private static List<HomePlugin> homePlugins = new ArrayList<>();
 
     @Override
     public void loadPlugin(HomePlugin homePlugin) {
@@ -76,7 +104,7 @@ public class PluginManager implements PluginLoader {
     }
 
     @Override
-    public void unregisterPlugin(fr.fuzeblocks.homeplugin.plugin.HomePlugin homePlugin) {
+    public void unregisterPlugin(HomePlugin homePlugin) {
         homePlugins.remove(homePlugin);
     }
 
@@ -89,9 +117,19 @@ public class PluginManager implements PluginLoader {
 }
 ```
 
-## Creating a Plugin
+### Characteristics
 
-To create a plugin, you need to implement the `HomePlugin` interface. Here is a simple example:
+| Aspect | Notes |
+|--------|-------|
+| Storage | Static `List<HomePlugin>` (shared across calls). |
+| Singleton | Lazy-instantiated; no thread-safety guard. |
+| Lifecycle coupling | Not automatic—explicit calls required. |
+| Concurrency | NOT thread-safe; external synchronization required if accessed from multiple threads. |
+| Duplicate handling | No prevention of loading two plugins with same name/version. You must check manually. |
+
+---
+
+## 🛠 Implementing a Plugin
 
 ```java
 package com.example.plugins;
@@ -122,51 +160,198 @@ public class ExamplePlugin implements HomePlugin {
 
     @Override
     public boolean initialize() {
-        // Initialization logic here
-        System.out.println("Example HomePlugin initialized");
+        // Startup logic: register commands, event listeners, caches, etc.
+        System.out.println("[ExamplePlugin] Initialized");
         return true;
     }
 
     @Override
     public boolean stop() {
-        // Cleanup logic here
-        System.out.println("Example HomePlugin stopped");
+        // Cleanup logic: flush data, unregister listeners, close resources
+        System.out.println("[ExamplePlugin] Stopped");
         return true;
     }
 }
 ```
 
-## Loading and Managing Plugins
+---
 
-To load and manage plugins, you use the `PluginManager` class. Here is how to do it:
+## 🚀 Loading & Managing Plugins
+
+Minimal bootstrap:
 
 ```java
 import fr.fuzeblocks.homeplugin.plugin.PluginManager;
+import fr.fuzeblocks.homeplugin.plugin.HomePlugin;
 import com.example.plugins.ExamplePlugin;
 
 public class Main {
     public static void main(String[] args) {
         PluginManager pluginManager = PluginManager.getInstance();
 
-        // Create a new instance of the plugin
-        ExamplePlugin examplePlugin = new ExamplePlugin();
+        ExamplePlugin example = new ExamplePlugin();
 
-        // Load the plugin
-        pluginManager.loadPlugin(examplePlugin);
+        // Register
+        pluginManager.loadPlugin(example);
 
-        // List all loaded plugins
-        for (HomePlugin plugin : pluginManager.getHomePlugin()) {
-            System.out.println("Loaded plugin: " + plugin.getName());
+        // Initialize explicitly
+        if (!example.initialize()) {
+            System.err.println("Failed to initialize plugin: " + example.getName());
         }
 
-        // Unregister the plugin
-        pluginManager.unregisterPlugin(examplePlugin);
+        // List loaded plugins
+        for (HomePlugin p : pluginManager.getHomePlugin()) {
+            System.out.printf("Loaded: %s v%s by %s%n", p.getName(), p.getVersion(), p.getAuthor());
+        }
 
-       
+        // Shutdown cycle
+        example.stop();
+        pluginManager.unregisterPlugin(example);
     }
 }
 ```
 
-## Conclusion
+---
 
-This guide has shown you how to create and use plugins with the `fr.fuzeblocks.homeplugin.plugin` system. By following these steps, you can develop modular and extensible plugins for your Java application.
+## 🔄 Recommended Lifecycle Pattern
+
+| Phase | Action |
+|-------|--------|
+| Pre-Load | Instantiate plugin objects (dependency inject if needed). |
+| Load | `pluginManager.loadPlugin(plugin)` |
+| Initialize | `plugin.initialize()` and verify `true`. |
+| Runtime | Use plugin features (commands, hooks). |
+| Shutdown | `plugin.stop()` then `pluginManager.unregisterPlugin(plugin)` |
+
+You may wrap this in a helper:
+
+```java
+public boolean registerAndInit(HomePlugin plugin) {
+    PluginManager pm = PluginManager.getInstance();
+    pm.loadPlugin(plugin);
+    if (!plugin.initialize()) {
+        pm.unregisterPlugin(plugin);
+        return false;
+    }
+    return true;
+}
+```
+
+---
+
+## 🛡️ Error Handling Suggestions
+
+| Scenario | Mitigation |
+|----------|------------|
+| Initialization fails | Return `false` from `initialize()`; log reason; unregister plugin. |
+| Duplicate plugin name | Maintain a registry map `name → plugin`; reject duplicates. |
+| Concurrent registration | Wrap manager access with synchronization or use `CopyOnWriteArrayList`. |
+| Stop failure | Return `false`; optionally attempt fallback cleanup, warn operator. |
+
+---
+
+## 🧪 Adding Safety (Optional Enhancements)
+
+You can extend `PluginManager` in your own fork:
+
+```java
+public synchronized void loadPlugin(HomePlugin plugin) {
+    if (getHomePlugin().stream().anyMatch(p -> p.getName().equalsIgnoreCase(plugin.getName()))) {
+        throw new IllegalStateException("Plugin name already registered: " + plugin.getName());
+    }
+    PluginManager.homePlugins.add(plugin);
+}
+```
+
+---
+
+## ✅ Best Practices
+
+| Practice | Benefit |
+|----------|---------|
+| Keep `initialize()` fast | Avoid blocking main server thread (if invoked on it). |
+| Fail fast on missing dependencies | Prevent half-initialized state. |
+| Log version + authors on init | Helps debugging deployments. |
+| Always call `stop()` before unregistering | Resource hygiene (DB handles, threads). |
+| Avoid static state inside plugins unless necessary | Reduces memory leaks & reload issues. |
+| Provide an internal health check method (optional) | Monitoring & diagnostics. |
+
+---
+
+## 🔍 Debugging Checklist
+
+| Symptom | Check |
+|---------|-------|
+| Plugin not appearing in list | Was `loadPlugin()` called? |
+| Features inactive | Did `initialize()` return `true`? |
+| Memory leak on shutdown | Confirm `stop()` releases references & tasks. |
+| Duplicate behavior | Multiple instances loaded? Add duplicate guard. |
+| Random concurrency bugs | Access from async threads? Add synchronization. |
+
+---
+
+## 🧬 Extending the System (Ideas)
+
+| Feature | Approach |
+|---------|----------|
+| Dependency ordering | Add `getDependencies()` to `HomePlugin` and topologically sort. |
+| Event bus | Inject shared event dispatcher into each plugin on init. |
+| Config auto-binding | Provide a configuration service accessible during `initialize()`. |
+| Hot reloading | Track classloaders per plugin; unload via custom URLClassLoader (advanced). |
+| Metrics | Wrap lifecycle calls and publish timings. |
+
+---
+
+## 🧾 Example: Bulk Initialization
+
+```java
+List<HomePlugin> plugins = List.of(new ExamplePlugin(), new AnotherPlugin());
+PluginManager pm = PluginManager.getInstance();
+
+for (HomePlugin plugin : plugins) {
+    pm.loadPlugin(plugin);
+    if (!plugin.initialize()) {
+        System.err.println("Failed to init: " + plugin.getName());
+        pm.unregisterPlugin(plugin);
+    }
+}
+
+// ... later
+for (HomePlugin plugin : new ArrayList<>(pm.getHomePlugin())) {
+    if (!plugin.stop()) {
+        System.err.println("Failed to stop: " + plugin.getName());
+    }
+    pm.unregisterPlugin(plugin);
+}
+```
+
+---
+
+## 📎 Related Components
+
+This system is intentionally isolated. You can bridge it with:
+- Internal command registration
+- Event dispatch (Bukkit/other)
+- Dependency injection frameworks (Guice / Spring lightweight modules)
+- Configuration loaders
+
+---
+
+## 🧷 Summary
+
+The plugin framework in `fr.fuzeblocks.homeplugin.plugin` is a **minimal contract**:
+- Define `HomePlugin`
+- Register via `PluginManager`
+- Manually control lifecycle
+- Extend as needed for larger ecosystems
+
+It’s a solid foundation for structured modularization without heavy overhead.
+
+---
+
+If you’d like, I can prepare:
+- A version with thread-safe manager
+- A dependency resolution helper
+- An example “plugin manifest” spec
+
+Just ask!
