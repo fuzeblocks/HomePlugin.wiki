@@ -142,7 +142,6 @@ boolean status = spawnManager.isStatus(player);
 |----------|---------------|
 | Single server | YAML is sufficient & easy to edit manually. |
 | Multi-instance network | Use MySQL and (optionally) Redis cache for sync. |
-| Migration YAML → SQL | Iterate over YAML entries and reapply via SQL manager. |
 | Missing spawn | Always `hasSpawn(world)` before teleporting. |
 
 ---
