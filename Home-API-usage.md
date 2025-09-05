@@ -1,187 +1,170 @@
-# Documentation for fr.fuzeblocks.homeplugin.home.*
+# 🏠 Home Managers – `fr.fuzeblocks.homeplugin.home.*`
 
-The HomePlugin API provides functionality for managing player homes in a Minecraft server. The plugin supports two storage mechanisms: YAML and MySQL. Each storage mechanism uses a different `HomeManager` class.
+The HomePlugin API provides functionality to manage player homes on a Minecraft server.  
+Two storage backends are supported:
 
-## Classes
+| Backend | Manager Class | Package | Use Case |
+|---------|---------------|---------|----------|
+| YAML (local file) | `HomeYMLManager` | `fr.fuzeblocks.homeplugin.home.yml` | Simple / single-server setups |
+| MySQL (database) | `HomeSQLManager` | `fr.fuzeblocks.homeplugin.home.sql` | Networks / multi-instance / persistence |
 
-### YAML HomeManager
+The plugin internally selects the active manager, but you can also directly interact with either implementation when needed.
 
-For YAML storage, use the `HomeYMLManager` class in the package `fr.fuzeblocks.homeplugin.home.yml`.
+---
 
-#### Class: HomeYMLManager
+## 📦 YAML HomeManager
 
-##### Constructor
+Use when storing homes in a local YAML file.
+
+### Class
+`HomeYMLManager`
+
+### Constructor
 ```java
 public HomeYMLManager(File file)
 ```
 
-##### Methods
+### Methods
 
-- `boolean addHome(Player player, String name)`
-    - Adds a home location for the specified player.
-    - **Parameters:**
-        - `Player player`: The player for whom the home is being added.
-        - `String name`: The name of the home.
-    - **Returns:** `true` if the home was added successfully, `false` if a home with the same name already exists.
+- `boolean addHome(Player player, String name)`  
+  Adds a home for the player.  
+  Returns: `true` if created, `false` if a home with that name already exists.
 
-- `List<Location> getHomesLocation(Player player)`
-    - Retrieves all home locations for the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose homes are being retrieved.
-    - **Returns:** A list of `Location` objects representing the player's homes.
+- `List<Location> getHomesLocation(Player player)`  
+  Returns all home locations of the player.
 
-- `int getHomeNumber(Player player)`
-    - Retrieves the number of homes for the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose number of homes is being retrieved.
-    - **Returns:** The number of homes the player has.
+- `int getHomeNumber(Player player)`  
+  Returns the number of homes the player has.
 
-- `List<String> getHomesName(Player player)`
-    - Retrieves the names of all homes for the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose home names are being retrieved.
-    - **Returns:** A list of home names.
+- `List<String> getHomesName(Player player)`  
+  Returns all home names of the player.
 
-- `CacheManager getCacheManager()`
-    - Retrieves the cache manager instance.
-    - **Returns:** The `CacheManager` instance.
+- `CacheManager getCacheManager()`  
+  Returns the cache manager instance.
 
-- `Location getHomeLocation(Player player, String homeName)`
-    - Retrieves the location of a specific home for the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose home location is being retrieved.
-        - `String homeName`: The name of the home.
-    - **Returns:** The `Location` of the home, or `null` if the home does not exist.
+- `Location getHomeLocation(Player player, String homeName)`  
+  Returns the location of a specific home, or `null` if it does not exist.
 
-- `boolean deleteHome(Player player, String homeName)`
-    - Deletes a specific home for the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose home is being deleted.
-        - `String homeName`: The name of the home to delete.
-    - **Returns:** `true` if the home was deleted successfully, `false` otherwise.
+- `boolean deleteHome(Player player, String homeName)`  
+  Deletes the specified home.  
+  Returns: `true` if removed, `false` otherwise.
 
-- `boolean isStatus(Player player)`
-    - Checks the status of the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose status is being checked.
-    - **Returns:** The status of the player.
+- `boolean isStatus(Player player)`  
+  Returns a status value (implementation-specific).
 
-- `boolean exist(Player player, String homeName)`
-    - Checks if a specific home exists for the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose home existence is being checked.
-        - `String homeName`: The name of the home.
-    - **Returns:** `true` if the home exists, `false` otherwise.
+- `boolean exist(Player player, String homeName)`  
+  Checks if the named home exists for the player.
 
-#### YAML Example
+### YAML Usage Example
 ```java
-File file = new File("path/to/yaml/file");
-HomeYMLManager homeManager = new HomeYMLManager(file); //Or use HomePlugin.getHomeYMLManager();
+File file = new File("plugins/HomePlugin/homes.yml");
+HomeYMLManager homeManager = new HomeYMLManager(file); // Or HomePlugin.getHomeYMLManager();
 
 // Add a home
 boolean success = homeManager.addHome(player, "homeName");
 
-// Get home locations
+// Get locations
 List<Location> locations = homeManager.getHomesLocation(player);
 
-// Get the number of homes
+// Count homes
 int numberOfHomes = homeManager.getHomeNumber(player);
 
-// Get the names of homes
+// List names
 List<String> homeNames = homeManager.getHomesName(player);
 
 // Delete a home
 boolean deleted = homeManager.deleteHome(player, "homeName");
 
-// Check if a home exists
+// Check existence
 boolean exists = homeManager.exist(player, "homeName");
 ```
 
 ---
 
-### MySQL HomeManager
+## 🗄️ MySQL HomeManager
 
-For MySQL storage, use the `HomeSQLManager` class in the package `fr.fuzeblocks.homeplugin.home.sql`.
+Use when storing homes in a MySQL database (recommended for multi-server environments).
 
-#### Class: HomeSQLManager
+### Class
+`HomeSQLManager`
 
-##### Methods
+### Methods
 
-- `boolean addHome(Player player, String name)`
-    - Adds a home location for the specified player.
-    - **Parameters:**
-        - `Player player`: The player for whom the home is being added.
-        - `String name`: The name of the home.
-    - **Returns:** `true` if the home was added successfully, `false` otherwise.
+- `boolean addHome(Player player, String name)`  
+  Adds a home for the player.  
+  Returns: `true` if successful, `false` otherwise.
 
-- `List<Location> getHomesLocation(Player player)`
-    - Retrieves all home locations for the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose homes are being retrieved.
-    - **Returns:** A list of `Location` objects representing the player's homes.
+- `List<Location> getHomesLocation(Player player)`  
+  Returns all home locations of the player.
 
-- `int getHomeNumber(Player player)`
-    - Retrieves the number of homes for the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose number of homes is being retrieved.
-    - **Returns:** The number of homes the player has.
+- `int getHomeNumber(Player player)`  
+  Returns the number of homes the player has.
 
-- `List<String> getHomesName(Player player)`
-    - Retrieves the names of all homes for the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose home names are being retrieved.
-    - **Returns:** A list of home names.
+- `List<String> getHomesName(Player player)`  
+  Returns the list of home names.
 
-- `CacheManager getCacheManager()`
-    - Retrieves the cache manager instance.
-    - **Returns:** The `CacheManager` instance.
+- `CacheManager getCacheManager()`  
+  Returns the cache manager instance.
 
-- `Location getHomeLocation(Player player, String homeName)`
-    - Retrieves the location of a specific home for the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose home location is being retrieved.
-        - `String homeName`: The name of the home.
-    - **Returns:** The `Location` of the home, or `null` if the home does not exist.
+- `Location getHomeLocation(Player player, String homeName)`  
+  Returns the location of a specific home, or `null`.
 
-- `boolean deleteHome(Player player, String homeName)`
-    - Deletes a specific home for the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose home is being deleted.
-        - `String homeName`: The name of the home to delete.
-    - **Returns:** `true` if the home was deleted successfully, `false` otherwise.
+- `boolean deleteHome(Player player, String homeName)`  
+  Deletes the specified home.  
+  Returns: `true` if removed, `false` otherwise.
 
-- `boolean isStatus(Player player)`
-    - Checks the status of the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose status is being checked.
-    - **Returns:** The status of the player.
+- `boolean isStatus(Player player)`  
+  Returns a status value (implementation-specific).
 
-- `boolean exist(Player player, String homeName)`
-    - Checks if a specific home exists for the specified player.
-    - **Parameters:**
-        - `Player player`: The player whose home existence is being checked.
-        - `String homeName`: The name of the home.
-    - **Returns:** `true` if the home exists, `false` otherwise.
+- `boolean exist(Player player, String homeName)`  
+  Checks whether the home exists.
 
-#### MySQL Example
+### MySQL Usage Example
 ```java
 HomeSQLManager homeManager = HomePlugin.getHomeSQLManager();
 
 // Add a home
 boolean success = homeManager.addHome(player, "homeName");
 
-// Get home locations
+// Get locations
 List<Location> locations = homeManager.getHomesLocation(player);
 
-// Get the number of homes
+// Count homes
 int numberOfHomes = homeManager.getHomeNumber(player);
 
-// Get the names of homes
+// List names
 List<String> homeNames = homeManager.getHomesName(player);
 
 // Delete a home
 boolean deleted = homeManager.deleteHome(player, "homeName");
 
-// Check if a home exists
+// Exists?
 boolean exists = homeManager.exist(player, "homeName");
 ```
+
+---
+
+## 🔁 Common Behavior
+
+Both managers expose the same operational surface, allowing you to switch storage backends without changing integration code.  
+Use `HomePlugin.getHomeManager()` when you want to stay storage-agnostic.
+
+---
+
+## 🧩 Related Components
+
+- `HomePermissionManager` — Determines if a player can set more homes.
+- `CacheManager` — In-memory / Redis synchronization layer for homes.
+- Events (`fr.fuzeblocks.homeplugin.api.event`) — For reacting to changes (if exposed).
+
+---
+
+## ✅ Tips
+
+- Always check limits via `HomePermissionManager.canSetHome(player)` before calling `addHome`.
+- Use meaningful, lowercase home names to avoid conflicts.
+- To migrate from YAML to MySQL, load homes using YAML manager and reinsert via SQL manager.
+
+---
+
+Let me know if you’d like a merged abstraction section or code samples for migration scripts.
