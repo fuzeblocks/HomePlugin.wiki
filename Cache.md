@@ -1,124 +1,102 @@
 # 🧠 CacheManager – HomePlugin API
 
-The `CacheManager` class centralizes the in-memory cache and persistent storage (Redis or local) for:
-- 🏠 Homes  
-- 📍 Spawn  
-- 🔄 TPA requests  
-- 🎲 RTP requests (new in 0.8)  
+The `CacheManager` centralizes in-memory (local) and optional Redis-backed storage for core runtime data:
 
-It abstracts the backend so the plugin can transparently use **Redis** or **local storage** depending on the configuration.
+- 🏠 Player Homes  
+- 📍 Global Spawn  
+- 🔄 TPA (teleport request) sessions  
+- 🎲 RTP (random teleport) cooldown / request tracking *(introduced in 0.8)*  
+
+It abstracts the backend so the plugin (and your code) can interact with a unified API regardless of whether **Redis** is enabled or the plugin is running in **local-only** mode.
 
 ---
 
-## 🧰 Available Methods
+## ✨ Key Responsibilities
+
+| Domain | Purpose | Backed By |
+|--------|---------|-----------|
+| Homes | Fast read access & synchronization of player home definitions | Local map or Redis Hash/Keys |
+| Spawn | Single global spawn reference | Local or Redis |
+| TPA Requests | Track pending player-to-player teleport requests | Local or Redis |
+| RTP Cooldowns | Store last RTP usage timestamps | Local or Redis |
+
+---
+
+## 🧰 Methods Overview
 
 ### 🔹 TPA Requests
 
-- `addTpaRequest(UUID sender, UUID target)`  
-  Adds a TPA request from `sender` to `target`.
-
-- `hasTpaRequest(UUID sender, UUID target)`  
-  Checks if a TPA request exists from `sender` to `target`.
-
-- `removeTpaRequest(UUID sender, UUID target)`  
-  Removes the TPA request of `sender` to `target`.
-
-- `getTargetWithSender(UUID sender)`  
-  Returns the target UUID for the given sender, or `null` if none.
-
-- `hasIncomingTpa(UUID target)`  
-  Checks if a player `target` has incoming TPA requests.
-
-- `getSenderForTarget(UUID target)`  
-  Returns the sender UUID for a given target.
-
-- `getTpaTarget(UUID senderId)`  
-  Returns the target UUID for a given sender.
-
-- `getAllTpaSenders()`  
-  Returns all UUIDs of players who sent TPA requests.
-
----
+| Method | Description |
+|--------|-------------|
+| `addTpaRequest(UUID sender, UUID target)` | Registers a TPA request from `sender` to `target`. |
+| `hasTpaRequest(UUID sender, UUID target)` | Checks if a specific sender → target request exists. |
+| `removeTpaRequest(UUID sender, UUID target)` | Removes a stored request. |
+| `getTargetWithSender(UUID sender)` | Gets the target UUID for a sender (or `null`). |
+| `hasIncomingTpa(UUID target)` | Returns true if any sender has targeted this player. |
+| `getSenderForTarget(UUID target)` | Returns the sender for a given target (single-entry model). |
+| `getTpaTarget(UUID senderId)` | Alias for retrieving the target tied to a sender. |
+| `getAllTpaSenders()` | Returns all UUIDs currently holding outgoing TPA requests. |
 
 ### 🔹 Homes
 
-- `addHome(UUID playerId, String homeName, Location location)`  
-  Adds or updates a home for the player.
-
-- `removeHome(UUID playerId, String homeName)`  
-  Removes a home from the player.
-
-- `getHomes(UUID playerId)`  
-  Returns all homes of the player as a map (`homeName → Location`).
-
-- `clearHomes(UUID playerId)`  
-  Removes all homes of a player.
-
-- `clearAllHomes()`  
-  Removes all homes for all players.
-
-- `loadAllHomesToCache(Player player)`  
-  Loads all homes from the `HomeManager` into the cache for the given player.
-
----
+| Method | Description |
+|--------|-------------|
+| `addHome(UUID playerId, String homeName, Location location)` | Adds or updates a player's home. |
+| `removeHome(UUID playerId, String homeName)` | Deletes one home. |
+| `getHomes(UUID playerId)` | Returns a map of all homes (`name → Location`). |
+| `clearHomes(UUID playerId)` | Removes all homes for that player. |
+| `clearAllHomes()` | Purges all cached homes (use cautiously). |
+| `loadAllHomesToCache(Player player)` | Bulk-loads persisted homes for a player into cache. |
 
 ### 🔹 Spawn
 
-- `setSpawn(Location location)`  
-  Sets the global spawn location.
+| Method | Description |
+|--------|-------------|
+| `setSpawn(Location location)` | Sets the global spawn. |
+| `getSpawn()` | Retrieves the global spawn (may be `null`). |
+| `clearSpawn()` | Removes the spawn entry. |
 
-- `getSpawn()`  
-  Retrieves the global spawn location.
+### 🔹 RTP (Random Teleport)
 
-- `clearSpawn()`  
-  Clears the global spawn location.
-
----
-
-### 🔹 RTP (Random Teleportation)
-
-- `addRtpRequest(UUID playerId, Long timestamp)`  
-  Registers an RTP request with its timestamp (used for cooldowns).
-
-- `getRtpRequest(UUID playerId)`  
-  Retrieves the timestamp of the last RTP request for a player.
-
-- `removeRtpRequest(UUID playerId)`  
-  Removes an RTP request for a player.
-
-- `hasRtpRequest(UUID playerId)`  
-  Checks if a player has an active RTP request.
-
-- `getAllRtpRequests()`  
-  Returns all RTP requests as a map (`UUID → timestamp`).
-
----
+| Method | Description |
+|--------|-------------|
+| `addRtpRequest(UUID playerId, Long timestamp)` | Stores a timestamp (e.g. for cooldown logic). |
+| `getRtpRequest(UUID playerId)` | Gets last RTP timestamp (or `null`). |
+| `removeRtpRequest(UUID playerId)` | Clears the stored timestamp. |
+| `hasRtpRequest(UUID playerId)` | Returns true if the player has an active record. |
+| `getAllRtpRequests()` | Returns a map of all stored RTP timestamps. |
 
 ### 🔹 Utility
 
-- `isUsingRedis()`  
-  Returns whether Redis is enabled as the backend.
+| Method | Description |
+|--------|-------------|
+| `isUsingRedis()` | Returns true if Redis backend is active. |
+| `getInstance()` | Access the singleton instance (if exposed that way in implementation). |
 
 ---
 
-## 🗂️ Internal Fields
+## 🗂️ Internal Fields (Conceptual)
 
-- `useRedis`: Whether Redis is used.  
-- `jedis`: Redis client (`JedisPooled`) or `null` if local.  
-- `tpaRequestStore`: Stores TPA requests (Redis/local).  
-- `homeStore`: Stores player homes (Redis/local).  
-- `spawnStore`: Stores spawn (Redis/local).  
-- `rtpRequestStore`: Stores RTP requests (Redis/local).  
+| Field | Purpose |
+|-------|---------|
+| `useRedis` | Boolean switch for backend mode. |
+| `jedis` | Redis pooled client (or `null` in local mode). |
+| `tpaRequestStore` | Structure for sender→target tracking. |
+| `homeStore` | Player → (homeName → Location) mapping. |
+| `spawnStore` | Holds the single global spawn entry. |
+| `rtpRequestStore` | Player → last RTP timestamp. |
+
+> Exact concrete types may vary (e.g. `Map`, custom wrapper, or Redis abstractions).
 
 ---
 
-## 💡 Example Usage
+## 💡 Usage Examples
 
 ```java
 CacheManager cacheManager = CacheManager.getInstance();
 
 // --- Homes ---
-cacheManager.addHome(player.getUniqueId(), "base", location);
+cacheManager.addHome(player.getUniqueId(), "base", player.getLocation());
 Map<String, Location> homes = cacheManager.getHomes(player.getUniqueId());
 cacheManager.removeHome(player.getUniqueId(), "base");
 
@@ -135,6 +113,46 @@ cacheManager.removeTpaRequest(playerA.getUniqueId(), playerB.getUniqueId());
 // --- RTP ---
 cacheManager.addRtpRequest(player.getUniqueId(), System.currentTimeMillis());
 boolean hasCooldown = cacheManager.hasRtpRequest(player.getUniqueId());
-long lastUse = cacheManager.getRtpRequest(player.getUniqueId());
+Long lastUse = cacheManager.getRtpRequest(player.getUniqueId());
 cacheManager.removeRtpRequest(player.getUniqueId());
 ```
+
+---
+
+## ✅ Best Practices
+
+- Always check `canSetHome` through `HomePermissionManager` before calling `addHome`.
+- When using Redis in clustered server setups, rely on `loadAllHomesToCache` after player join to warm the local cache.
+- Use `clearAllHomes()` only for administrative resets or migrations.
+- For RTP cooldown logic, compare `(System.currentTimeMillis() - lastUse)` to your configured delay.
+
+---
+
+## 🛠 Integration Tips
+
+| Scenario | Recommendation |
+|----------|---------------|
+| High-scale network | Enable Redis for cross-instance sync of homes & TPA. |
+| Single server | Local mode is sufficient; reduces external dependencies. |
+| Migrating to Redis | Preload data then restart with Redis enabled to avoid partial state. |
+| Debugging | Log `isUsingRedis()` at startup to confirm backend selection. |
+
+---
+
+## 🔐 Concurrency & Consistency Notes
+
+- Local maps are fast but not shared across multiple JVM instances.
+- Redis mode enables near real-time synchronization—ensure proper TTL or cleanup for transient data (like TPA) if implemented in future updates.
+- If you extend functionality (e.g., multi-sender TPA queues), adjust data structures accordingly.
+
+---
+
+## 📎 Related Components
+
+- `HomeYMLManager` / `HomeSQLManager` — Persistent home storage backends.
+- `HomePermissionManager` — Determines whether a player may add more homes.
+- Event system (`fr.fuzeblocks.homeplugin.api.event`) — Can be used to hook into home/spawn changes (if events are emitted).
+
+---
+
+Let me know if you’d like this split into multiple focused docs (e.g. TPA vs Homes), or augmented with diagrams / sequence flows.
