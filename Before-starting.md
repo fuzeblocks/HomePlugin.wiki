@@ -2,7 +2,6 @@
 
 Welcome to the API documentation for **HomePlugin**, developed by **FuzeBlocks**.  
 This section is intended for developers who want to integrate the plugin into their own code (addons, interoperability with other plugins, automation tools, etc.).
-
 ---
 
 ## 📦 Package: `fr.fuzeblocks.homeplugin.api.event`
@@ -25,6 +24,8 @@ Use this to adapt your logic (e.g. async DB operations vs. lightweight file acce
 ## 📌 API Version
 
 [![](https://jitpack.io/v/fuzeblocks/HomePlugin.svg)](https://jitpack.io/#fuzeblocks/HomePlugin)
+
+[JavaDoc](https://fuzeblocks.github.io/HomePlugin/)
 
 ---
 
