@@ -1,148 +1,120 @@
 # 🚀 Spawn Managers – `fr.fuzeblocks.homeplugin.spawn.*`
 
-HomePlugin provides two interchangeable backends to manage per-world spawn locations:
+HomePlugin centralizes spawn operations behind a single facade: `SpawnManager`. It delegates to the active storage backend (YAML or SQL) so your code can remain storage‑agnostic.
 
-| Backend | Manager Class | Package | Best For |
-|---------|---------------|---------|----------|
-| YAML (file) | `SpawnYMLManager` | `fr.fuzeblocks.homeplugin.spawn.yml` | Simplicity / single server |
-| MySQL | `SpawnSQLManager` | `fr.fuzeblocks.homeplugin.spawn.sql` | Networks / multi-instance setups |
+- Preferred entry points:
+  - `HomePlugin.getSpawnManager()` — plugin-level accessor
+  - `SpawnManager.getInstance()` — static singleton
+- Backends are selected by plugin configuration. You can still interact with concrete managers when you need backend-specific control.
 
-Use `HomePlugin.getSpawnManager()` (if exposed) to stay backend-agnostic, or interact directly with a specific implementation.
+Related Javadoc:
+- [SpawnManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/spawn/SpawnManager.html)
+- [SpawnYMLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/spawn/yml/SpawnYMLManager.html)
+- [SpawnSQLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/spawn/sql/SpawnSQLManager.html)
+- [HomePlugin.getSpawnManager()](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/index-all.html#L669-L674)
 
 ---
 
-## 📦 YAML SpawnManager (`SpawnYMLManager`)
+## 📦 Supported Backends
 
-Manages spawn locations stored in a YAML file.
+| Backend | Manager Class | Package | Typical Use |
+|---------|---------------|---------|-------------|
+| YAML (file) | `SpawnYMLManager` | `fr.fuzeblocks.homeplugin.spawn.yml` | Simplicity / single‑server |
+| MySQL | `SpawnSQLManager` | `fr.fuzeblocks.homeplugin.spawn.sql` | Networks / multi‑instance |
 
-### Package
+Tip: Use the facade (`SpawnManager`) for most integrations. Reach for concrete managers only if you must control files, connections, or migrations.
+
+---
+
+## 🔗 Unified Spawn API (via `SpawnManager`)
+
+Each method forwards to the active backend (YAML or SQL) with identical behavior.
+
+- `boolean setSpawn(Location location)`  
+  Create or replace the spawn for the `Location`’s world.
+
+- `Location getSpawn(World world)`  
+  Retrieve the spawn location for a given world, or `null` if none is defined.
+
+- `boolean hasSpawn(World world)`  
+  Check whether a spawn exists for the world.
+
+- `boolean removeSpawn(World world)`  
+  Delete the stored spawn for the world.
+
+- `boolean isStatus(Player player)`  
+  Status flag (plugin‑specific; see Status/limits logic).
+
+---
+
+## ✅ Usage (Facade, storage‑agnostic)
+
 ```java
-package fr.fuzeblocks.homeplugin.spawn.yml;
-```
+import fr.fuzeblocks.homeplugin.HomePlugin;
+import fr.fuzeblocks.homeplugin.spawn.SpawnManager;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.entity.Player;
 
-### Constructor
-```java
-public SpawnYMLManager(File file) {
-    this.file = file;
-    yaml = YamlConfiguration.loadConfiguration(file);
+SpawnManager spawns = HomePlugin.getSpawnManager(); // or SpawnManager.getInstance()
+
+// Set the spawn for a world
+Location hub = new Location(world, 0.5, 64, 0.5, 180f, 0f);
+boolean set = spawns.setSpawn(hub);
+
+// Query and teleport
+World target = player.getWorld();
+if (spawns.hasSpawn(target)) {
+    Location spawnLoc = spawns.getSpawn(target);
+    if (spawnLoc != null) {
+        player.teleport(spawnLoc);
+    }
 }
-```
-
-### Methods
-
-- `boolean setSpawn(Location location)`  
-  Stores (or replaces) the spawn for the world of the provided `Location`.  
-  Returns `true` on success.
-
-- `Location getSpawn(World world)`  
-  Retrieves the spawn location for the given world.  
-  Returns `null` if none is defined.
-
-- `boolean hasSpawn(World world)`  
-  Returns `true` if a spawn exists for that world.
-
-- `boolean removeSpawn(World world)`  
-  Deletes the stored spawn for the world.  
-  Returns `true` if something was removed.
-
-- `boolean isStatus(Player player)`  
-  Returns a status flag (delegated to internal status logic).
-
-### YAML Usage Example
-```java
-File file = new File("plugins/HomePlugin/spawns.yml");
-SpawnYMLManager spawnManager = new SpawnYMLManager(file); // Or HomePlugin.getSpawnYMLManager();
-
-// Set spawn
-spawnManager.setSpawn(new Location(world, x, y, z, yaw, pitch));
-
-// Retrieve
-Location spawnLoc = spawnManager.getSpawn(world);
-
-// Check existence
-boolean exists = spawnManager.hasSpawn(world);
 
 // Remove
-spawnManager.removeSpawn(world);
-
-// Player status (implementation-specific)
-boolean status = spawnManager.isStatus(player);
+spawns.removeSpawn(target);
 ```
 
 ---
 
-## 🗄️ MySQL SpawnManager (`SpawnSQLManager`)
+## 🧰 Concrete Managers (advanced)
 
-Persists per-world spawn locations in a MySQL database—ideal for multi-server or proxy-based environments.
+- YAML
+  - Package: `fr.fuzeblocks.homeplugin.spawn.yml`
+  - Class: `SpawnYMLManager`
+  - Constructor:
+    ```java
+    public SpawnYMLManager(File file)
+    ```
+  - Stores to a local YAML via `YamlConfiguration`.
+  - Javadoc: [SpawnYMLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/spawn/yml/SpawnYMLManager.html)
 
-### Package
-```java
-package fr.fuzeblocks.homeplugin.spawn.sql;
-```
+- MySQL
+  - Package: `fr.fuzeblocks.homeplugin.spawn.sql`
+  - Class: `SpawnSQLManager`
+  - Persists to a SQL database; suited for multi‑server setups.
+  - Obtain via `HomePlugin.getSpawnSQLManager()`.
+  - Javadoc: [SpawnSQLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/spawn/sql/SpawnSQLManager.html)
 
-### Methods
-
-- `boolean setSpawn(Location location)`  
-  Inserts or updates the spawn row for the `Location`’s world.
-
-- `Location getSpawn(World world)`  
-  Returns the spawn `Location` for the world, or `null`.
-
-- `boolean hasSpawn(World world)`  
-  Checks whether a spawn record exists.
-
-- `boolean removeSpawn(World world)`  
-  Deletes the spawn record. Returns `true` if removed.
-
-- `boolean isStatus(Player player)`  
-  Status check (delegated internally).
-
-### MySQL Usage Example
-```java
-SpawnSQLManager spawnManager = HomePlugin.getSpawnSQLManager();
-
-// Set
-spawnManager.setSpawn(new Location(world, x, y, z, yaw, pitch));
-
-// Get
-Location spawnLoc = spawnManager.getSpawn(world);
-
-// Exists?
-boolean exists = spawnManager.hasSpawn(world);
-
-// Remove
-spawnManager.removeSpawn(world);
-
-// Status
-boolean status = spawnManager.isStatus(player);
-```
-
----
-
-## 🔁 Shared Behavior & Notes
-
-- Both managers expose the same functional surface.
-- Spawns are world-scoped (one spawn per world).
-- Removing a spawn reverts behavior to default (e.g., server-level fallback).
-- `isStatus(Player)` is implementation-dependent (may relate to permission/state gating).
+Use `HomePlugin.getSpawnManager()` unless you specifically need to operate the YAML file directly or manage SQL concerns.
 
 ---
 
 ## 🧩 Related Components
 
-- `CacheManager` — May cache spawn for faster retrieval (if integrated).
-- `HomePermissionManager` — Unrelated to spawn but part of player location management.
-- Events (`fr.fuzeblocks.homeplugin.api.event`) — Hook into changes if spawn events are fired.
+- `TaskManager.spawnTask(Player)` — Utilities for delayed teleport flows.
+- Events — Hook into lifecycle (e.g., spawn created/teleport). See Events doc.
+- `CacheManager` — May cache spawn data indirectly through the plugin’s cache layer.
 
 ---
 
-## ✅ Tips
+## 🔁 Migration Notes (from older direct-manager usage)
 
-| Scenario | Recommendation |
-|----------|---------------|
-| Single server | YAML is sufficient & easy to edit manually. |
-| Multi-instance network | Use MySQL and (optionally) Redis cache for sync. |
-| Missing spawn | Always `hasSpawn(world)` before teleporting. |
+- Prefer `HomePlugin.getSpawnManager()` or `SpawnManager.getInstance()` to remain backend‑agnostic.
+- The facade mirrors the backend methods:
+  - `setSpawn(...)`, `getSpawn(...)`, `hasSpawn(...)`, `removeSpawn(...)`, `isStatus(...)`
+- World scoping is unchanged (one spawn per world).
+- `isStatus(...)` remains implementation‑specific; consult your status/limits policy before gating actions.
 
 ---
 
@@ -150,16 +122,19 @@ boolean status = spawnManager.isStatus(player);
 
 ```java
 public void teleportToSpawn(Player player, World world) {
-    var spawnManager = HomePlugin.getSpawnManager(); // Generic abstraction if available
-    if (spawnManager.hasSpawn(world)) {
-        player.teleport(spawnManager.getSpawn(world));
-        player.sendMessage("Teleported to world spawn.");
-    } else {
-        player.sendMessage("No spawn set for this world.");
+    var spawns = HomePlugin.getSpawnManager();
+    if (spawns.hasSpawn(world)) {
+        Location loc = spawns.getSpawn(world);
+        if (loc != null) {
+            player.teleport(loc);
+            player.sendMessage("Teleported to world spawn.");
+            return;
+        }
     }
+    player.sendMessage("No spawn set for this world.");
 }
 ```
 
 ---
 
-Let me know if you’d like an additional section on migration, event hooks, or internal schema details for the MySQL backend.
+Need migration helpers or event hooks around spawn changes? Ask and we’ll include a dedicated section.
