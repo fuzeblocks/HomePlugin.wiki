@@ -1,37 +1,75 @@
 # 🧩 HomePlugin – API Documentation
 
-Welcome to the API documentation for **HomePlugin**, developed by **FuzeBlocks**.  
-This section is intended for developers who want to integrate the plugin into their own code (addons, interoperability with other plugins, automation tools, etc.).
+Welcome to the API documentation for HomePlugin, developed by FuzeBlocks.  
+This guide is for developers integrating the plugin in addons, interop with other plugins, or automation tools.
+
 ---
 
-## 📦 Package: `fr.fuzeblocks.homeplugin.api.event`
+## 📦 Core Packages
 
-This package contains events exposed by HomePlugin.
+- fr.fuzeblocks.homeplugin.event
+  - Bukkit events you can listen to (homes, spawn, RTP, teleport tasks, TPA).
+  - All events share a base that exposes getType() for the active storage backend.
 
-### 📘 Method: `getType()`
+- fr.fuzeblocks.homeplugin.home / fr.fuzeblocks.homeplugin.spawn
+  - Unified managers (HomeManager, SpawnManager) that delegate to YAML or SQL backends.
 
-Returns the `SyncMethod` enum indicating which storage / synchronization backend is currently active.
+- fr.fuzeblocks.homeplugin.language
+  - LanguageManager, merge/update tooling, and the /lang command surface.
+
+- fr.fuzeblocks.homeplugin.sync
+  - SyncMethod enum (MYSQL, YAML) indicating the active storage/sync mode.
+
+---
+
+## 🔁 Detecting the Active Backend
+
+You can retrieve the active storage/sync backend (YAML or MYSQL) in two ways:
+
+- From any HomePlugin event:
+  - SyncMethod getType()
+
+- Globally from the plugin:
+  - SyncMethod fr.fuzeblocks.homeplugin.HomePlugin.getRegistrationType()
 
 Possible values:
+- MYSQL — MySQL database is used for persistence/sync.
+- YAML — Local YAML files are used.
 
-* `MYSQL` — A MySQL database is used for storing homes.
-* `YAML` — Local YAML configuration files are used.
+Use this to adapt your logic (for example, async DB operations vs lightweight file access).
 
-Use this to adapt your logic (e.g. async DB operations vs. lightweight file access).
+Example:
+```java
+import fr.fuzeblocks.homeplugin.HomePlugin;
+import fr.fuzeblocks.homeplugin.sync.SyncMethod;
+
+SyncMethod active = HomePlugin.getRegistrationType();
+if (active == SyncMethod.MYSQL) {
+    // Use DB-friendly strategies
+}
+```
 
 ---
 
-## 📌 API Version
+## 🔗 Quick Links
+
+- Events reference: see [Events](./EVENTS.md)
+- Home managers (facade + YAML/SQL): see [Home Managers](./HOME_MANAGERS.md)
+- Spawn managers (facade + YAML/SQL): see [Spawn Managers](./SPAWN_MANAGERS.md)
+- Language management and /lang command: see [Language Management](./LANGUAGE_MANAGEMENT.md)
+- JavaDoc (latest): https://fuzeblocks.github.io/HomePlugin/
+
+---
+
+## 📌 Version Badge
 
 [![](https://jitpack.io/v/fuzeblocks/HomePlugin.svg)](https://jitpack.io/#fuzeblocks/HomePlugin)
 
-[JavaDoc](https://fuzeblocks.github.io/HomePlugin/)
-
 ---
 
-## 🛠️ Maven Dependency (via JitPack)
+## 🛠️ Maven (via JitPack)
 
-Add the JitPack repository and dependency to your `pom.xml`:
+Add the JitPack repository and dependency to your pom.xml:
 
 ```xml
 <repository>
@@ -42,15 +80,15 @@ Add the JitPack repository and dependency to your `pom.xml`:
 <dependency>
     <groupId>com.github.fuzeblocks</groupId>
     <artifactId>HomePlugin</artifactId>
-    <version>Tag</version> <!-- Replace Tag with the release/tag -->
+    <version>Tag</version> <!-- Replace Tag with a release/tag -->
 </dependency>
 ```
 
 ---
 
-## 🛠️ Gradle Dependency
+## 🛠️ Gradle
 
-Add JitPack in your `build.gradle` (Groovy DSL):
+Groovy DSL:
 
 ```groovy
 repositories {
@@ -58,12 +96,28 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.fuzeblocks:HomePlugin:Tag' // Replace Tag with the version
+    implementation 'com.github.fuzeblocks:HomePlugin:Tag' // Replace Tag with a release/tag
 }
 ```
 
-(For Kotlin DSL use: `maven("https://jitpack.io")` and `implementation("com.github.fuzeblocks:HomePlugin:Tag")`.)
+Kotlin DSL:
+
+```kotlin
+repositories {
+    maven("https://jitpack.io")
+}
+
+dependencies {
+    implementation("com.github.fuzeblocks:HomePlugin:Tag")
+}
+```
 
 ---
 
-> Next: Refer to the storage managers (`HomeYMLManager`, `HomeSQLManager`) and permission-based limits (`HomePermissionManager`) for practical integration examples.
+## ▶️ What to Read Next
+
+- Storage managers and limits:
+  - HomeManager (delegates to HomeYMLManager/HomeSQLManager)
+  - HomePermissionManager (permission-based limits)
+- SpawnManager for per-world spawns
+- Event hooks to observe or alter Home/Spawn/TP flows
