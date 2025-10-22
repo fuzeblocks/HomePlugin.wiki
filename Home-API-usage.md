@@ -1,170 +1,145 @@
 # 🏠 Home Managers – `fr.fuzeblocks.homeplugin.home.*`
 
-The HomePlugin API provides functionality to manage player homes on a Minecraft server.  
-Two storage backends are supported:
+HomePlugin now centralizes home operations behind a single facade: `HomeManager`. It delegates to the active storage backend (YAML or SQL) so your code can stay storage‑agnostic.
 
-| Backend | Manager Class | Package | Use Case |
-|---------|---------------|---------|----------|
-| YAML (local file) | `HomeYMLManager` | `fr.fuzeblocks.homeplugin.home.yml` | Simple / single-server setups |
-| MySQL (database) | `HomeSQLManager` | `fr.fuzeblocks.homeplugin.home.sql` | Networks / multi-instance / persistence |
+- Preferred entry points:
+  - `HomePlugin.getHomeManager()` — plugin-level accessor
+  - `HomeManager.getInstance()` — static singleton
+- Backends are selected by plugin configuration. You can still interact with concrete managers when you need backend-specific control.
 
-The plugin internally selects the active manager, but you can also directly interact with either implementation when needed.
+Related Javadoc:
+- [HomeManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/home/HomeManager.html)
+- [HomeYMLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/home/yml/HomeYMLManager.html)
+- [HomeSQLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/home/sql/HomeSQLManager.html)
+- [HomePlugin.getHomeManager()](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/index-all.html#L469-L476)
 
 ---
 
-## 📦 YAML HomeManager
+## 📦 Supported Backends
 
-Use when storing homes in a local YAML file.
+| Backend | Manager Class | Package | Typical Use |
+|---------|---------------|---------|-------------|
+| YAML (local file) | `HomeYMLManager` | `fr.fuzeblocks.homeplugin.home.yml` | Simple / single‑server |
+| MySQL (database) | `HomeSQLManager` | `fr.fuzeblocks.homeplugin.home.sql` | Networks / multi‑instance |
 
-### Class
-`HomeYMLManager`
+Tip: Use the facade (`HomeManager`) for most integrations. Reach for concrete managers only if you must control files, connections, or migrations.
 
-### Constructor
-```java
-public HomeYMLManager(File file)
-```
+---
 
-### Methods
+## 🔗 Unified Home API (via `HomeManager`)
+
+Each method forwards to the active backend (YAML or SQL) with identical behavior.
 
 - `boolean addHome(Player player, String name)`  
-  Adds a home for the player.  
-  Returns: `true` if created, `false` if a home with that name already exists.
+  Create a home at the player’s current location. Returns false if the name already exists.
+
+- `boolean setHome(Player player, String name, Location location)`  
+  Create or overwrite a home at an explicit location.
+
+- `boolean renameHome(Player player, String oldHomeName, String newHomeName)`  
+  Rename an existing home.
+
+- `boolean relocateHome(Player player, String homeName, Location newLocation)`  
+  Move an existing home to a new location.
 
 - `List<Location> getHomesLocation(Player player)`  
-  Returns all home locations of the player.
+  All home locations for the player.
 
 - `int getHomeNumber(Player player)`  
-  Returns the number of homes the player has.
+  Count of a player’s homes.
 
 - `List<String> getHomesName(Player player)`  
-  Returns all home names of the player.
-
-- `CacheManager getCacheManager()`  
-  Returns the cache manager instance.
+  All home names for the player.
 
 - `Location getHomeLocation(Player player, String homeName)`  
-  Returns the location of a specific home, or `null` if it does not exist.
+  Location for a specific home, or `null` if missing.
 
 - `boolean deleteHome(Player player, String homeName)`  
-  Deletes the specified home.  
-  Returns: `true` if removed, `false` otherwise.
-
-- `boolean isStatus(Player player)`  
-  Returns a status value (implementation-specific).
+  Remove the named home.
 
 - `boolean exist(Player player, String homeName)`  
-  Checks if the named home exists for the player.
+  Check if the named home exists.
 
-### YAML Usage Example
+- `boolean isStatus(Player player)`  
+  Status flag (plugin‑specific; see Status/limits logic).
+
+- `CacheManager getCacheManager()`  
+  Access the cache layer used by the active backend.
+
+---
+
+## ✅ Usage (Facade, storage‑agnostic)
+
 ```java
-File file = new File("plugins/HomePlugin/homes.yml");
-HomeYMLManager homeManager = new HomeYMLManager(file); // Or HomePlugin.getHomeYMLManager();
+import fr.fuzeblocks.homeplugin.HomePlugin;
+import fr.fuzeblocks.homeplugin.home.HomeManager;
+import org.bukkit.Location;
+import org.bukkit.entity.Player;
 
-// Add a home
-boolean success = homeManager.addHome(player, "homeName");
+HomeManager homes = HomePlugin.getHomeManager(); // or HomeManager.getInstance()
 
-// Get locations
-List<Location> locations = homeManager.getHomesLocation(player);
+// Create at player's current location
+boolean created = homes.addHome(player, "spawn");
 
-// Count homes
-int numberOfHomes = homeManager.getHomeNumber(player);
+// Create at an explicit location
+Location base = new Location(world, 100.5, 64, -32.5, 90f, 0f);
+boolean set = homes.setHome(player, "base", base);
 
-// List names
-List<String> homeNames = homeManager.getHomesName(player);
+// Rename and relocate
+homes.renameHome(player, "base", "main");
+homes.relocateHome(player, "main", base.add(10, 0, 0));
 
-// Delete a home
-boolean deleted = homeManager.deleteHome(player, "homeName");
+// Query
+int count = homes.getHomeNumber(player);
+boolean exists = homes.exist(player, "main");
+Location where = homes.getHomeLocation(player, "main");
+for (String name : homes.getHomesName(player)) {
+    // ...
+}
 
-// Check existence
-boolean exists = homeManager.exist(player, "homeName");
+// Delete
+homes.deleteHome(player, "spawn");
 ```
 
 ---
 
-## 🗄️ MySQL HomeManager
+## 🧰 Concrete Managers (advanced)
 
-Use when storing homes in a MySQL database (recommended for multi-server environments).
+- YAML
+  - Class: `HomeYMLManager`
+  - Constructor: `HomeYMLManager(File file)`
+  - Stores to a local YAML via `YamlConfiguration`.
+  - Javadoc: [HomeYMLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/home/yml/HomeYMLManager.html)
 
-### Class
-`HomeSQLManager`
+- MySQL
+  - Class: `HomeSQLManager`
+  - Constructor: `HomeSQLManager()`
+  - Persists to a SQL database; suited for multi‑server setups.
+  - Javadoc: [HomeSQLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/home/sql/HomeSQLManager.html)
 
-### Methods
-
-- `boolean addHome(Player player, String name)`  
-  Adds a home for the player.  
-  Returns: `true` if successful, `false` otherwise.
-
-- `List<Location> getHomesLocation(Player player)`  
-  Returns all home locations of the player.
-
-- `int getHomeNumber(Player player)`  
-  Returns the number of homes the player has.
-
-- `List<String> getHomesName(Player player)`  
-  Returns the list of home names.
-
-- `CacheManager getCacheManager()`  
-  Returns the cache manager instance.
-
-- `Location getHomeLocation(Player player, String homeName)`  
-  Returns the location of a specific home, or `null`.
-
-- `boolean deleteHome(Player player, String homeName)`  
-  Deletes the specified home.  
-  Returns: `true` if removed, `false` otherwise.
-
-- `boolean isStatus(Player player)`  
-  Returns a status value (implementation-specific).
-
-- `boolean exist(Player player, String homeName)`  
-  Checks whether the home exists.
-
-### MySQL Usage Example
-```java
-HomeSQLManager homeManager = HomePlugin.getHomeSQLManager();
-
-// Add a home
-boolean success = homeManager.addHome(player, "homeName");
-
-// Get locations
-List<Location> locations = homeManager.getHomesLocation(player);
-
-// Count homes
-int numberOfHomes = homeManager.getHomeNumber(player);
-
-// List names
-List<String> homeNames = homeManager.getHomesName(player);
-
-// Delete a home
-boolean deleted = homeManager.deleteHome(player, "homeName");
-
-// Exists?
-boolean exists = homeManager.exist(player, "homeName");
-```
-
----
-
-## 🔁 Common Behavior
-
-Both managers expose the same operational surface, allowing you to switch storage backends without changing integration code.  
-Use `HomePlugin.getHomeManager()` when you want to stay storage-agnostic.
+Use `HomePlugin.getHomeManager()` unless you specifically need to operate the YAML file directly or manage SQL concerns.
 
 ---
 
 ## 🧩 Related Components
 
-- `HomePermissionManager` — Determines if a player can set more homes.
-- `CacheManager` — In-memory / Redis synchronization layer for homes.
-- Events (`fr.fuzeblocks.homeplugin.api.event`) — For reacting to changes (if exposed).
+- `HomePermissionManager` — Check limits/entitlements before creation.
+- `CacheManager` — In‑memory / Redis sync layer used by managers.
+- Events — Hook into lifecycle (e.g., created/teleport). See Events doc.
+- `TaskManager.homeTask(...)` — Integrates with delayed teleports.
 
 ---
 
-## ✅ Tips
+## 🔁 Migration Notes (from older direct-manager usage)
 
-- Always check limits via `HomePermissionManager.canSetHome(player)` before calling `addHome`.
-- Use meaningful, lowercase home names to avoid conflicts.
-- To migrate from YAML to MySQL, load homes using YAML manager and reinsert via SQL manager.
+- Prefer `HomePlugin.getHomeManager()` or `HomeManager.getInstance()` to remain backend‑agnostic.
+- New/expanded API in the facade:
+  - `setHome(...)` for explicit coordinates
+  - `renameHome(...)`
+  - `relocateHome(...)`
+- `addHome(...)` continues to create at the player’s current location, preserving previous behavior.
+- `isStatus(...)` remains implementation‑specific; consult your status/limits policy before gating actions.
 
 ---
 
-Let me know if you’d like a merged abstraction section or code samples for migration scripts.
+Need YAML→MySQL migration helpers or examples using `CacheManager` and events? Ask and we’ll include a dedicated section.
