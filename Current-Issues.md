@@ -29,8 +29,7 @@ Simply **restart your server**. In most cases the scheduler context that manages
 1. Restart the server cleanly (no `/reload`).
 2. Avoid using `/reload`; do a full restart instead.
 3. Check if the error still occurs with only HomePlugin + a permissions plugin.
-4. Enable debug (if available) in `config.yml` and reproduce.
-5. Collect:
+4. Collect:
    - Server version (e.g. `Paper 1.20.4 build ####`)
    - HomePlugin version (JitPack tag / commit)
    - Java version (`java -version`)
