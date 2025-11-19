@@ -8,10 +8,10 @@ HomePlugin centralizes spawn operations behind a single facade: `SpawnManager`. 
 - Backends are selected by plugin configuration. You can still interact with concrete managers when you need backend-specific control.
 
 Related Javadoc:
-- [SpawnManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/spawn/SpawnManager.html)
-- [SpawnYMLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/spawn/yml/SpawnYMLManager.html)
-- [SpawnSQLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/spawn/sql/SpawnSQLManager.html)
-- [HomePlugin.getSpawnManager()](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/index-all.html#L669-L674)
+- [SpawnManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/spawn/SpawnManager.html)
+- [SpawnYMLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/home/yml/HomeYMLManager.html)
+- [SpawnSQLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/home/sql/HomeSQLManager.html)
+- [HomePlugin.getSpawnManager()](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/HomePlugin.html#getSpawnManager())
 
 ---
 
