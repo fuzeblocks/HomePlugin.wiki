@@ -8,10 +8,10 @@ HomePlugin now centralizes home operations behind a single facade: `HomeManager`
 - Backends are selected by plugin configuration. You can still interact with concrete managers when you need backend-specific control.
 
 Related Javadoc:
-- [HomeManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/home/HomeManager.html)
-- [HomeYMLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/home/yml/HomeYMLManager.html)
-- [HomeSQLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/home/sql/HomeSQLManager.html)
-- [HomePlugin.getHomeManager()](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/index-all.html#L469-L476)
+- [HomeManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/home/HomeManager.html)
+- [HomeYMLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/home/yml/HomeYMLManager.html)
+- [HomeSQLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/home/sql/HomeSQLManager.html)
+- [HomePlugin.getHomeManager()](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/HomePlugin.html#getHomeManager())
 
 ---
 
