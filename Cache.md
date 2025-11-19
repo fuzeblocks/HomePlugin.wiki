@@ -10,7 +10,7 @@ The `CacheManager` centralizes in-memory (local) and optional Redis-backed stora
 It abstracts the backend so the plugin (and your code) can interact with a unified API regardless of whether **Redis** is enabled or the plugin is running in **local-only** mode.
 
 
-CacheManger class (see)[https://github.com/fuzeblocks/HomePlugin/blob/main/src/main/java/fr/fuzeblocks/homeplugin/cache/CacheManager.java]
+CacheManger class [see](https://github.com/fuzeblocks/HomePlugin/blob/main/src/main/java/fr/fuzeblocks/homeplugin/cache/CacheManager.java)
 
 ---
 
