@@ -53,11 +53,11 @@ if (active == SyncMethod.MYSQL) {
 
 ## 🔗 Quick Links
 
-- Events reference: see [Events](./EVENTS.md)
-- Home managers (facade + YAML/SQL): see [Home Managers](./HOME_MANAGERS.md)
-- Spawn managers (facade + YAML/SQL): see [Spawn Managers](./SPAWN_MANAGERS.md)
-- Language management and /lang command: see [Language Management](./LANGUAGE_MANAGEMENT.md)
-- JavaDoc (latest): https://fuzeblocks.github.io/HomePlugin/
+- Events reference: see [Events](https://github.com/fuzeblocks/HomePlugin/tree/main/src/main/java/fr/fuzeblocks/homeplugin/event)
+- Home managers (facade + YAML/SQL): see [Home Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/src/main/java/fr/fuzeblocks/homeplugin/home/HomeManager.java)
+- Spawn managers (facade + YAML/SQL): see [Spawn Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/src/main/java/fr/fuzeblocks/homeplugin/spawn/SpawnManager.java)
+- Language management and /lang command: see [Language Management](https://github.com/fuzeblocks/HomePlugin/blob/main/src/main/java/fr/fuzeblocks/homeplugin/language/LanguageManager.java)
+- JavaDoc (latest): [see](https://fuzeblocks.github.io/HomePlugin/)
 
 ---
 
