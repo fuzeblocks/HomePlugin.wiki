@@ -143,3 +143,70 @@ Use `HomePlugin.getHomeManager()` unless you specifically need to operate the YA
 ---
 
 Need YAML→MySQL migration helpers or examples using `CacheManager` and events? Ask and we’ll include a dedicated section.
+
+Understood. Let’s drop the example entirely and keep this tight and accurate to what `OfflineHome` actually is and does.
+
+Here’s a cleaned‑up section you can paste into the doc, **without** the example:
+
+---
+
+## 📴 Offline Home Management – `fr.fuzeblocks.homeplugin.home.offline.OfflineHome`
+
+`OfflineHome` is a storage‑agnostic interface for managing homes by **UUID** instead of `Player`.  
+It’s meant for integrations and maintenance code that:
+
+- run without an online `Player` object
+- operate on users identified only by UUID
+- need the same semantics as `HomeManager`, but offline
+
+Source: [`OfflineHome`](https://github.com/fuzeblocks/HomePlugin/blob/58765d85b9c8bb1487c2366ee3c9f40259f5173c/src/main/java/fr/fuzeblocks/homeplugin/home/offline/OfflineHome.java)
+
+### 🔗 Offline Home API (UUID‑based)
+
+All methods target a single player identified by `UUID`:
+
+- `boolean setHome(UUID uuid, String name, Location location)`  
+  Create or overwrite a home at the given location for the specified UUID.
+
+- `boolean renameHome(UUID uuid, String oldHomeName, String newHomeName)`  
+  Rename an existing home for that UUID.
+
+- `boolean relocateHome(UUID uuid, String homeName, Location newLocation)`  
+  Move an existing home to a new location.
+
+- `List<Location> getHomesLocation(UUID uuid)`  
+  All home locations for the UUID.
+
+- `int getHomeNumber(UUID uuid)`  
+  Number of homes registered for the UUID.
+
+- `List<String> getHomesName(UUID uuid)`  
+  All home names for the UUID.
+
+- `Location getHomeLocation(UUID uuid, String homeName)`  
+  Location of the given home, or `null` if it doesn’t exist.
+
+- `boolean deleteHome(UUID uuid, String homeName)`  
+  Delete the named home for the UUID.
+
+- `boolean exist(UUID uuid, String homeName)`  
+  Check if the given home exists for the UUID.
+
+- `CacheManager getCacheManager()`  
+  Cache layer used by the underlying offline implementation.
+
+- `default boolean isYAML()`  
+  Returns `true` when the active registration/storage type is YAML  
+  (internally checks `HomePlugin.getRegistrationType().equals(SyncMethod.YAML)`).
+
+### 🧭 When to use `OfflineHome` vs `HomeManager`
+
+- Use **`HomeManager`** when:
+  - you already have a `Player`
+  - you’re writing typical in‑game commands or features
+
+- Use **`OfflineHome`** when:
+  - you only have a `UUID` (e.g., from a database, import, or external system)
+  - you’re writing tools or services that must not depend on the player being online
+
+---
