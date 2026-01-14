@@ -1,12 +1,14 @@
 # Internal Plugin API – `fr.fuzeblocks.homeplugin.plugin`
 
-This document describes the **internal plugin API** defined in the package `fr.fuzeblocks.homeplugin.plugin`, based exactly on the code you provided.
+This document describes the **internal plugin API** defined in the package `fr.fuzeblocks.homeplugin.plugin`, based on the code you provided, including how the core plugin **automatically calls** lifecycle methods.
 
 The package contains three types:
 
-- `HomePlugin` – the core plugin contract your integrations must implement.
-- `PluginLoader` – an interface describing how `HomePlugin` instances are managed.
-- `PluginManager` – the default singleton implementation of `PluginLoader`.
+- `HomePlugin` – the core plugin contract your extensions must implement.
+- `PluginLoader` – interface describing how `HomePlugin` instances are managed.
+- `PluginManager` – default singleton implementation of `PluginLoader`.
+
+Additionally, the core plugin code (outside this package) contains methods that automatically call `initialize()` and `stop()` on all registered `HomePlugin` instances; these are documented below because they are part of the effective behavior of the API.
 
 ---
 
@@ -63,41 +65,75 @@ public interface HomePlugin {
 ### Purpose
 
 `HomePlugin` represents a **HomePlugin-compatible extension**.  
-Any module that wants to be treated as a “plugin” by this system must implement this interface.
+Any extension module that wants to integrate with the core must implement this interface.
 
-It provides:
+An implementation must:
 
-- **Metadata** about the plugin (name, version, authors).
-- **Lifecycle hooks** (initialize, stop) that are called by whatever code manages plugins (for example, your main plugin or a bootstrap class).
+- Expose **metadata**:
+  - `getName()`: human‑readable name of the extension.
+  - `getVersion()`: version string.
+  - `getAuthor()`: primary author.
+  - `getAuthors()`: all authors/contributors.
 
-### Method details
+- Provide **lifecycle hooks**:
+  - `initialize()`: called when the extension is started.
+  - `stop()`: called when the extension is stopped.
 
-- `String getName()`  
-  Returns the human‑readable name of the plugin.
+### Important behavior: automatic lifecycle calls
 
-- `String getVersion()`  
-  Returns the version of the plugin as a string (e.g. `"1.0.0"`).
+Even though `HomePlugin` itself just defines methods, the **core plugin** automatically invokes them using the following methods (in your main plugin class):
 
-- `String getAuthor()`  
-  Returns the primary author of the plugin.
+```java
+private void initPluginFunc() {
+    for (fr.fuzeblocks.homeplugin.plugin.HomePlugin plug : pluginManager.getHomePlugin()) {
+        if (plug != null) {
+            try {
+                plug.initialize();
+                getLogger().info(plug.getName() + " plugin initialized.");
+            } catch (Exception e) {
+                getLogger().warning("Failed to initialize plugin extension: " + e.getMessage());
+            }
+        }
+    }
+}
 
-- `String[] getAuthors()`  
-  Returns an array of authors/contributors.  
-  This can include the main author and any additional contributors.
+private void stopPluginFunc() {
+    for (fr.fuzeblocks.homeplugin.plugin.HomePlugin plug : pluginManager.getHomePlugin()) {
+        if (plug != null) {
+            try {
+                plug.stop();
+            } catch (Exception e) {
+                getLogger().warning("Failed to stop plugin extension: " + e.getMessage());
+            }
+        }
+    }
+}
+```
 
-- `void initialize()`  
-  Called when the plugin should **start up**:
-  - register listeners/commands,
-  - allocate resources,
-  - load configuration/data, etc.
+This means:
 
-- `void stop()`  
-  Called when the plugin should **shut down**:
-  - unregister listeners/commands,
-  - save pending data,
-  - free resources.
+- Once your `HomePlugin` implementation is registered in `PluginManager`:
+  - The core will call `initialize()` on it (typically during plugin enable/start).
+  - The core will call `stop()` on it (typically during plugin disable/shutdown).
 
-> The interface does not define *who* calls these methods or *when* they are called; this is controlled by the code that uses the API.
+- You **do not** need to manually call `initialize()` and `stop()` yourself in normal usage; it is handled by the main plugin through these functions.
+
+#### What you must do in your implementation
+
+Because these calls are automatic:
+
+- `initialize()` must be **safe to call once during startup**:
+  - Set up listeners, commands, tasks.
+  - Allocate any needed resources.
+  - If it throws, the core logs `"Failed to initialize plugin extension: ..."`.
+
+- `stop()` must be **safe to call once during shutdown**:
+  - Clean up all resources allocated in `initialize()`.
+  - Unregister listeners, cancel tasks, close connections.
+  - If it throws, the core logs `"Failed to stop plugin extension: ..."`.
+
+- `getName()` is also used in the log message on successful initialization:
+  - `"X plugin initialized."` → make sure it returns a meaningful name.
 
 ### Example implementation
 
@@ -130,11 +166,13 @@ public class ExampleHomePlugin implements HomePlugin {
 
     @Override
     public void initialize() {
-        // Startup logic here
+        // Called automatically by initPluginFunc()
+        // Setup logic here
     }
 
     @Override
     public void stop() {
+        // Called automatically by stopPluginFunc()
         // Cleanup logic here
     }
 }
@@ -178,26 +216,25 @@ public interface PluginLoader {
 
 ### Purpose
 
-`PluginLoader` defines how `HomePlugin` instances are **managed**:
+`PluginLoader` abstracts **plugin registration** and access to registered `HomePlugin` instances:
 
-- **Load** a plugin (register an instance),
-- **List** all currently loaded plugins,
-- **Unregister** a plugin.
+- `loadPlugin` – add a new extension.
+- `getHomePlugin` – list all extensions currently registered.
+- `unregisterPlugin` – remove a previously loaded extension.
 
-It is an abstraction that can have multiple implementations; the default one provided in this package is `PluginManager`.
+The core uses `getHomePlugin()` when running `initPluginFunc()` and `stopPluginFunc()` to iterate over all registered `HomePlugin` implementations.
 
 ### Method details
 
 - `void loadPlugin(HomePlugin homePlugin)`  
-  Register the given `homePlugin` instance with the loader.
+  Register the given plugin with the loader.
 
 - `List<HomePlugin> getHomePlugin()`  
-  Returns the list of all currently registered `HomePlugin` instances.
+  Returns the list of registered `HomePlugin` instances.  
+  This list is the source for the lifecycle loops shown above.
 
 - `void unregisterPlugin(HomePlugin homePlugin)`  
-  Remove the given `homePlugin` instance from the loader.
-
-> This interface **does not** enforce any lifecycle calls. If you want to call `initialize()` or `stop()`, you must do so explicitly in your own orchestration code.
+  Remove the plugin from the loader; after this, it will no longer be iterated over by `initPluginFunc` / `stopPluginFunc`.
 
 ---
 
@@ -247,120 +284,84 @@ public class PluginManager implements PluginLoader {
 
 ### Purpose
 
-`PluginManager` is the **default implementation** of `PluginLoader` and acts as a **global registry** of `HomePlugin` instances.
+`PluginManager` is the standard **singleton implementation** of `PluginLoader`. It maintains a global in‑memory list of all registered `HomePlugin` instances.
 
-Characteristics:
+It is the object used by the main plugin in your `initPluginFunc()` and `stopPluginFunc()` loops via `pluginManager.getHomePlugin()`.
 
-- **Singleton**: `getInstance()` returns a single `PluginManager` for the whole JVM.
-- **In‑memory registry**: uses a static `List<HomePlugin>` to store loaded plugins.
-- **Simple management operations**: add (`loadPlugin`), list (`getHomePlugin`), and remove (`unregisterPlugin`).
+### Behavior
 
-### Singleton access
+- `getInstance()`  
+  Returns the global `PluginManager` instance (created lazily).
 
-- `public static PluginManager getInstance()`  
-  Returns the singleton `PluginManager`.  
-  The instance is created lazily the first time `getInstance()` is called.
+- `loadPlugin(HomePlugin homePlugin)`  
+  Adds the extension instance to the global list.  
+  Once loaded, it is eligible for automatic `initialize()` and `stop()` calls, because `initPluginFunc` and `stopPluginFunc` will iterate over this list.
 
-> There is no synchronization; if you use this in a multi‑threaded context, add your own synchronization around access if needed.
+- `getHomePlugin()`  
+  Returns the underlying `List<HomePlugin>` of currently registered extensions.
 
-### Internal storage
+- `unregisterPlugin(HomePlugin homePlugin)`  
+  Removes the given instance from the list, so it will no longer be processed by the lifecycle loops.
 
-- `private static final List<HomePlugin> homePlugins = new ArrayList<>();`  
-
-All operations act on this list:
-
-- `loadPlugin(HomePlugin homePlugin)` → `homePlugins.add(homePlugin);`
-- `getHomePlugin()` → `return homePlugins;`
-- `unregisterPlugin(HomePlugin homePlugin)` → `homePlugins.remove(homePlugin);`
-
-Notes:
-
-- The list is **global and mutable**.
-- `getHomePlugin()` exposes the actual list, so external code can modify it directly.
-
-### Example usage
-
-#### Registering and initializing a plugin
-
-```java
-import fr.fuzeblocks.homeplugin.plugin.HomePlugin;
-import fr.fuzeblocks.homeplugin.plugin.PluginManager;
-
-public class Bootstrap {
-
-    public void enable() {
-        HomePlugin plugin = new ExampleHomePlugin();
-
-        PluginManager manager = PluginManager.getInstance();
-        manager.loadPlugin(plugin);
-
-        // Explicit lifecycle call
-        plugin.initialize();
-    }
-}
-```
-
-#### Stopping and unregistering a plugin
-
-```java
-PluginManager manager = PluginManager.getInstance();
-
-for (HomePlugin plugin : manager.getHomePlugin()) {
-    if ("ExampleHomePlugin".equals(plugin.getName())) {
-        plugin.stop(); // cleanup
-        manager.unregisterPlugin(plugin);
-        break;
-    }
-}
-```
-
-#### Listing plugins
-
-```java
-PluginManager manager = PluginManager.getInstance();
-for (HomePlugin plugin : manager.getHomePlugin()) {
-    System.out.println(plugin.getName() + " v" + plugin.getVersion());
-}
-```
+> Note: This implementation is not synchronized and returns the actual list object; concurrent modifications or direct list editing must be handled with care.
 
 ---
 
-## Behaviour and Limitations
+## Lifecycle: how everything fits together
 
-Based strictly on the code you provided:
+Putting it all together:
 
-- The API is **purely in‑memory and Java‑only**:
-  - No persistence of the plugin list across restarts.
-  - No configuration format is defined here.
+1. **Your extension implements `HomePlugin`.**
+2. **Some registration code** (for example in the main plugin) does:
+   ```java
+   PluginManager pluginManager = PluginManager.getInstance();
+   pluginManager.loadPlugin(new MyHomePlugin());
+   ```
+   The instance is now stored in `homePlugins`.
 
-- **Lifecycle is manual**:
-  - `PluginManager` and `PluginLoader` do not automatically call `initialize()` or `stop()`.  
-    Whatever loads plugins must call these at the appropriate times.
+3. On plugin **startup**, the core calls `initPluginFunc()`:
+   ```java
+   private void initPluginFunc() {
+       for (HomePlugin plug : pluginManager.getHomePlugin()) {
+           if (plug != null) {
+               try {
+                   plug.initialize();
+                   getLogger().info(plug.getName() + " plugin initialized.");
+               } catch (Exception e) {
+                   getLogger().warning("Failed to initialize plugin extension: " + e.getMessage());
+               }
+           }
+       }
+   }
+   ```
+   - Every registered `HomePlugin` gets its `initialize()` method called automatically.
+   - A message is logged when initialization succeeds.
+   - Exceptions are caught and logged as warnings.
 
-- **No concurrency guarantees**:
-  - There is no synchronization around `homePlugins` or `getInstance()`.
-  - If you modify plugins from multiple threads, you must add your own locking.
+4. On plugin **shutdown**, the core calls `stopPluginFunc()`:
+   ```java
+   private void stopPluginFunc() {
+       for (HomePlugin plug : pluginManager.getHomePlugin()) {
+           if (plug != null) {
+               try {
+                   plug.stop();
+               } catch (Exception e) {
+                   getLogger().warning("Failed to stop plugin extension: " + e.getMessage());
+               }
+           }
+       }
+   }
+   ```
+   - Every registered `HomePlugin` gets its `stop()` method called automatically.
+   - Exceptions during shutdown are caught and logged.
 
-- **Direct access to internal list**:
-  - `getHomePlugin()` returns the actual internal `ArrayList`.
-  - External modifications to this list will directly change the manager’s state.
+So the **effective contract** is:
 
----
+- Implement `HomePlugin`.
+- Register instances via `PluginManager.loadPlugin`.
+- The core will:
+  - Call `initialize()` on all registered plugins at startup.
+  - Call `stop()` on all registered plugins at shutdown.
+  - Log initialization success and any exceptions that occur.
 
-## Summary
-
-The internal plugin API in `fr.fuzeblocks.homeplugin.plugin` defines:
-
-- A simple **plugin contract** (`HomePlugin`) with:
-  - identity (name, version, authors),
-  - lifecycle hooks (`initialize`, `stop`).
-
-- A **loader abstraction** (`PluginLoader`) with:
-  - `loadPlugin`, `getHomePlugin`, `unregisterPlugin`.
-
-- A **default global implementation** (`PluginManager`) that:
-  - acts as a singleton,
-  - stores plugins in a static `ArrayList`,
-  - provides basic registration and lookup.
-
-This is the complete description of the package as you wrote it; no extra methods or flags are assumed.
+You only need to focus on correct implementation of `initialize()` and `stop()`; the calling is handled automatically by the main plugin code.
