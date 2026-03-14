@@ -1,6 +1,6 @@
 # 🧩 HomePlugin – API Documentation
 
-Welcome to the API documentation for HomePlugin, developed by FuzeBlocks.  
+Welcome to the API documentation for HomePlugin, developed by fuzeblocks.  
 This guide is for developers integrating the plugin in addons, interop with other plugins, or automation tools.
 
 ---
@@ -19,6 +19,14 @@ This guide is for developers integrating the plugin in addons, interop with othe
 
 - fr.fuzeblocks.homeplugin.sync
   - SyncMethod enum (MYSQL, YAML) indicating the active storage/sync mode.
+
+- fr.fuzeblocks.homeplugin.cache
+  - Cache Manager (Redis, Map) class to manage the cache
+
+- fr.fuzeblocks.homeplugin.task
+  - Unified managers that manage every request did when a teleportation is needed
+- fr.fuzeblocks.homeplugin.rtp
+  - Unified Request Store to save rtp request in the cache
 
 ---
 
