@@ -46,6 +46,7 @@ CacheManger class [see](https://github.com/fuzeblocks/HomePlugin/blob/main/src/m
 |--------|-------------|
 | `addHome(UUID playerId, String homeName, Location location)` | Adds or updates a player's home. |
 | `removeHome(UUID playerId, String homeName)` | Deletes one home. |
+| `relocateHome(UUID playerId, String homeName, Location newLocation)` | Relocate the home |
 | `getHomes(UUID playerId)` | Returns a map of all homes (`name → Location`). |
 | `clearHomes(UUID playerId)` | Removes all homes for that player. |
 | `clearAllHomes()` | Purges all cached homes (use cautiously). |
@@ -152,8 +153,9 @@ cacheManager.removeRtpRequest(player.getUniqueId());
 
 ## 📎 Related Components
 
-- `HomeYMLManager` / `HomeSQLManager` — Persistent home storage backends.
+- `HomeYMLManager` / `HomeSQLManager` / `HomeManager` — Persistent home storage backends.
 - `HomePermissionManager` — Determines whether a player may add more homes.
+- `SpawnYMLManager` / `SpawnSQLManager` / `SpawnManager` - Persistent spawn storage backends
 - Event system (`fr.fuzeblocks.homeplugin.api.event`) — Can be used to hook into home/spawn changes (if events are emitted).
 
 ---
