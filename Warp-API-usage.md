@@ -72,12 +72,6 @@ for (String name : warps.getWarpNames()) {
 warps.deleteWarp("main_spawn");
 ```
 
-📴 Offline Warp Management
-
-    ⚠️ Not available in warps-dev.
-    There is no OfflineWarp class for warps in this branch.
-    Offline/UUID-based management is currently available only for homes via fr.fuzeblocks.homeplugin.home.offline.OfflineHome.
-
 🧩 Related Components
 
     WarpData — immutable data model for a single warp entry (fr.fuzeblocks.homeplugin.warps.WarpData)
