@@ -10,6 +10,7 @@ Welcome to the official documentation for the **HomePlugin** project. Below is a
 - 🎯 [Events](Events)
 - 🔌 [Home API usage](Home-API-usage)
 - 🌐 [Spawn API usage](Spawn-API-usage)
+- 📕[Warp API usage](Warp-API-usage)
 - 🗣️ [Language File Update GUIDE](Language-File-Update-GUIDE)
 - ⚙️ [Plugin API](Plugin-API)
 - 🚀 [Teleportation API](Teleportation-API-usage)
