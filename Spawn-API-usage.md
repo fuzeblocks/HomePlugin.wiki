@@ -136,5 +136,3 @@ public void teleportToSpawn(Player player, World world) {
 ```
 
 ---
-
-Need migration helpers or event hooks around spawn changes? Ask and we’ll include a dedicated section.
