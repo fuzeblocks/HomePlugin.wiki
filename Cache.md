@@ -9,8 +9,13 @@ The `CacheManager` centralizes in-memory (local) and optional Redis-backed stora
 
 It abstracts the backend so the plugin (and your code) can interact with a unified API regardless of whether **Redis** is enabled or the plugin is running in **local-only** mode.
 
+> `CacheManager` lives in the shared `core` module (`fr.fuzeblocks.homeplugin.core.cache`), so it's available identically whether the server is running the `legacy` (Spigot 1.20.4) or `modern` (Paper) build.
 
-CacheManger class [see](https://github.com/fuzeblocks/HomePlugin/blob/main/src/main/java/fr/fuzeblocks/homeplugin/cache/CacheManager.java)
+CacheManager class [see](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/cache/CacheManager.java)
+
+```java
+import fr.fuzeblocks.homeplugin.core.cache.CacheManager;
+```
 
 ---
 
@@ -97,6 +102,8 @@ CacheManger class [see](https://github.com/fuzeblocks/HomePlugin/blob/main/src/m
 ## 💡 Usage Examples
 
 ```java
+import fr.fuzeblocks.homeplugin.core.cache.CacheManager;
+
 CacheManager cacheManager = CacheManager.getInstance();
 
 // --- Homes ---
@@ -153,11 +160,7 @@ cacheManager.removeRtpRequest(player.getUniqueId());
 
 ## 📎 Related Components
 
-- `HomeYMLManager` / `HomeSQLManager` / `HomeManager` — Persistent home storage backends.
+- `HomeYMLManager` / `HomeSQLManager` / `HomeManager` ([`core/.../core/home`](https://github.com/fuzeblocks/HomePlugin/tree/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/home)) — Persistent home storage backends.
 - `HomePermissionManager` — Determines whether a player may add more homes.
-- `SpawnYMLManager` / `SpawnSQLManager` / `SpawnManager` - Persistent spawn storage backends
-- Event system (`fr.fuzeblocks.homeplugin.api.event`) — Can be used to hook into home/spawn changes (if events are emitted).
-
----
-
-Let me know if you’d like this split into multiple focused docs (e.g. TPA vs Homes), or augmented with diagrams / sequence flows.
+- `SpawnYMLManager` / `SpawnSQLManager` / `SpawnManager` ([`core/.../core/spawn`](https://github.com/fuzeblocks/HomePlugin/tree/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/spawn)) — Persistent spawn storage backends.
+- Event system (`fr.fuzeblocks.homeplugin.core.event`) — Can be used to hook into home/spawn changes (if events are emitted).
