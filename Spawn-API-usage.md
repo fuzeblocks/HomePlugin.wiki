@@ -1,4 +1,4 @@
-# 🚀 Spawn Managers – `fr.fuzeblocks.homeplugin.spawn.*`
+# 🚀 Spawn Managers – `fr.fuzeblocks.homeplugin.core.spawn.*`
 
 HomePlugin centralizes spawn operations behind a single facade: `SpawnManager`. It delegates to the active storage backend (YAML or SQL) so your code can remain storage‑agnostic.
 
@@ -7,10 +7,12 @@ HomePlugin centralizes spawn operations behind a single facade: `SpawnManager`. 
   - `SpawnManager.getInstance()` — static singleton
 - Backends are selected by plugin configuration. You can still interact with concrete managers when you need backend-specific control.
 
+> `SpawnManager` and its backends live in the shared `core` module. This package is identical whether the server is running the `legacy` (Spigot 1.20.4) or `modern` (Paper) build.
+
 Related Javadoc:
-- [SpawnManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/spawn/SpawnManager.html)
-- [SpawnYMLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/home/yml/HomeYMLManager.html)
-- [SpawnSQLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/home/sql/HomeSQLManager.html)
+- [SpawnManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/spawn/SpawnManager.html)
+- [SpawnYMLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/spawn/yml/SpawnYMLManager.html)
+- [SpawnSQLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/spawn/sql/SpawnSQLManager.html)
 - [HomePlugin.getSpawnManager()](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/HomePlugin.html#getSpawnManager())
 
 ---
@@ -19,8 +21,8 @@ Related Javadoc:
 
 | Backend | Manager Class | Package | Typical Use |
 |---------|---------------|---------|-------------|
-| YAML (file) | `SpawnYMLManager` | `fr.fuzeblocks.homeplugin.spawn.yml` | Simplicity / single‑server |
-| MySQL | `SpawnSQLManager` | `fr.fuzeblocks.homeplugin.spawn.sql` | Networks / multi‑instance |
+| YAML (file) | `SpawnYMLManager` | `fr.fuzeblocks.homeplugin.core.spawn.yml` | Simplicity / single‑server |
+| MySQL | `SpawnSQLManager` | `fr.fuzeblocks.homeplugin.core.spawn.sql` | Networks / multi‑instance |
 
 Tip: Use the facade (`SpawnManager`) for most integrations. Reach for concrete managers only if you must control files, connections, or migrations.
 
@@ -31,7 +33,7 @@ Tip: Use the facade (`SpawnManager`) for most integrations. Reach for concrete m
 Each method forwards to the active backend (YAML or SQL) with identical behavior.
 
 - `boolean setSpawn(Location location)`  
-  Create or replace the spawn for the `Location`’s world.
+  Create or replace the spawn for the `Location`'s world.
 
 - `Location getSpawn(World world)`  
   Retrieve the spawn location for a given world, or `null` if none is defined.
@@ -51,7 +53,7 @@ Each method forwards to the active backend (YAML or SQL) with identical behavior
 
 ```java
 import fr.fuzeblocks.homeplugin.HomePlugin;
-import fr.fuzeblocks.homeplugin.spawn.SpawnManager;
+import fr.fuzeblocks.homeplugin.core.spawn.SpawnManager;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -80,21 +82,21 @@ spawns.removeSpawn(target);
 ## 🧰 Concrete Managers (advanced)
 
 - YAML
-  - Package: `fr.fuzeblocks.homeplugin.spawn.yml`
+  - Package: `fr.fuzeblocks.homeplugin.core.spawn.yml`
   - Class: `SpawnYMLManager`
   - Constructor:
-    ```java
+```java
     public SpawnYMLManager(File file)
-    ```
+```
   - Stores to a local YAML via `YamlConfiguration`.
-  - Javadoc: [SpawnYMLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/spawn/yml/SpawnYMLManager.html)
+  - Javadoc: [SpawnYMLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/spawn/yml/SpawnYMLManager.html)
 
 - MySQL
-  - Package: `fr.fuzeblocks.homeplugin.spawn.sql`
+  - Package: `fr.fuzeblocks.homeplugin.core.spawn.sql`
   - Class: `SpawnSQLManager`
   - Persists to a SQL database; suited for multi‑server setups.
   - Obtain via `HomePlugin.getSpawnSQLManager()`.
-  - Javadoc: [SpawnSQLManager](https://github.com/fuzeblocks/HomePlugin/blob/46321f0639abf47265594eb8ebc44ef6d98c817e/docs/fr/fuzeblocks/homeplugin/spawn/sql/SpawnSQLManager.html)
+  - Javadoc: [SpawnSQLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/spawn/sql/SpawnSQLManager.html)
 
 Use `HomePlugin.getSpawnManager()` unless you specifically need to operate the YAML file directly or manage SQL concerns.
 
@@ -102,9 +104,9 @@ Use `HomePlugin.getSpawnManager()` unless you specifically need to operate the Y
 
 ## 🧩 Related Components
 
-- `TaskManager.spawnTask(Player)` — Utilities for delayed teleport flows.
-- Events — Hook into lifecycle (e.g., spawn created/teleport). See Events doc.
-- `CacheManager` — May cache spawn data indirectly through the plugin’s cache layer.
+- `TaskManager.spawnTask(Player)` (`fr.fuzeblocks.homeplugin.core.task`) — Utilities for delayed teleport flows.
+- Events (`fr.fuzeblocks.homeplugin.core.event`) — Hook into lifecycle (e.g., spawn created/teleport). See Events doc.
+- `CacheManager` (`fr.fuzeblocks.homeplugin.core.cache`) — May cache spawn data indirectly through the plugin's cache layer.
 
 ---
 
