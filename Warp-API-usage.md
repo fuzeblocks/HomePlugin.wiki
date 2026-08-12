@@ -1,4 +1,4 @@
-# 🌀 Warp Managers – `fr.fuzeblocks.homeplugin.warps.*`
+# 🌀 Warp Managers – `fr.fuzeblocks.homeplugin.core.warps.*`
 
 HomePlugin now centralizes warp operations behind a unified facade: `WarpManager`.  
 It delegates to the active storage backend so your integrations remain storage‑agnostic.
@@ -8,6 +8,8 @@ It delegates to the active storage backend so your integrations remain storage�
   - `WarpManager.getInstance()` — static singleton
 - Backends are selected by plugin configuration.
 - Use concrete implementations only when you need backend-specific behavior.
+
+> `WarpManager` and its backends live in the shared `core` module. This package is identical whether the server is running the `legacy` (Spigot 1.20.4) or `modern` (Paper) build.
 
 ---
 
@@ -27,7 +29,6 @@ Tip: For most integrations, use the facade (`WarpManager`) only.
 `WarpManager` is the recommended integration surface for warp lifecycle operations.
 
 Typical capabilities include:
-
 - creating a warp (via `WarpData` object)
 - renaming a warp
 - relocating a warp
@@ -45,8 +46,8 @@ Typical capabilities include:
 
 ```java
 import fr.fuzeblocks.homeplugin.HomePlugin;
-import fr.fuzeblocks.homeplugin.warps.WarpData;
-import fr.fuzeblocks.homeplugin.warps.WarpManager;
+import fr.fuzeblocks.homeplugin.core.warps.WarpData;
+import fr.fuzeblocks.homeplugin.core.warps.WarpManager;
 import org.bukkit.Location;
 
 WarpManager warps = HomePlugin.getWarpManager(); // preferred
@@ -72,27 +73,33 @@ for (String name : warps.getWarpNames()) {
 warps.deleteWarp("main_spawn");
 ```
 
-🧩 Related Components
+---
 
-    WarpData — immutable data model for a single warp entry (fr.fuzeblocks.homeplugin.warps.WarpData)
-    Warp interface — the contract implemented by WarpManager, WarpYMLManager, and WarpSQLManager
-    CacheManager — sync/cache layer accessed via WarpManager.getCacheManager()
-    OnWarpTeleportEvent — teleport hook (fr.fuzeblocks.homeplugin.event)
-    WarpGUIManager — GUI management layer for warp UIs
+## 🧩 Related Components
 
-🧭 Integration Guidance
+- `WarpData` — immutable data model for a single warp entry (`fr.fuzeblocks.homeplugin.core.warps.WarpData`)
+- `Warp` interface — the contract implemented by `WarpManager`, `WarpYMLManager`, and `WarpSQLManager` (`fr.fuzeblocks.homeplugin.core.warps`)
+- `CacheManager` — sync/cache layer accessed via `WarpManager.getCacheManager()` (`fr.fuzeblocks.homeplugin.core.cache`)
+- `OnWarpTeleportEvent` — teleport hook (`fr.fuzeblocks.homeplugin.core.event`)
+- `WarpGUIManager` — GUI management layer for warp UIs. Note: the GUI itself is platform-specific — the legacy and modern warp GUI implementations live under `gui.legacy.warp` and `gui.modern.warp` respectively, in the `profiles/legacy` and `profiles/modern` modules.
 
-    Prefer WarpManager for all in-game and plugin-facing features.
-    Avoid hard-coding backend assumptions (YAML/SQL) in feature code.
-    Keep validation/permission checks in manager/service layer, not command layer only.
+---
 
-🔁 Migration Notes (older direct-manager usage)
+## 🧭 Integration Guidance
 
-    Move integrations to HomePlugin.getWarpManager() (or WarpManager.getInstance()).
-    Replace direct backend calls with facade methods for:
-        create/set → addWarp(new WarpData(name, creatorName, uuid, location))
-        rename → renameWarp(oldName, newName)
-        relocate → relocateWarp(name, newLocation)
-        query/list → warpExists(name), getWarp(name), getWarpNames(), getAllWarps()
-        delete → deleteWarp(name)
-    Keep backend-specific logic isolated to migration/admin utilities only.
+- Prefer `WarpManager` for all in-game and plugin-facing features.
+- Avoid hard-coding backend assumptions (YAML/SQL) in feature code.
+- Keep validation/permission checks in manager/service layer, not command layer only.
+
+---
+
+## 🔁 Migration Notes (older direct-manager usage)
+
+- Move integrations to `HomePlugin.getWarpManager()` (or `WarpManager.getInstance()`).
+- Replace direct backend calls with facade methods for:
+  - create/set → `addWarp(new WarpData(name, creatorName, uuid, location))`
+  - rename → `renameWarp(oldName, newName)`
+  - relocate → `relocateWarp(name, newLocation)`
+  - query/list → `warpExists(name)`, `getWarp(name)`, `getWarpNames()`, `getAllWarps()`
+  - delete → `deleteWarp(name)`
+- Keep backend-specific logic isolated to migration/admin utilities only.
