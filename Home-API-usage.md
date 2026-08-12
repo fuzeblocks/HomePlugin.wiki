@@ -1,4 +1,4 @@
-# 🏠 Home Managers – `fr.fuzeblocks.homeplugin.home.*`
+# 🏠 Home Managers – `fr.fuzeblocks.homeplugin.core.home.*`
 
 HomePlugin now centralizes home operations behind a single facade: `HomeManager`. It delegates to the active storage backend (YAML or SQL) so your code can stay storage‑agnostic.
 
@@ -7,10 +7,12 @@ HomePlugin now centralizes home operations behind a single facade: `HomeManager`
   - `HomeManager.getInstance()` — static singleton
 - Backends are selected by plugin configuration. You can still interact with concrete managers when you need backend-specific control.
 
+> `HomeManager` and its backends live in the shared `core` module. This package is identical whether the server is running the `legacy` (Spigot 1.20.4) or `modern` (Paper) build.
+
 Related Javadoc:
-- [HomeManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/home/HomeManager.html)
-- [HomeYMLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/home/yml/HomeYMLManager.html)
-- [HomeSQLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/home/sql/HomeSQLManager.html)
+- [HomeManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/home/HomeManager.html)
+- [HomeYMLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/home/yml/HomeYMLManager.html)
+- [HomeSQLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/home/sql/HomeSQLManager.html)
 - [HomePlugin.getHomeManager()](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/HomePlugin.html#getHomeManager())
 
 ---
@@ -19,8 +21,8 @@ Related Javadoc:
 
 | Backend | Manager Class | Package | Typical Use |
 |---------|---------------|---------|-------------|
-| YAML (local file) | `HomeYMLManager` | `fr.fuzeblocks.homeplugin.home.yml` | Simple / single‑server |
-| MySQL (database) | `HomeSQLManager` | `fr.fuzeblocks.homeplugin.home.sql` | Networks / multi‑instance |
+| YAML (local file) | `HomeYMLManager` | `fr.fuzeblocks.homeplugin.core.home.yml` | Simple / single‑server |
+| MySQL (database) | `HomeSQLManager` | `fr.fuzeblocks.homeplugin.core.home.sql` | Networks / multi‑instance |
 
 Tip: Use the facade (`HomeManager`) for most integrations. Reach for concrete managers only if you must control files, connections, or migrations.
 
@@ -31,7 +33,7 @@ Tip: Use the facade (`HomeManager`) for most integrations. Reach for concrete ma
 Each method forwards to the active backend (YAML or SQL) with identical behavior.
 
 - `boolean addHome(Player player, String name)`  
-  Create a home at the player’s current location. Returns false if the name already exists.
+  Create a home at the player's current location. Returns false if the name already exists.
 
 - `boolean setHome(Player player, String name, Location location)`  
   Create or overwrite a home at an explicit location.
@@ -46,7 +48,7 @@ Each method forwards to the active backend (YAML or SQL) with identical behavior
   All home locations for the player.
 
 - `int getHomeNumber(Player player)`  
-  Count of a player’s homes.
+  Count of a player's homes.
 
 - `List<String> getHomesName(Player player)`  
   All home names for the player.
@@ -72,7 +74,7 @@ Each method forwards to the active backend (YAML or SQL) with identical behavior
 
 ```java
 import fr.fuzeblocks.homeplugin.HomePlugin;
-import fr.fuzeblocks.homeplugin.home.HomeManager;
+import fr.fuzeblocks.homeplugin.core.home.HomeManager;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -107,15 +109,17 @@ homes.deleteHome(player, "spawn");
 
 - YAML
   - Class: `HomeYMLManager`
+  - Package: `fr.fuzeblocks.homeplugin.core.home.yml`
   - Constructor: `HomeYMLManager(File file)`
   - Stores to a local YAML via `YamlConfiguration`.
-  - Javadoc: [HomeYMLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/home/yml/HomeYMLManager.html)
+  - Javadoc: [HomeYMLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/home/yml/HomeYMLManager.html)
 
 - MySQL
   - Class: `HomeSQLManager`
+  - Package: `fr.fuzeblocks.homeplugin.core.home.sql`
   - Constructor: `HomeSQLManager()`
   - Persists to a SQL database; suited for multi‑server setups.
-  - Javadoc: [HomeSQLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/home/sql/HomeSQLManager.html)
+  - Javadoc: [HomeSQLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/home/sql/HomeSQLManager.html)
 
 Use `HomePlugin.getHomeManager()` unless you specifically need to operate the YAML file directly or manage SQL concerns.
 
@@ -123,10 +127,10 @@ Use `HomePlugin.getHomeManager()` unless you specifically need to operate the YA
 
 ## 🧩 Related Components
 
-- `HomePermissionManager` — Check limits/entitlements before creation.
-- `CacheManager` — In‑memory / Redis sync layer used by managers.
-- Events — Hook into lifecycle (e.g., created/teleport). See Events doc.
-- `TaskManager.homeTask(...)` — Integrates with delayed teleports.
+- `HomePermissionManager` (`fr.fuzeblocks.homeplugin.core.home`) — Check limits/entitlements before creation.
+- `CacheManager` (`fr.fuzeblocks.homeplugin.core.cache`) — In‑memory / Redis sync layer used by managers.
+- Events (`fr.fuzeblocks.homeplugin.core.event`) — Hook into lifecycle (e.g., created/teleport). See Events doc.
+- `TaskManager.homeTask(...)` (`fr.fuzeblocks.homeplugin.core.task`) — Integrates with delayed teleports.
 
 ---
 
@@ -137,29 +141,25 @@ Use `HomePlugin.getHomeManager()` unless you specifically need to operate the YA
   - `setHome(...)` for explicit coordinates
   - `renameHome(...)`
   - `relocateHome(...)`
-- `addHome(...)` continues to create at the player’s current location, preserving previous behavior.
+- `addHome(...)` continues to create at the player's current location, preserving previous behavior.
 - `isStatus(...)` remains implementation‑specific; consult your status/limits policy before gating actions.
 
 ---
 
-Need YAML→MySQL migration helpers or examples using `CacheManager` and events? Ask and we’ll include a dedicated section.
-
-Understood. Let’s drop the example entirely and keep this tight and accurate to what `OfflineHome` actually is and does.
-
-Here’s a cleaned‑up section you can paste into the doc, **without** the example:
+Need YAML→MySQL migration helpers or examples using `CacheManager` and events? Ask and we'll include a dedicated section.
 
 ---
 
-## 📴 Offline Home Management – `fr.fuzeblocks.homeplugin.home.offline.OfflineHome`
+## 📴 Offline Home Management – `fr.fuzeblocks.homeplugin.core.home.offline.OfflineHome`
 
 `OfflineHome` is a storage‑agnostic interface for managing homes by **UUID** instead of `Player`.  
-It’s meant for integrations and maintenance code that:
+It's meant for integrations and maintenance code that:
 
 - run without an online `Player` object
 - operate on users identified only by UUID
 - need the same semantics as `HomeManager`, but offline
 
-Source: [`OfflineHome`](https://github.com/fuzeblocks/HomePlugin/blob/58765d85b9c8bb1487c2366ee3c9f40259f5173c/src/main/java/fr/fuzeblocks/homeplugin/home/offline/OfflineHome.java)
+Source: [`OfflineHome`](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/home/offline/OfflineHome.java)
 
 ### 🔗 Offline Home API (UUID‑based)
 
@@ -184,7 +184,7 @@ All methods target a single player identified by `UUID`:
   All home names for the UUID.
 
 - `Location getHomeLocation(UUID uuid, String homeName)`  
-  Location of the given home, or `null` if it doesn’t exist.
+  Location of the given home, or `null` if it doesn't exist.
 
 - `boolean deleteHome(UUID uuid, String homeName)`  
   Delete the named home for the UUID.
@@ -203,10 +203,10 @@ All methods target a single player identified by `UUID`:
 
 - Use **`HomeManager`** when:
   - you already have a `Player`
-  - you’re writing typical in‑game commands or features
+  - you're writing typical in‑game commands or features
 
 - Use **`OfflineHome`** when:
   - you only have a `UUID` (e.g., from a database, import, or external system)
-  - you’re writing tools or services that must not depend on the player being online
+  - you're writing tools or services that must not depend on the player being online
 
 ---
