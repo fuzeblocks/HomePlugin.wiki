@@ -82,6 +82,7 @@ if (active == SyncMethod.MYSQL) {
 - Main plugin class: see [HomePlugin.java](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/HomePlugin.java)
 - Home managers (facade + YAML/SQL): see [Home Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/home/HomeManager.java)
 - Spawn managers (facade + YAML/SQL): see [Spawn Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/spawn/SpawnManager.java)
+- Warp managers (facade + YAML/SQL): see [Warp Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/warps/WarpManager.java)
 - Language management and `/lang` command: see [Language Management](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/language/LanguageManager.java)
 - GUI contract (platform-agnostic): see [GuiBridge](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/gui/GuiBridge.java)
 - Legacy GUI implementation (Spigot 1.20.4): see [LegacyGuiBridge](https://github.com/fuzeblocks/HomePlugin/blob/main/profiles/legacy/src/main/java/fr/fuzeblocks/homeplugin/gui/legacy/LegacyGuiBridge.java)
