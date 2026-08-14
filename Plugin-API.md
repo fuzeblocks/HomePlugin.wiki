@@ -1,6 +1,6 @@
-# Internal Plugin API – `fr.fuzeblocks.homeplugin.plugin`
+# Internal Plugin API – `fr.fuzeblocks.homeplugin.core.plugin.HomePlugin`
 
-This document describes the **internal plugin API** defined in the package `fr.fuzeblocks.homeplugin.plugin`, based on the code you provided, including how the core plugin **automatically calls** lifecycle methods.
+This document describes the **internal plugin API** defined in the package `fr.fuzeblocks.homeplugin.core.plugin.HomePlugin`, based on the code you provided, including how the core plugin **automatically calls** lifecycle methods.
 
 The package contains three types:
 
