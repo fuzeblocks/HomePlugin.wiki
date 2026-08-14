@@ -41,7 +41,7 @@ Maximum : 100
 The `HomePermissionManager` centralizes the logic used by the plugin to determine how many homes a player may set and whether they are allowed to create another one.
 
 ### Package
-`fr.fuzeblocks.homeplugin.home`
+`fr.fuzeblocks.homeplugin.core.home`
 
 ### Class
 `public class HomePermissionManager`
@@ -90,7 +90,7 @@ If the player has none of the nodes, the configured default value is used.
 ### Example Usage
 
 ```java
-import fr.fuzeblocks.homeplugin.home.HomePermissionManager;
+import fr.fuzeblocks.homeplugin.core.home.HomePermissionManager;
 import org.bukkit.entity.Player;
 
 public void tryCreateHome(Player player, String homeName) {
