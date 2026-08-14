@@ -1,93 +1,325 @@
 # 🧩 HomePlugin – API Documentation
-Welcome to the API documentation for HomePlugin, developed by fuzeblocks.  
-This guide is for developers integrating the plugin in addons, interop with other plugins, or automation tools.
+
+Welcome to the API documentation for **HomePlugin**, developed by **fuzeblocks**.
+
+This documentation is intended for developers building addons, integrating HomePlugin with other plugins, or interacting with its API for custom integrations and automation.
+
+> **HomePlugin 0.8.9** introduces a new modular architecture focused on compatibility, stability, and version-aware implementations.
 
 ---
 
-## 🏗️ Project Structure
+## 🏗️ Project Architecture
 
-HomePlugin is now split into three Maven modules:
+Starting with **0.8.9**, HomePlugin uses a modular architecture designed to support different Minecraft versions and their respective APIs.
 
-- **`core`** — shared logic and public API (managers, events, storage backends, main plugin class). This is the module addon developers should depend on.
-- **`profiles/legacy`** — Spigot 1.20.4 GUI implementation, shaded with `core` into the deployable plugin jar.
-- **`profiles/modern`** — Paper (latest) GUI implementation, shaded with `core` into the deployable plugin jar.
+The project is split into **4 Maven modules**, separating shared functionality from version-specific implementations and allowing the project to use the appropriate dependencies for each supported Minecraft version.
 
-Only `legacy-*.jar` or `modern-*.jar` (depending on your server platform) should be dropped into your `plugins/` folder — these are the complete, deployable plugin jars with `core` bundled in. The `core` module itself is not meant to run standalone; addon developers depend on it at compile time (`provided`/`compileOnly` scope) since it will already be present at runtime via whichever platform jar is installed.
+This architecture replaces the previous single-implementation approach and makes future Minecraft compatibility updates easier to maintain.
+
+### Core API
+
+The shared HomePlugin logic and public API are provided by the core module.
+
+This includes components such as:
+
+* Managers
+* Events
+* Storage backends
+* Synchronization
+* Cache
+* Economy integration
+* Language management
+* Teleportation tasks
+* RTP requests
+* Warp management
+* Platform-independent API interfaces
+
+Addon developers should depend on the **Core API module** rather than directly depending on a version-specific implementation.
+
+### Version-Specific Modules
+
+The remaining modules provide Minecraft/API-specific implementations.
+
+These modules are responsible for functionality that depends on a particular Minecraft or server API version.
+
+The modular structure allows HomePlugin to select compatible dependencies and implementations for the supported Minecraft versions instead of forcing a single implementation across all versions.
 
 ---
 
-## 📦 Core Packages
+## 🌐 Minecraft Compatibility
 
-All shared logic, including the main plugin class, now lives in the `core` module under `fr.fuzeblocks.homeplugin.*`.
+HomePlugin 0.8.9 introduces a version-aware architecture designed to support Minecraft versions from:
 
-- `fr.fuzeblocks.homeplugin.HomePlugin`
-  - The main plugin class (`core/src/main/java/fr/fuzeblocks/homeplugin/HomePlugin.java`), shared by both `legacy` and `modern` builds.
-- `fr.fuzeblocks.homeplugin.core.event`
-  - Bukkit events you can listen to (homes, spawn, RTP, teleport tasks, TPA).
-  - All events share a base that exposes `getType()` for the active storage backend.
-- `fr.fuzeblocks.homeplugin.core.home` / `fr.fuzeblocks.homeplugin.core.spawn`
-  - Unified managers (`HomeManager`, `SpawnManager`) that delegate to YAML or SQL backends.
-- `fr.fuzeblocks.homeplugin.core.language`
-  - `LanguageManager`, merge/update tooling, and the `/lang` command surface.
-- `fr.fuzeblocks.homeplugin.core.sync`
-  - `SyncMethod` enum (`MYSQL`, `YAML`) indicating the active storage/sync mode.
-- `fr.fuzeblocks.homeplugin.core.cache`
-  - `CacheManager` (Redis, Map) class to manage the cache.
-- `fr.fuzeblocks.homeplugin.core.task`
-  - Unified managers that manage every request made when a teleportation is needed.
-- `fr.fuzeblocks.homeplugin.core.rtp`
-  - Unified request store to save RTP requests in the cache.
-- `fr.fuzeblocks.homeplugin.core.warps`
-  - `WarpManager`, `WarpData`, and related SQL/YAML/input handling for warps.
-- `fr.fuzeblocks.homeplugin.core.economy`
-  - `EconomyManager`, the Vault-backed economy bridge.
-- `fr.fuzeblocks.homeplugin.core.audience`
-  - `AudienceProvider` interface — platform-specific implementations (`SpigotAudienceProvider`, `PaperAudienceProvider`) live in the `legacy`/`modern` modules respectively.
-- `fr.fuzeblocks.homeplugin.gui`
-  - `GuiBridge` / `GuiBridgeFactory` / `GUIManager` — the platform-agnostic GUI contract, implemented separately in `legacy` (`gui.legacy.LegacyGuiBridge`) and `modern` (`gui.modern.ModernGuiBridge`).
+```text
+1.14 → 26.2
+```
+
+Compatibility is handled through the project's modular structure, allowing version-specific dependencies and implementations where required.
+
+This architecture is intended to improve compatibility across:
+
+* Older Minecraft servers
+* Modern Minecraft servers
+* Different Bukkit/Spigot/Paper API versions
+* APIs containing version-specific changes
+
+> The exact feature availability may depend on the Minecraft version and the corresponding platform implementation.
+
+---
+
+## 📦 Core API Packages
+
+The shared HomePlugin API is located under:
+
+```text
+fr.fuzeblocks.homeplugin.*
+```
+
+The Core API contains the functionality that can be shared across the supported Minecraft versions.
+
+---
+
+### Main Plugin Class
+
+`fr.fuzeblocks.homeplugin.HomePlugin`
+
+The main HomePlugin class provides access to the plugin's shared functionality and registration state.
+
+---
+
+### Events
+
+`fr.fuzeblocks.homeplugin.core.event`
+
+Contains the Bukkit events exposed by HomePlugin.
+
+These events cover functionality such as:
+
+* Homes
+* Spawn
+* RTP
+* Teleportation tasks
+* TPA
+
+HomePlugin events expose the active storage backend through:
+
+```java
+SyncMethod getType()
+```
+
+This allows integrations to determine whether HomePlugin is currently using YAML or MySQL storage.
+
+---
+
+### Homes
+
+`fr.fuzeblocks.homeplugin.core.home`
+
+Provides the unified home-management API.
+
+The main facade is:
+
+```text
+HomeManager
+```
+
+The manager abstracts the underlying storage implementation and delegates operations to the appropriate backend.
+
+---
+
+### Spawn
+
+`fr.fuzeblocks.homeplugin.core.spawn`
+
+Provides unified spawn management through:
+
+```text
+SpawnManager
+```
+
+Spawn operations are handled independently of the underlying storage implementation.
+
+---
+
+### Language
+
+`fr.fuzeblocks.homeplugin.core.language`
+
+Contains the language API and language-management functionality, including:
+
+* `LanguageManager`
+* Language merge/update functionality
+* `/lang` command support
+
+---
+
+### Synchronization & Storage
+
+`fr.fuzeblocks.homeplugin.core.sync`
+
+Contains:
+
+```text
+SyncMethod
+```
+
+Possible values include:
+
+```text
+MYSQL
+YAML
+```
+
+* **`MYSQL`** — HomePlugin uses MySQL for persistence and synchronization.
+* **`YAML`** — HomePlugin uses local YAML files.
+
+---
+
+### Cache
+
+`fr.fuzeblocks.homeplugin.core.cache`
+
+Contains:
+
+```text
+CacheManager
+```
+
+The cache system provides the functionality used by HomePlugin for managing cached data.
+
+Depending on the configured implementation, the cache can use Redis or in-memory storage.
+
+---
+
+### Teleportation Tasks
+
+`fr.fuzeblocks.homeplugin.core.task`
+
+Contains the unified task-management functionality used for teleportation requests and related operations.
+
+---
+
+### RTP
+
+`fr.fuzeblocks.homeplugin.core.rtp`
+
+Provides the request store used to manage RTP requests through the cache.
+
+---
+
+### Warps
+
+`fr.fuzeblocks.homeplugin.core.warps`
+
+Contains the warp-management API, including:
+
+* `WarpManager`
+* `WarpData`
+* SQL/YAML handling
+* Input and persistence logic
+
+---
+
+### Economy
+
+`fr.fuzeblocks.homeplugin.core.economy`
+
+Contains:
+
+```text
+EconomyManager
+```
+
+This provides the Vault-backed economy integration used by HomePlugin.
+
+---
+
+### Audience
+
+`fr.fuzeblocks.homeplugin.core.audience`
+
+Contains the platform-independent:
+
+```text
+AudienceProvider
+```
+
+Platform-specific implementations are provided by the appropriate version/platform module.
+
+This abstraction prevents the Core API from being tightly coupled to a specific server implementation.
+
+---
+
+### GUI API
+
+`fr.fuzeblocks.homeplugin.gui`
+
+Provides the platform-independent GUI contract:
+
+* `GuiBridge`
+* `GuiBridgeFactory`
+* `GUIManager`
+
+The actual GUI implementation is provided by the appropriate version-specific module.
+
+This allows integrations to work with the GUI API without directly depending on a particular Minecraft implementation.
 
 ---
 
 ## 🔁 Detecting the Active Backend
 
-You can retrieve the active storage/sync backend (YAML or MYSQL) in two ways:
+There are two ways to determine which storage/synchronization backend HomePlugin is currently using.
 
-- From any HomePlugin event:
-  - `SyncMethod getType()`
-- Globally from the plugin:
-  - `SyncMethod fr.fuzeblocks.homeplugin.HomePlugin.getRegistrationType()`
+### From a HomePlugin Event
 
-Possible values:
-- `MYSQL` — MySQL database is used for persistence/sync.
-- `YAML` — Local YAML files are used.
+HomePlugin events expose:
 
-Use this to adapt your logic (for example, async DB operations vs lightweight file access).
+```java
+SyncMethod getType()
+```
 
-Example:
+For example:
+
+```java
+SyncMethod active = event.getType();
+```
+
+### Globally
+
+The active backend can also be retrieved from the main plugin class:
+
 ```java
 import fr.fuzeblocks.homeplugin.HomePlugin;
 import fr.fuzeblocks.homeplugin.core.sync.SyncMethod;
 
 SyncMethod active = HomePlugin.getRegistrationType();
+
 if (active == SyncMethod.MYSQL) {
-    // Use DB-friendly strategies
+    // Use database-friendly strategies
+} else if (active == SyncMethod.YAML) {
+    // Use local-storage strategies
 }
 ```
+
+This can be useful when an addon needs to adapt its behavior depending on whether HomePlugin is using MySQL synchronization or local YAML storage.
 
 ---
 
 ## 🔗 Quick Links
 
-- Events reference: see [Events](https://github.com/fuzeblocks/HomePlugin/tree/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/event)
-- Main plugin class: see [HomePlugin.java](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/HomePlugin.java)
-- Home managers (facade + YAML/SQL): see [Home Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/home/HomeManager.java)
-- Spawn managers (facade + YAML/SQL): see [Spawn Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/spawn/SpawnManager.java)
-- Warp managers (facade + YAML/SQL): see [Warp Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/warps/WarpManager.java)
-- Language management and `/lang` command: see [Language Management](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/language/LanguageManager.java)
-- GUI contract (platform-agnostic): see [GuiBridge](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/gui/GuiBridge.java)
-- Legacy GUI implementation (Spigot 1.20.4): see [LegacyGuiBridge](https://github.com/fuzeblocks/HomePlugin/blob/main/profiles/legacy/src/main/java/fr/fuzeblocks/homeplugin/gui/legacy/LegacyGuiBridge.java)
-- Modern GUI implementation (Paper): see [ModernGuiBridge](https://github.com/fuzeblocks/HomePlugin/blob/main/profiles/modern/src/main/java/fr/fuzeblocks/homeplugin/gui/modern/ModernGuiBridge.java)
-- JavaDoc (latest): [see](https://fuzeblocks.github.io/HomePlugin/)
+### Core API
+
+* [[Events](https://github.com/fuzeblocks/HomePlugin/tree/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/event)](https://github.com/fuzeblocks/[HomePlugin](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/HomePlugin.java)/tree/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/event)
+* [HomePlugin](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/HomePlugin.java)
+* [[Home Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/home/HomeManager.java)](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/home/HomeManager.java)
+* [[Spawn Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/spawn/SpawnManager.java)](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/spawn/SpawnManager.java)
+* [[Warp Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/warps/WarpManager.java)](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/warps/WarpManager.java)
+* [[Language Management](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/language/LanguageManager.java)](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/language/LanguageManager.java)
+* [[GuiBridge](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/gui/GuiBridge.java)](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/gui/GuiBridge.java)
+
+### JavaDoc
+
+* [[HomePlugin JavaDoc](https://fuzeblocks.github.io/HomePlugin/)](https://fuzeblocks.github.io/HomePlugin/)
 
 ---
 
@@ -97,31 +329,50 @@ if (active == SyncMethod.MYSQL) {
 
 ---
 
-## 🛠️ Maven (via JitPack)
+## 🛠️ Maven — JitPack
 
-HomePlugin is a multi-module Maven project, so to depend on the shared API for addon development, add the JitPack repository and target the **`core`** module specifically:
+HomePlugin is a multi-module Maven project.
+
+Addon developers should depend on the **Core API** module.
+
+Add the JitPack repository:
 
 ```xml
 <repository>
     <id>jitpack.io</id>
     <url>https://jitpack.io</url>
 </repository>
+```
 
+Then add the Core dependency:
+
+```xml
 <dependency>
     <groupId>com.github.fuzeblocks.HomePlugin</groupId>
     <artifactId>core</artifactId>
-    <version>Tag</version> <!-- Replace Tag with a release/tag, a short commit hash, or 'main-SNAPSHOT' -->
+    <version>Tag</version>
     <scope>provided</scope>
 </dependency>
 ```
 
-> Use `provided` scope: `core`'s classes are already bundled into whichever platform jar (`legacy` or `modern`) is running on the server, so your addon shouldn't repackage them.
+Replace `Tag` with the desired HomePlugin release/tag, commit hash, or `main-SNAPSHOT`.
+
+### Why `provided`?
+
+HomePlugin's Core API is supplied by the installed HomePlugin implementation at runtime.
+
+Your addon should therefore avoid packaging another copy of HomePlugin Core into its own JAR.
+
+This prevents duplicate classes and potential version conflicts.
 
 ---
 
 ## 🛠️ Gradle
 
-Groovy DSL (`settings.gradle`):
+### Groovy DSL
+
+In `settings.gradle`:
+
 ```groovy
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
@@ -132,14 +383,22 @@ dependencyResolutionManagement {
 }
 ```
 
-`build.gradle`:
+In `build.gradle`:
+
 ```groovy
 dependencies {
-    compileOnly 'com.github.fuzeblocks.HomePlugin:core:Tag' // Replace Tag with a release/tag
+    compileOnly 'com.github.fuzeblocks.HomePlugin:core:Tag'
 }
 ```
 
-Kotlin DSL (`settings.gradle.kts`):
+Replace `Tag` with the desired HomePlugin release or tag.
+
+---
+
+### Kotlin DSL
+
+In `settings.gradle.kts`:
+
 ```kotlin
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
@@ -150,30 +409,100 @@ dependencyResolutionManagement {
 }
 ```
 
-`build.gradle.kts`:
+In `build.gradle.kts`:
+
 ```kotlin
 dependencies {
     compileOnly("com.github.fuzeblocks.HomePlugin:core:Tag")
 }
 ```
 
+Replace `Tag` with the desired HomePlugin release or tag.
+
 ---
 
-## 📥 Installing the Plugin (server admins)
+## 📥 Installing HomePlugin
 
-Addon developers depend on `core`, but server admins should instead download the ready-to-use plugin jar from [Releases](https://github.com/fuzeblocks/HomePlugin/releases):
+### For Server Administrators
 
-- **Spigot / Paper 1.20.4** → `legacy-<version>.jar`
-- **Paper (latest, 1.21+)** → `modern-<version>.jar`
+Server administrators should install the **appropriate version-specific HomePlugin JAR** for their Minecraft/server version.
 
-Drop the appropriate jar into your `plugins/` folder — no other jars are needed, both bundle `core` and all required dependencies via shading.
+Do not install the Core module as a standalone plugin.
+
+Download the appropriate release from the [[HomePlugin Releases](https://github.com/fuzeblocks/HomePlugin/releases)](https://github.com/fuzeblocks/HomePlugin/releases) page.
+
+The version-specific plugin package contains the required HomePlugin Core functionality and the implementation required for the target Minecraft/server API.
+
+Place the appropriate JAR in:
+
+```text
+plugins/
+```
+
+directory.
+
+> The exact artifact name depends on the version-specific module and the Minecraft version targeted by the release.
+
+---
+
+## ⚠️ Upgrading from 0.8.8
+
+If you are currently running **HomePlugin 0.8.8**, upgrading to **0.8.9 is strongly recommended**.
+
+Version `0.8.8` introduced major architectural changes but also contained compatibility and stability issues that could prevent parts of the plugin from functioning correctly.
+
+HomePlugin 0.8.9 replaces the previous architecture with a version-aware modular structure designed to provide:
+
+* Better Minecraft version compatibility
+* More reliable platform-specific implementations
+* Improved dependency compatibility
+* Better separation between shared and version-specific code
+* Easier future compatibility updates
 
 ---
 
 ## ▶️ What to Read Next
 
-- Storage managers and limits:
-  - `HomeManager` (delegates to `HomeYMLManager`/`HomeSQLManager`)
-  - `HomePermissionManager` (permission-based limits)
-- `SpawnManager` for per-world spawns
-- Event hooks to observe or alter Home/Spawn/TP flows
+For addon development, the following components are good starting points:
+
+* **`HomeManager`**
+
+  * Unified home-management facade
+  * Storage abstraction
+* **`HomePermissionManager`**
+
+  * Permission-based home limits
+* **`SpawnManager`**
+
+  * Per-world spawn management
+* **HomePlugin Events**
+
+  * Observe Home, Spawn, RTP, TPA, and teleportation-related operations
+* **`GuiBridge`**
+
+  * Platform-independent GUI integration
+* **`WarpManager`**
+
+  * Warp creation, retrieval, and persistence
+* **`LanguageManager`**
+
+  * Language management and `/lang` integration
+
+---
+
+## 📚 Additional Resources
+
+* [[GitHub Repository](https://github.com/fuzeblocks/HomePlugin)](https://github.com/fuzeblocks/HomePlugin)
+* [[Releases](https://github.com/fuzeblocks/HomePlugin/releases)](https://github.com/fuzeblocks/HomePlugin/releases)
+* [[JitPack](https://jitpack.io/#fuzeblocks/HomePlugin)](https://jitpack.io/#fuzeblocks/HomePlugin)
+* [[Generated JavaDoc](https://fuzeblocks.github.io/HomePlugin/)](https://fuzeblocks.github.io/HomePlugin/)
+
+---
+
+## 📝 Version Information
+
+**Current documentation:** HomePlugin `0.8.9`
+
+**Release:** [[0.8.8...0.8.9](https://github.com/fuzeblocks/HomePlugin/compare/0.8.8...0.8.9)](https://github.com/fuzeblocks/HomePlugin/compare/0.8.8...0.8.9)
+
+HomePlugin 0.8.9 is a corrective release focused on **compatibility, stability, and version-aware architecture**.
