@@ -310,7 +310,7 @@ This can be useful when an addon needs to adapt its behavior depending on whethe
 ### Core API
 
 * [[Events](https://github.com/fuzeblocks/HomePlugin/tree/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/event)]
-* [HomePlugin](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/HomePlugin.java)
+* [[HomePlugin](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/HomePlugin.java)]
 * [[Home Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/home/HomeManager.java)]
 * [[Spawn Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/spawn/SpawnManager.java)]
 * [[Warp Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/warps/WarpManager.java)]
@@ -319,7 +319,7 @@ This can be useful when an addon needs to adapt its behavior depending on whethe
 
 ### JavaDoc
 
-* [[HomePlugin JavaDoc](https://fuzeblocks.github.io/HomePlugin/)](https://fuzeblocks.github.io/HomePlugin/)
+* [[HomePlugin JavaDoc](https://fuzeblocks.github.io/HomePlugin/)]
 
 ---
 
