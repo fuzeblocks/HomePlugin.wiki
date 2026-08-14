@@ -15,7 +15,7 @@ Additionally, the core plugin code (outside this package) contains methods that 
 ## `HomePlugin` interface
 
 ```java
-package fr.fuzeblocks.homeplugin.plugin;
+package fr.fuzeblocks.homeplugin.core.plugin;
 
 /**
  * The interface Home plugin.
@@ -140,7 +140,7 @@ Because these calls are automatic:
 ```java
 package my.plugin;
 
-import fr.fuzeblocks.homeplugin.plugin.HomePlugin;
+import fr.fuzeblocks.homeplugin.core.plugin.HomePlugin;
 
 public class ExampleHomePlugin implements HomePlugin {
 
@@ -183,7 +183,7 @@ public class ExampleHomePlugin implements HomePlugin {
 ## `PluginLoader` interface
 
 ```java
-package fr.fuzeblocks.homeplugin.plugin;
+package fr.fuzeblocks.homeplugin.core.plugin;
 
 import java.util.List;
 
@@ -241,7 +241,7 @@ The core uses `getHomePlugin()` when running `initPluginFunc()` and `stopPluginF
 ## `PluginManager` class
 
 ```java
-package fr.fuzeblocks.homeplugin.plugin;
+package fr.fuzeblocks.homeplugin.core.plugin;
 
 import java.util.ArrayList;
 import java.util.List;
