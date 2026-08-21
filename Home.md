@@ -325,6 +325,9 @@ This can be useful when an addon needs to adapt its behavior depending on whethe
 
 ## 📌 Version Badge
 
+[!WARNING]
+**JitPack is currently unable to build and distribute the project due to Java incompatibility. Use local import instead**
+
 [![](https://jitpack.io/v/fuzeblocks/HomePlugin.svg)](https://jitpack.io/#fuzeblocks/HomePlugin)
 
 ---
