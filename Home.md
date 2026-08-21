@@ -309,32 +309,37 @@ This can be useful when an addon needs to adapt its behavior depending on whethe
 
 ### Core API
 
-* [[Events](https://github.com/fuzeblocks/HomePlugin/tree/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/event)]
-* [[HomePlugin](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/HomePlugin.java)]
-* [[Home Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/home/HomeManager.java)]
-* [[Spawn Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/spawn/SpawnManager.java)]
-* [[Warp Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/warps/WarpManager.java)]
-* [[Language Management](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/language/LanguageManager.java)]
-* [[GuiBridge](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/gui/GuiBridge.java)]
+* [Events](https://github.com/fuzeblocks/HomePlugin/tree/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/event)
+* [HomePlugin](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/HomePlugin.java)
+* [Home Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/home/HomeManager.java)
+* [Spawn Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/spawn/SpawnManager.java)
+* [Warp Managers](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/warps/WarpManager.java)
+* [Language Management](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/core/language/LanguageManager.java)
+* [GuiBridge](https://github.com/fuzeblocks/HomePlugin/blob/main/core/src/main/java/fr/fuzeblocks/homeplugin/gui/GuiBridge.java)
 
 ### JavaDoc
 
-* [[HomePlugin JavaDoc](https://fuzeblocks.github.io/HomePlugin/)]
+* [HomePlugin JavaDoc](https://fuzeblocks.github.io/HomePlugin/)
 
 ---
 
-## 📌 Version Badge
+## 📌 Version & Build Status
 
-[!WARNING]
-**JitPack is currently unable to build and distribute the project due to Java incompatibility. Use local import instead**
+> [!WARNING]
+> **JitPack is currently unable to build and distribute the project due to Java incompatibility.**
+>
+> Until JitPack is working again, use a **local project import** instead.
 
-[![](https://jitpack.io/v/fuzeblocks/HomePlugin.svg)](https://jitpack.io/#fuzeblocks/HomePlugin)
+[![JitPack](https://jitpack.io/v/fuzeblocks/HomePlugin.svg)](https://jitpack.io/#fuzeblocks/HomePlugin)
 
 ---
 
 ## 🛠️ Maven — JitPack
 
 HomePlugin is a multi-module Maven project.
+
+> [!WARNING]
+> JitPack is currently unavailable due to a Java compatibility issue. The configuration below is valid for JitPack when the build service is operational.
 
 Addon developers should depend on the **Core API** module.
 
@@ -432,7 +437,7 @@ Server administrators should install the **appropriate version-specific HomePlug
 
 Do not install the Core module as a standalone plugin.
 
-Download the appropriate release from the [[HomePlugin Releases](https://github.com/fuzeblocks/HomePlugin/releases)] page.
+Download the appropriate release from the [HomePlugin Releases](https://github.com/fuzeblocks/HomePlugin/releases) page.
 
 The version-specific plugin package contains the required HomePlugin Core functionality and the implementation required for the target Minecraft/server API.
 
@@ -495,10 +500,10 @@ For addon development, the following components are good starting points:
 
 ## 📚 Additional Resources
 
-* [[GitHub Repository](https://github.com/fuzeblocks/HomePlugin)]
-* [[Releases](https://github.com/fuzeblocks/HomePlugin/releases)]
-* [[JitPack](https://jitpack.io/#fuzeblocks/HomePlugin)]
-* [[Generated JavaDoc](https://fuzeblocks.github.io/HomePlugin/)]
+* [GitHub Repository](https://github.com/fuzeblocks/HomePlugin)
+* [Releases](https://github.com/fuzeblocks/HomePlugin/releases)
+* [JitPack](https://jitpack.io/#fuzeblocks/HomePlugin)
+* [Generated JavaDoc](https://fuzeblocks.github.io/HomePlugin/)
 
 ---
 
@@ -506,6 +511,6 @@ For addon development, the following components are good starting points:
 
 **Current documentation:** HomePlugin `0.8.9`
 
-**Release:** [[0.8.8...0.8.9](https://github.com/fuzeblocks/HomePlugin/compare/0.8.8...0.8.9)]
+**Release:** [0.8.8...0.8.9](https://github.com/fuzeblocks/HomePlugin/compare/0.8.8...0.8.9)
 
 HomePlugin 0.8.9 is a corrective release focused on **compatibility, stability, and version-aware architecture**.
