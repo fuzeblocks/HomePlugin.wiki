@@ -455,11 +455,11 @@ directory.
 
 ## ⚠️ Upgrading from 0.8.8
 
-If you are currently running **HomePlugin 0.8.8**, upgrading to **0.8.9 is strongly recommended**.
+If you are currently running **HomePlugin 0.8.8**, upgrading to **0.9 is strongly recommended**.
 
 Version `0.8.8` introduced major architectural changes but also contained compatibility and stability issues that could prevent parts of the plugin from functioning correctly.
 
-HomePlugin 0.8.9 replaces the previous architecture with a version-aware modular structure designed to provide:
+HomePlugin 0.9 replaces the previous architecture with a version-aware modular structure designed to provide:
 
 * Better Minecraft version compatibility
 * More reliable platform-specific implementations
@@ -509,8 +509,8 @@ For addon development, the following components are good starting points:
 
 ## 📝 Version Information
 
-**Current documentation:** HomePlugin `0.8.9`
+**Current documentation:** HomePlugin `0.9`
 
-**Release:** [0.8.8...0.8.9](https://github.com/fuzeblocks/HomePlugin/compare/0.8.8...0.8.9)
+**Release:** [0.8.8...0.8.9](https://github.com/fuzeblocks/HomePlugin/compare/0.8.9...0.9)
 
-HomePlugin 0.8.9 is a corrective release focused on **compatibility, stability, and version-aware architecture**.
+HomePlugin 0.9 is a corrective release focused on **compatibility, stability, and version-aware architecture**.
