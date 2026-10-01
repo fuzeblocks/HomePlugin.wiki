@@ -4,15 +4,15 @@ Welcome to the API documentation for **HomePlugin**, developed by **fuzeblocks**
 
 This documentation is intended for developers building addons, integrating HomePlugin with other plugins, or interacting with its API for custom integrations and automation.
 
-> **HomePlugin 0.8.9** introduces a new modular architecture focused on compatibility, stability, and version-aware implementations.
+> **HomePlugin 0.9** introduces a new modular architecture focused on compatibility, stability, and version-aware implementations.
 
 ---
 
 ## 🏗️ Project Architecture
 
-Starting with **0.8.9**, HomePlugin uses a modular architecture designed to support different Minecraft versions and their respective APIs.
+Starting with **0.9**, HomePlugin uses a modular architecture designed to support different Minecraft versions and their respective APIs.
 
-The project is split into **4 Maven modules**, separating shared functionality from version-specific implementations and allowing the project to use the appropriate dependencies for each supported Minecraft version.
+The project is split into **5 Maven modules**, separating shared functionality from version-specific implementations and allowing the project to use the appropriate dependencies for each supported Minecraft version.
 
 This architecture replaces the previous single-implementation approach and makes future Minecraft compatibility updates easier to maintain.
 
@@ -48,10 +48,10 @@ The modular structure allows HomePlugin to select compatible dependencies and im
 
 ## 🌐 Minecraft Compatibility
 
-HomePlugin 0.8.9 introduces a version-aware architecture designed to support Minecraft versions from:
+HomePlugin 0.9 introduces a version-aware architecture designed to support Minecraft versions from:
 
 ```text
-1.14 → 26.2
+1.14 → 26.3
 ```
 
 Compatibility is handled through the project's modular structure, allowing version-specific dependencies and implementations where required.
