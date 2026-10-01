@@ -10,10 +10,10 @@ HomePlugin now centralizes home operations behind a single facade: `HomeManager`
 > `HomeManager` and its backends live in the shared `core` module. This package is identical whether the server is running the `legacy` (Spigot 1.20.4) or `modern` (Paper) build.
 
 Related Javadoc:
-- [HomeManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/home/HomeManager.html)
-- [HomeYMLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/home/yml/HomeYMLManager.html)
-- [HomeSQLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/home/sql/HomeSQLManager.html)
-- [HomePlugin.getHomeManager()](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/HomePlugin.html#getHomeManager())
+- [HomeManager](https://fuzeblocks.github.io/HomePlugin/apidocs/fr/fuzeblocks/homeplugin/core/home/HomeManager.html)
+- [HomeYMLManager](https://fuzeblocks.github.io/HomePlugin/apidocs/fr/fuzeblocks/homeplugin/core/home/yml/HomeYMLManager.html)
+- [HomeSQLManager](https://fuzeblocks.github.io/HomePlugin/apidocs/fr/fuzeblocks/homeplugin/core/home/sql/HomeSQLManager.html)
+- [HomePlugin.getHomeManager()](https://fuzeblocks.github.io/HomePlugin/apidocs/fr/fuzeblocks/homeplugin/HomePlugin.html#getHomeManager())
 
 ---
 
