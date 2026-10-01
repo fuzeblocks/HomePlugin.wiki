@@ -10,10 +10,10 @@ HomePlugin centralizes spawn operations behind a single facade: `SpawnManager`. 
 > `SpawnManager` and its backends live in the shared `core` module. This package is identical whether the server is running the `legacy` (Spigot 1.20.4) or `modern` (Paper) build.
 
 Related Javadoc:
-- [SpawnManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/spawn/SpawnManager.html)
-- [SpawnYMLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/spawn/yml/SpawnYMLManager.html)
-- [SpawnSQLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/spawn/sql/SpawnSQLManager.html)
-- [HomePlugin.getSpawnManager()](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/HomePlugin.html#getSpawnManager())
+- [SpawnManager](https://fuzeblocks.github.io/HomePlugin/apidocs/fr/fuzeblocks/homeplugin/core/spawn/SpawnManager.html)
+- [SpawnYMLManager](https://fuzeblocks.github.io/HomePlugin/apidocs/fuzeblocks/homeplugin/core/spawn/yml/SpawnYMLManager.html)
+- [SpawnSQLManager](https://fuzeblocks.github.io/HomePlugin/apidocs/fr/fuzeblocks/homeplugin/core/spawn/sql/SpawnSQLManager.html)
+- [HomePlugin.getSpawnManager()](https://fuzeblocks.github.io/HomePlugin/apidocs/fr/fuzeblocks/homeplugin/HomePlugin.html#getSpawnManager())
 
 ---
 
@@ -89,14 +89,14 @@ spawns.removeSpawn(target);
     public SpawnYMLManager(File file)
 ```
   - Stores to a local YAML via `YamlConfiguration`.
-  - Javadoc: [SpawnYMLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/spawn/yml/SpawnYMLManager.html)
+  - Javadoc: [SpawnYMLManager](https://fuzeblocks.github.io/HomePlugin/apidocs/fr/fuzeblocks/homeplugin/core/spawn/yml/SpawnYMLManager.html)
 
 - MySQL
   - Package: `fr.fuzeblocks.homeplugin.core.spawn.sql`
   - Class: `SpawnSQLManager`
   - Persists to a SQL database; suited for multi‑server setups.
   - Obtain via `HomePlugin.getSpawnSQLManager()`.
-  - Javadoc: [SpawnSQLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/spawn/sql/SpawnSQLManager.html)
+  - Javadoc: [SpawnSQLManager](https://fuzeblocks.github.io/HomePlugin/apidocs/fr/fuzeblocks/homeplugin/core/spawn/sql/SpawnSQLManager.html)
 
 Use `HomePlugin.getSpawnManager()` unless you specifically need to operate the YAML file directly or manage SQL concerns.
 
