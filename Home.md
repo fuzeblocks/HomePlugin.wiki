@@ -503,7 +503,7 @@ For addon development, the following components are good starting points:
 * [GitHub Repository](https://github.com/fuzeblocks/HomePlugin)
 * [Releases](https://github.com/fuzeblocks/HomePlugin/releases)
 * [JitPack](https://jitpack.io/#fuzeblocks/HomePlugin)
-* [Generated JavaDoc](https://fuzeblocks.github.io/HomePlugin/)
+* [Generated JavaDoc](https://fuzeblocks.github.io/HomePlugin/apidocs/)
 
 ---
 
