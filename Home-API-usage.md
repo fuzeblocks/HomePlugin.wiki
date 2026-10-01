@@ -112,14 +112,14 @@ homes.deleteHome(player, "spawn");
   - Package: `fr.fuzeblocks.homeplugin.core.home.yml`
   - Constructor: `HomeYMLManager(File file)`
   - Stores to a local YAML via `YamlConfiguration`.
-  - Javadoc: [HomeYMLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/home/yml/HomeYMLManager.html)
+  - Javadoc: [HomeYMLManager](https://fuzeblocks.github.io/HomePlugin/apidocs/fr/fuzeblocks/homeplugin/core/home/yml/HomeYMLManager.html)
 
 - MySQL
   - Class: `HomeSQLManager`
   - Package: `fr.fuzeblocks.homeplugin.core.home.sql`
   - Constructor: `HomeSQLManager()`
   - Persists to a SQL database; suited for multi‑server setups.
-  - Javadoc: [HomeSQLManager](https://fuzeblocks.github.io/HomePlugin/fr/fuzeblocks/homeplugin/core/home/sql/HomeSQLManager.html)
+  - Javadoc: [HomeSQLManager](https://fuzeblocks.github.io/HomePlugin/apidocs/fr/fuzeblocks/homeplugin/core/home/sql/HomeSQLManager.html)
 
 Use `HomePlugin.getHomeManager()` unless you specifically need to operate the YAML file directly or manage SQL concerns.
 
