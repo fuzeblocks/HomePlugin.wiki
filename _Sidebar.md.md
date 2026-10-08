@@ -1,6 +1,6 @@
 # Navigation
 
-- 🟢 [Before starting](Before-starting)
+- 🟢 [Before starting](Home)
 - 📂 [Cache](Cache)
 - 🐞 [Current Issues](Current-Issues)
 - 🎯 [Events](Events)
